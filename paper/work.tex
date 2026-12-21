@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,bm}
+\usepackage[letterpaper,margin=1.02in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec}
+\usepackage[bookmarksopen=true,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{132C47}
+\definecolor{teal}{HTML}{006B63}
+\definecolor{muted}{HTML}{466174}
+\hypersetup{linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Pure work bits for noisy channel simulation},pdfsubject={Physics Commons PC-6847. Local manuscript for mathematical review.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Pure work bits for noisy channel simulation}
+\fancyhead[R]{\small\sffamily\color{muted}PC-6847}
+\fancyfoot[L]{\small\sffamily\color{muted}Research draft for mathematical review}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{teal}}{\thesubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{15pt}{7pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\setlength{\parskip}{3.2pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\av}[1]{\frac{1}{#1}\Tr}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pcissue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\begin{document}
+\thispagestyle{empty}
+{\small\bfseries\sffamily\color{teal}PHYSICS COMMONS \quad PC-6847 \hfill RESEARCH DRAFT}\par
+\vspace{7pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Pure work bits for noisy channel simulation\par}
+\vspace{3pt}
+{\large\sffamily\color{muted}Finite baths, exact thresholds and the dimension-free work curve\par}
+\vspace{9pt}
+\hrule
+\vspace{8pt}
+\textbf{Abstract.}
+A finite channel preserves normalized identities. How many pure qubits are needed to implement it with a maximally mixed bath and a joint unitary, uniformly over inputs with a reference? We give a tight lower bound at every bath size and a matching physical construction. The bound tests linear combinations of the target Kraus operators against a single input density matrix. It accounts for equality at the requested error even when the infimum over bath sizes is unattained. For varying dimensions no algorithm decides every instance, even between zero and one pure bit at a fixed sufficiently small positive tolerance. Nevertheless the supremum of the best error over all targets at each fixed budget has a simple exact value, given by a mean singular value of the Marchenko--Pastur law. Every finite target does strictly better than this worst-case threshold.
+
+\section{Question and scope}
+Let $\Phi:\mathcal B(A)\to\mathcal B(B)$ be a channel with $n=\dim A$, $m=\dim B$, and $\Phi(I_A/n)=I_B/m$. All Hamiltonians vanish. A simulator may append finite maximally mixed registers and $w\in\NN_0$ pure qubits, perform one joint unitary, and discard any unused output. Write $k=2^w$. For a competing channel $\Psi$ define
+\begin{align*}
+  f(\Phi,\Psi)&=\inf_{R,\sigma_{AR}}
+       F\big((\Phi\otimes\id_R)(\sigma),(\Psi\otimes\id_R)(\sigma)\big),\\
+  F(\rho,\sigma)&=\|\sqrt\rho\sqrt\sigma\|_1,\qquad
+  P_{\rm worst}(\Phi,\Psi)=\sqrt{1-f(\Phi,\Psi)^2}.
+\end{align*}
+The question is to determine the smallest $w=w_\epsilon(\Phi)$ allowing $P_{\rm worst}\le\epsilon$. For $\epsilon\ge1$ it is zero. We address all $0\le\epsilon<1$, including the case of unequal dimensions.
+
+\textbf{Main result.} Sections~\ref{sec:test}--\ref{sec:lower} determine the individual-channel cost, including finite equality. Section~\ref{sec:gap} explains why an unbounded family of tests is needed in general. Sections~\ref{sec:curve}--\ref{sec:hard} derive a second result, the exact dimension-free curve. Its proof is independent of the coloring theorems used for undecidability.
+
+\textbf{Verification scope.} This paper addresses the general mathematical question. The registered Lean milestone concerns a particular antisymmetric qutrit Werner--Holevo channel with one pure qubit. Han~\cite{han} already proved that milestone. No formal verification or new solution of that narrower task is claimed here.
+\newpage
+
+\section{A tight test at each finite bath size}\label{sec:test}
+Fix a list of Kraus operators $K_i:A\to B$, $1\le i\le r$, with minimal length $r$ for convenience. Put $\pi_b=I_b/b$. Combine all mixed registers into a bath of dimension $b\in\NN$. The allowed sizes satisfy
+\begin{equation}
+                         e=nkb/m\in\NN.                             \label{eq:dim}
+\end{equation}
+Define the following test using just the target list, $k,b$ and a system state. For matrices $B_i:\CC^b\to\CC^e$ impose the single Gram constraint
+\[
+       \Gamma_{ij}=b^{-1}\Tr B_i^*B_j,\qquad \Gamma\preceq I_r,
+       \qquad X=\sum_{i=1}^r K_i\otimes B_i.
+\]
+Here and below $\|\cdot\|_1$ is the ordinary trace norm. Set
+\begin{equation}
+ d_b(B)=\min_{\rho\in\cS(A)}
+             \frac{\|X(\rho\otimes I_b)\|_1}{b},\qquad
+ q_b(\Phi,k)=\max_{\Gamma\preceq I_r} d_b(B),                       \label{eq:test}
+\end{equation}
+where $\cS(A)$ is the set of all density matrices. The symbol $B$ inside $d_b$ denotes the list of matrices.
+
+\begin{thm}[Individual-channel work cost]\label{th:main}
+At each allowed $b$ the maximal worst-case root fidelity is $q_b(\Phi,k)$ and is attained by a supported isometry at exactly those dimensions. In particular, for $0\le\epsilon<1$,
+\begin{equation}
+ \boxed{\displaystyle
+ w_\epsilon(\Phi)=\min\left\{w\in\NN_0:\ \exists b\in\NN,\
+           m\mid n2^w b,\quad q_b(\Phi,2^w)\ge\sqrt{1-\epsilon^2}
+                                    \right\}.}                     \label{eq:cost}
+\end{equation}
+Equivalently $w_\epsilon(\Phi)>w$ if and only if for every allowed $b$ and every list obeying the Gram constraint there is a density matrix $\rho$ for which the test value in~\eqref{eq:test} is strictly below $\sqrt{1-\epsilon^2}$.
+\end{thm}
+
+Each fixed-list minimization is a semidefinite program. Write $M=X(\rho\otimes I_b)$. Minimize $(\Tr L+\Tr R)/(2b)$ under the state constraints and
+\[
+                        \begin{pmatrix}L&M\\M^*&R\end{pmatrix}
+                             \succeq0.
+\]
+The two diagonal blocks from the polar decomposition of $M$ attain the trace norm. Conversely positivity tested on the graph of a polar isometry with negative sign gives the reverse bound. At fixed sizes all feasibility questions with algebraic data are expressible over the real closed field of real numbers, including the maximization over the compact Gram constraint. The outer maximization need not be convex.
+
+\subsection{Why the Gram constraint appears}
+Restriction of the joint unitary to the initial pure work column gives an isometry
+$S:A\otimes\CC^b\to B\otimes\CC^e$.
+Conversely every such isometry extends by completing columns, since the full input and output dimensions are equal by~\eqref{eq:dim}. Use the ideal dilation $V|\xi\rangle=\sum_i K_i|\xi\rangle\otimes|i\rangle$ and the physical dilation
+\[
+ V_S|\xi\rangle=b^{-1/2}\sum_{j=1}^b
+          S(|\xi\rangle\otimes|j\rangle)\otimes|j\rangle_R .
+\]
+The last factor purifies the mixed bath. Any mixed reference input can be purified, and partial trace only increases fidelity. A pure input has Schmidt rank at most $n$, so minimizing over purifications of $\rho\in\cS(A)$ suffices.
+
+For fixed $\rho$, the purification formula for root fidelity is
+\begin{equation}
+  \max_{\|W\|_{\rm op}\le1}\Rea\Tr \rho V_S^*(I\otimes W)V,
+      \qquad W:\CC^r\longrightarrow\CC^e\otimes\CC^b.              \label{eq:uhl}
+\end{equation}
+Indeed forming the cross matrix of the two purifications on their ancillary spaces gives the trace norm of the product of the square roots of their output states. To see this, represent the two vectors as matrices $L,M$ with rows on the retained space. The reduced states are $LL^*,MM^*$, and polar decomposition on the right gives
+$\|L^*M\|_1=\|\sqrt{LL^*}\sqrt{MM^*}\|_1$.
+Trace norm duality gives~\eqref{eq:uhl}, even for different ancillary dimensions. Write $W|i\rangle=\operatorname{vec}(B_i)/\sqrt b$, with the column index on $R$. The condition $W^*W\preceq I$ is exactly the Gram bound. The objective is
+\begin{equation}
+      h(S,B,\rho)=b^{-1}\Rea\Tr S^*X(\rho\otimes I_b).              \label{eq:overlap}
+\end{equation}
+For fixed $S$ this is real bilinear in $W,\rho$ on compact convex sets. Finite-dimensional minimax interchanges the maximum in~\eqref{eq:uhl} with the input minimum. Thus a single list works on every input. For that list the objective is bounded by the trace norm in~\eqref{eq:test}. This proves the upper bound on fidelity for each physical simulator.
+
+\subsection{Recovering one physical isometry without extra dimensions}
+Fix the list. For $0<t<1$ first restrict the state space to $\rho\succeq t I_A/n$. Maximize~\eqref{eq:overlap} over contractions $S$ and minimize it over this restricted set. The compact bilinear game has a saddle pair $(S_t,\rho_t)$ and value at least $d_b(B)$, by trace norm duality. Let $M_t=X(\rho_t\otimes I_b)$. For each nonzero singular direction $u_j,v_j$ of $M_t$, the maximizing contraction satisfies
+$\Rea\,u_j^*S_t v_j=1$.
+Indeed these real parts are at most one and their singular-value-weighted sum equals the trace norm. Hence $S_t v_j=u_j$ and $S_t^*u_j=v_j$.
+
+Extend this polar partial isometry to a full isometry $U_t$, possible because $me\ge nb$. Its adjoint agrees with $S_t^*$ on $\operatorname{ran}M_t=\operatorname{ran}X$, the equality following from strict positivity of $\rho_t$. Thus $U_t^*X=S_t^*X$, preserving the saddle guarantee simultaneously on the restricted set. On any state $\rho$ use $(1-t)\rho+tI_A/n$ and $h(U_t,B,I_A/n)\le1$ to get
+\[
+                       h(U_t,B,\rho)\ge\frac{d_b(B)-t}{1-t}.
+\]
+The bound by one follows from~\eqref{eq:uhl} and contraction of $W$. Take a convergent subsequence of the finite-dimensional isometries as $t\downarrow0$. The limit guarantees $d_b(B)$ on every input. The Gram ball is compact and $d_b$ is continuous, so its maximum is attained. Discarding extra supplied pure bits makes the feasibility condition monotone in the budget. Finally a finite exact upper bound always exists. Choose $k$ with $nk/m\ge r$ and an allowed $b$. Take $B_i$ to be isometries with mutually orthogonal ranges in $\CC^e$. Then $X$ itself is a physical isometry implementing $\Phi$. This completes the proof of Theorem~\ref{th:main}.
+
+\textbf{Relation to earlier duality.} B\'eny and Oreshkov~\cite[Theorem 3]{bo} established a complementary-channel minimax formula for trace-nonincreasing postprocessings with bounded Kraus count. Taking their initial channel to append $\pi_b$ gives the contractive relaxation above, with common Kraus bound $e$. The supported isometry step uses the particular range identity for this bath. Completing a trace-nonincreasing map with extra Kraus operators could exceed the available dimension. The regularization also avoids presuming a full-rank minimizing input.
+
+\section{Lower bounds, equality and attainment}\label{sec:lower}
+\subsection{Exact finite algebra}
+At zero error there must exist an allowed $b$ and a list with
+\begin{equation}
+     \Gamma=I_r,\qquad
+     \sum_{i,j} K_i^*K_j\otimes B_i^*B_j=I_A\otimes I_b.             \label{eq:exact}
+\end{equation}
+Conversely these equations suffice. Indeed an overlap of one implies equality of the dilation vectors on every pure input, so $V^*(I\otimes(I-W^*W))V=0$. The environment marginal of the maximally mixed input is faithful by minimality of the Kraus list. Hence $W^*W=I$, and the physical isometry equals $X$. In reverse use $S=X$ and the Gram equality.
+
+More generally, whenever bath size is free one can require $\Gamma=I_r$ also at positive tolerance. Enlarge a feasible bath by a spectator of dimension $l$ discarded unchanged. The old ancillary space embeds isometrically by $J$ adjoining a maximally entangled spectator pair. For $eb(l^2-1)\ge r$ choose an isometry $J_1:\CC^r\to\operatorname{ran}(J)^\perp$ and use
+\[
+                  W'=JW+J_1(I-W^*W)^{1/2}.
+\]
+This is isometric and retains every overlap against the physical dilation enlarged by $J$. Consequently the Gram equality after enlargement loses no finite feasible point. The fixed-size statement of Theorem~\ref{th:main} keeps the contraction condition.
+
+\subsection{Strict separation by just one state}
+Write $q=\sup_b q_b(\Phi,k)$ over allowed sizes. There is a useful equality
+\begin{equation}
+ q=\min_{\rho\in\cS(A)}
+     \sup_{b,\,\Gamma=I_r} b^{-1}\|X(\rho\otimes I_b)\|_1.           \label{eq:minimax}
+\end{equation}
+To prove it, view the displayed trace norm functions as functions on the compact state space. They are convex, bounded by one and uniformly 1-Lipschitz in trace norm. The Lipschitz bound follows from the maximum over physical isometries in~\eqref{eq:overlap}, where the two dilations have norm one. Take direct sums of two lists in corresponding disjoint bath and discarded-space blocks. Their Gram matrices remain $I_r$ and the functions average with weights $b_1/(b_1+b_2)$ and $b_2/(b_1+b_2)$. Repetition realizes all rational weights. Thus the uniform closure of these functions is compact convex by equicontinuity. Convex minimax against evaluation at $\rho$ proves~\eqref{eq:minimax}.
+
+The infimal error is $\sqrt{1-q^2}$. With strict separation from this value, one input probe can rule out all baths. At equality,~\eqref{eq:cost} still requires actual achievement at a finite size. Section~\ref{sec:gap} shows that replacing this condition by the value alone changes answers.
+
+\subsection{A finite algebraic lower witness}
+A convenient lower bound sometimes avoids the search over bath sizes altogether. Choose a linear map $\mathcal D:M_n\to M_t$ and matrices $C_i:\CC^t\to\CC^s$ such that
+\[
+           \mathcal D(K_i^*K_j)=C_i^*C_j,\qquad
+           H=\mathcal D(I_n)=\sum_i C_i^*C_i .
+\]
+No positivity assumption on the full map is needed. A usable bound $L>0$ on its trace-norm amplification at every bath size is $\sum_{a,c}\|\mathcal D(E_{ac})\|_1$, since every matrix block is a contraction compression in trace norm. Let $T_z(H)$ be the sum of eigenvalues left after deleting the largest $z$ with fractional interpolation. It vanishes for $z\ge t$.
+
+\begin{prop}\label{prop:witness}
+If budget $k$ is feasible at tolerance $\epsilon$ then
+\begin{equation}
+      \eta(\epsilon):=\sqrt{2-2\sqrt{1-\epsilon^2}}
+                     \ \ge\ \frac{T_{s nk/m}(H)}{nL}.               \label{eq:witness}
+\end{equation}
+\end{prop}
+\begin{proof}
+Use the enlarged Gram equality and the maximally entangled input. Then
+$\|X-S\|_2\le\sqrt{nb}\,\eta(\epsilon)$ in ordinary Hilbert--Schmidt norm and $\|X\|_2=\|S\|_2=\sqrt{nb}$. Thus $\|X^*X-I\|_1\le2nb\,\eta(\epsilon)$. Applying $\mathcal D\otimes\id_b$ gives the difference of $Z^*Z$ and $H\otimes I_b$ for $Z=\sum_i C_i\otimes B_i$. These positive matrices have equal trace by the Gram equality. The first has rank at most $se$. Compress the difference to its kernel, where the lost trace of the second is at least $b\,T_{se/b}(H)$. The trace norm is at least twice this much, since the difference is traceless. The amplification bound proves~\eqref{eq:witness}.
+\end{proof}
+For example if the $K_i^*K_j$ are linearly independent, take $\mathcal D(K_i^*K_j)=E_{ij}$, $s=1$, $t=r$. At zero error this gives $nk/m\ge r$, matching the exact construction. This special exact rank obstruction was previously obtained for extreme channels, including the zero-Hamiltonian case, in the thermal setting of Alexander~\cite{alex}. The witness allows operators $C_i$ of arbitrary common row size and applies also when there are linear dependencies.
+
+\subsection{Schur targets}
+Suppose $V|x\rangle=|x\rangle v_x$ with unit vectors $v_x$ spanning the ideal environment. Write $Wv_x=\operatorname{vec}(B_x)/\sqrt b$. Then
+\begin{equation}
+                       d_b(B)=\min_x \Tr|B_x|/b.                    \label{eq:schur}
+\end{equation}
+Basis inputs give one inequality. Conversely use a controlled physical isometry with the nearest polar isometry $U_x$ of each $B_x$ on the corresponding label. The input overlap operator is diagonal with these entries, proving the other inequality. In particular there is an optimal Schur approximant at every fixed size. With an isometric $W$, the linear map $v_x\mapsto B_x$ preserves normalized Hilbert--Schmidt inner products. A simulator of error $\epsilon$ therefore yields one such map with
+\begin{equation}
+          \|B_x-U_x\|_{2,b}\le\eta(\epsilon)\quad\hbox{for all }x,
+              \qquad \|D\|_{2,b}^2=\Tr(D^*D)/b.                     \label{eq:polar}
+\end{equation}
+Conversely these polar distances suffice by~\eqref{eq:schur}. This simultaneous conclusion is useful for transferring quantitative graph obstructions.
+
+\section{Why no uniform terminating test exists}\label{sec:gap}
+We use two established results about quantum coloring. All reductions to the physical model are given here.
+
+\begin{thm}[A fixed positive tolerance]\label{th:gap}
+There is an absolute $\epsilon_*>0$ such that distinguishing infimal two-bit error zero from infimal two-bit error at least $\epsilon_*$ is undecidable, even for rational complex Schur channels which admit exact three-bit simulation. At each fixed rational tolerance $0<\epsilon<\epsilon_*$ their cost is two or three, with no uniform decision algorithm. The same cost dichotomy is undecidable at zero by an exact reduction. For square unital channels the two costs can be replaced by zero and one. The system dimensions vary.
+\end{thm}
+
+\subsection{A graph simulation comparison}
+Use the Schur construction of Damb\"ock~\cite{dambock}, with rational coefficients in place of equal amplitudes. For a nonempty finite simple graph $H$ use labels
+\[
+       v_i=e_i,\qquad v_{z,ij}=\alpha_0 e_i+z\beta_0 e_j,
+       \qquad z\in\{1,\mathrm i\},\quad
+       \alpha_0=3/5,\quad\beta_0=4/5,
+\]
+one orientation for each edge. The channel has rational complex entries. Define the overlap defect of isometries $U_i:\CC^b\to\CC^{kb}$ by
+\[
+                         \delta=\max_{ij\in E(H)}
+                                        \|U_i^*U_j\|_{2,b},
+\]
+using zero for an empty maximum.
+
+A simulator of error $\epsilon<1$ gives such a list with $\delta\le12\epsilon$. In fact by~\eqref{eq:polar} the matrices $A_z=\alpha_0U_i+z\beta_0U_j$ lie within $(1+\alpha_0+\beta_0)\eta$ of their respective label isometries, by linearity of the $B_x$. Therefore
+\[
+            \|A_z^*A_z-I\|_{2,b}\le(1+\alpha_0+\beta_0)^2\eta .
+\]
+The two defects are $2\alpha_0\beta_0$ times the real and negative imaginary Hermitian parts of $U_i^*U_j$. The sum of their squared norms gives the claimed bound using $\eta\le\sqrt2\epsilon$.
+
+Conversely a list of defect $\delta$ gives a finite simulator of error at most $(24/25)\delta$. Tensor each $U_i$ with the $i$th power of a diagonal unitary listing all $|V(H)|$th roots of unity. These matrices have normalized Gram $I$ and the same overlap norms. Extend $e_i\mapsto B_i$ by linearity from this list. The superposition labels have $\|B_x^*B_x-I\|_{2,b'}\le 2\alpha_0\beta_0\delta$ at the enlarged size $b'$. Their distances to polar isometries are at most the same bound, since $|s-1|\le|s^2-1|$ on singular values. Use~\eqref{eq:schur} and the bound of purified distance by polar distance. Both constructions preserve exact witnesses.
+
+If $H$ contains a four-clique, its four range projections satisfy
+\[
+           16/k\le b^{-1}\Tr(\textstyle\sum_i P_i)^2
+                                \le4+12\delta^2
+\]
+by Cauchy--Schwarz. Thus one bit always incurs error at least $1/(12\sqrt3)$. A classical $k$-coloring provides zero defect by coordinate subspaces.
+
+\subsection{Encoding three-color measurements}
+A measurement assignment on a finite instance $G$ gives three orthogonal projections $P_{v,c}$ summing to $I_D$ at each vertex. Zero projections are allowed. No commutation across vertices is required. Define
+\[
+    L_{uv}=\sum_{c=0}^2\tr_D(P_{u,c}P_{v,c})
+          =\sum_c\|P_{u,c}P_{v,c}\|_{2,D}^2,\qquad
+                  \tr_D=\Tr/D .
+\]
+For each oriented constraint $(u,v)$ add three private vertices $v',p,q$ and replace the constraint by the edge $(u,v')$ and the triangles $(v,p,q),(v',p,q)$. The graph $J$ obtained is simple even for repeated constraints or loops. It has a four-coloring using zero on originals and one, two, three on $v',p,q$. Adjoin an isolated original vertex if needed.
+
+A given measurement on $G$ extends by copying $v$ to $v'$ and cyclically shifting its three projections in the two nontrivial ways at $p,q$. The new triangle losses vanish. Conversely suppose $J$ has losses at most $\lambda^2$. On any triangle $(x,y,z)$, direct expansion gives
+\[
+    \sum_c\|P_{x,c}+P_{y,c}+P_{z,c}-I\|_{2,D}^2
+                     =2(L_{xy}+L_{yz}+L_{zx})\le6\lambda^2 .
+\]
+Subtracting the two triangle residuals shows the distance of the $v,v'$ lists in the sum of three Hilbert spaces is at most $2\sqrt6\lambda$. Left multiplication by $P_{u,c}$ is contractive. Hence restricting to old vertices gives $\sqrt{L_{uv}}\le(1+2\sqrt6)\lambda\le6\lambda$.
+
+Now take $H=(J\square K_3)\vee K_1$, the graph used for a related coloring reduction in Kidmose-Frederiksen and Nielsen~\cite{kn}. It has a universal anchor $a$ and for each vertex $v$ a clique on $a,(v,0),(v,1),(v,2)$. An edge $uv$ of $J$ lifts to $(u,c)(v,c)$ for every $c$. From a four-coloring $g$ of $J$, assign $g(v)+c\bmod 4$ to $(v,c)$ and a separate color to $a$. Thus three work bits always suffice.
+
+Given a measurement on $J$, represent the anchor by the first copy of $\CC^D$ in four such copies. On the last three use projections $\bigoplus_{t=0}^2 P_{v,c+t\bmod 3}$ for $(v,c)$. Each has rank $D$, all four-cliques are orthogonal, and each lifted edge has squared overlap $L_{uv}$. Hence any assignment on $G$ gives two-bit error at most $(24/25)\max\sqrt{L_{uv}}$.
+
+Conversely at $k=4$ concatenate $U=[U_{v,0}\ U_{v,1}\ U_{v,2}]$, put $Q=U_aU_a^*$, and set $Y=(I-Q)U$. With normalization throughout by $b$,
+\[
+  \|Y-U\|_{2,b}\le\sqrt3\delta,\qquad
+  \|U^*U-I\|_{2,b}\le\sqrt6\delta,\qquad
+  \|U^*QU\|_{2,b}\le3\delta .
+\]
+The last inequality uses $\|U\|_{\rm op}\le\sqrt3$. The polar isometry of $Y$ extends to a unitary onto the common $3b$-dimensional anchor complement at distance at most $\|Y^*Y-I\|_{2,b}$. Consequently each corrected isometry differs from its original by at most $8\delta$. The new overlap on each lifted edge is at most $17\delta$. The three ranges at each vertex now give a measurement on the complement. Summing the three squared bounds with normalization $3b$ gives $\sqrt{L_{uv}}\le17\delta$ on $J$. Overall, every physical two-bit simulator gives a finite assignment on $G$ satisfying
+\begin{equation}
+                       \max_{uv}\sqrt{L_{uv}}\le1224\epsilon.        \label{eq:transfer}
+\end{equation}
+
+\subsection{External inputs, finite attainment and the decision problem}
+Culf and Mastel~\cite[Definition 4.11, Corollary 4.18 and Theorem 8.7]{cm} prove the following consequence in the assignment model $a$ for inequality on three colors. For some fixed $\gamma>0$ it is undecidable on explicit finite instances to distinguish infimal average loss zero from infimal average loss greater than $\gamma$. The squared equal-color product losses are the assignment defect, as in their Lemma 8.2. A finite-dimensional trace is a convex combination of matrix traces and one component is at least as good on the scalar average. Therefore one may take normalized matrix traces as above. For each fixed finite instance a vanishing average along a sequence implies vanishing maximum over its positive-weight constraints. In the other direction the maximum dominates the average.
+
+Apply the constructions with $\epsilon_*=\sqrt\gamma/1224$, smaller than the one-bit obstruction. In the first case finite two-bit simulations exist at every positive tolerance. In the second,~\eqref{eq:transfer} gives the positive lower bound. No numerical value of the external gap is needed. At zero, Harris~\cite[Corollary 4.13]{harris} gives undecidability of exact finite-dimensional quantum three-colorability. The synchronous tracial characterization in that paper identifies this with existence of finite measurements of zero loss. Both directions above preserve zero at finite dimensions.
+
+Harris~\cite[Example 4.11]{harris} also gives a graph with $\chi_{qa}=3<\chi_q$. To recall the approximation step, its perfect tracial-ultrapower assignment can be represented by one order-three unitary per vertex, using the three spectral projections. Take bounded lifts at an index where the unitarity, cube and forbidden-product defects in tracial $2$-norm are simultaneously small. Approximate by conditional expectations onto a common matrix subalgebra of the hyperfinite factor. These keep uniform operator bounds and change the finitely many defects arbitrarily little. Polar rounding gives unitaries close in $2$-norm. Rounding their spectra to the nearest cube roots costs at most a constant times the cube defect by the scalar inequality on the circle. The spectral projections are quadratic polynomials in the resulting unitaries. Thus finite assignment losses approach zero. No finite assignment has zero loss. The associated channel has cost three at zero and two at all sufficiently small positive tolerances.
+
+In particular there can be no total computable bound on the bath sizes sufficient in the positive instances of either decision problem. Otherwise one could decide each promised instance by checking finitely many real closed field formulas in Theorem~\ref{th:main}. Nor can a uniform algorithm approximate the infimal two-bit error to arbitrary additive precision, since a sufficiently accurate fixed approximation would distinguish the gap.
+
+\subsection{Moving the dichotomy to zero and one bit}
+For this step let $L,L'$ be four-dimensional labels, $P=|0\rangle\langle0|$, and $\pi_X$ the normalized identity on $X$. Define
+\[
+ \mathcal P(\Phi)(Z)=\big[\Phi(Z_{00})+
+       \Tr((I\otimes(I-P))Z)\pi_B\big]\otimes\pi_{L'} .
+\]
+It preserves normalized identities, squareness and rational complex entries whenever applicable. We claim
+\begin{equation}
+                 w_\epsilon(\mathcal P(\Phi))
+                            =\max(0,w_\epsilon(\Phi)-2).              \label{eq:shift}
+\end{equation}
+For necessity prepare the input label with two pure bits and discard the output label. Conversely suppose $\Psi$ simulates $\Phi$ with $w+2$ bits. Use $L$ and $w$ new pure bits as its initial work space of dimension $K=2^{w+2}$. Pinch its zero and nonzero sectors. Leave the zero sector unchanged. On the nonzero sector completely depolarize the system input and the entire $K-1$ dimensional sector, including unused directions. A uniform sign removes coherence between sectors and finite uniform shifts and phases on the nonzero sector give the depolarization. Such controlled unitary averages use only finite mixed randomness.
+
+Run the physical implementation of $\Psi$ and append the free output label. On the zero sector it implements $\Psi$. On the other it replaces the system by
+\[
+                    \omega=(K\pi_B-\Psi(\pi_A))/(K-1)
+\]
+in product with the retained sector reference, since the fully mixed system and work input would give $\pi_B$. For an eigenvalue ratio $x$ of $\Psi(\pi_A)$ relative to $\pi_B$, positivity gives $0\le x\le K$. The corresponding ratio of $\omega$ is $y=(K-x)/(K-1)$ and
+\[
+         |\sqrt y-1|
+            =|\sqrt x-1|\frac{\sqrt x+1}{(K-1)(\sqrt y+1)}
+            \le |\sqrt x-1|/(\sqrt K-1)\le|\sqrt x-1| .
+\]
+Averaging squares shows $F(\omega,\pi_B)\ge F(\Psi(\pi_A),\pi_B)$. Hence each sector satisfies the required fidelity. Keeping a flag gives their weighted average fidelity and discarding it only improves that value. All operations can be combined into one unitary followed by discarding. This proves~\eqref{eq:shift} and completes Theorem~\ref{th:gap}.
+
+\section{The exact dimension-free work curve}\label{sec:curve}
+We now give a uniform bound that uses only the supplied work. It is optimal over all dimensions. For $k=2^w$ put $h=1/k$, $x_\pm=(1\pm\sqrt h)^2$ and define
+\begin{equation}
+ d\mu_h(x)=\frac{\sqrt{(x_+-x)(x-x_-)}}{2\pi h x}
+                     \mathbf1_{[x_-,x_+]}(x)\,dx,\qquad
+                m_k=\int\sqrt x\,d\mu_h(x).                         \label{eq:mp}
+\end{equation}
+This is the mean-one Marchenko--Pastur law of aspect $0<h\le1$. Its role will follow from a direct moment calculation.
+
+\begin{thm}[Worst-case law]\label{th:curve}
+Over all finite normalized-identity-preserving channels,
+\begin{equation}
+ \boxed{\displaystyle
+     \sup_{\Phi}\ \inf_{\Psi\ {\rm at}\ w} P_{\rm worst}(\Phi,\Psi)
+                                 =\sqrt{1-m_k^2}.}                   \label{eq:curve}
+\end{equation}
+Every finite target has an actual finite simulation strictly below that threshold. Finite square unital channels approach it arbitrarily closely. In particular for every $\epsilon>0$,
+\[
+         \sup_\Phi w_\epsilon(\Phi)
+              =\min\{w\in\NN_0:\sqrt{1-m_{2^w}^2}\le\epsilon\}.
+\]
+The supremum at zero tolerance is infinite.
+\end{thm}
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{curve.pdf}
+\end{center}
+The points illustrate~\eqref{eq:curve}, rounded to four decimals. At $k=1$ direct integration gives $m_1=8/(3\pi)$. For $h\downarrow0$ the first two centered moments of $\mu_h$ are $0,h$, and $|x-1|\le2\sqrt h+h$ on its support. Taylor expansion therefore gives $m_k=1-h/8+O(h^{3/2})$. The worst optimal error is asymptotic to $1/(2\sqrt k)$, so the worst required work is $2\log_2(1/\epsilon)+O(1)$ bits. These finite positive-error budgets are consistent with an unbounded exact cost.
+
+\subsection{Moment rules and finite lists}
+Let $G_i$ be independent complex Gaussian matrices of size $e$ by $b$ with independent centered circular entries of variance $1/e$. Let $b,e\to\infty$ with $b/e=\beta>0$ fixed, a rational ratio throughout. Consider an alternating word of $p$ adjoints and $p$ ordinary factors beginning with an adjoint. Take expectation of its trace divided by $b$. The scalar moments at variance one are $\E\bar g^a g^c=\delta_{ac}a!$, so independence gives the pairing rule matching conjugates with unconjugated entries of the same label.
+
+In the limit only noncrossing pairs survive on the ordered $2p$ positions. To see this, identify row endpoints and column endpoints of each paired edge on the cyclic trace walk. The quotient is connected with $p$ paired edges, hence has at most $p+1$ vertices. Each free row or column index gives a factor $e$ or $b$, with total normalization $1/(be^p)$. Only a tree with $p+1$ vertices survives. A leaf away from the starting vertex is traversed in opposite directions at adjacent positions. Removing these positions and iterating gives precisely noncrossing pairings. Conversely erasing an adjacent matched pair leaves a free summation index. It gives weight one for $G_i^*G_i$ and weight $\beta$ for $G_iG_i^*$. This proves the rule. For square matrices it applies to arbitrary words, with both weights one. Tensor coefficients on a separate space retain their order.
+
+We use these calculations for existence of finite lists. At each fixed size the expectations of any finite family of integrable entries can be approximated simultaneously to arbitrary precision by a finite uniform list of realizations, by the law of large numbers. Use a single direct sum over the entire list. Taking list accuracies to zero along increasing dimensions gives the stated limits. In the constructions, the chosen finite list is fixed before simulation. No continuous random source is required.
+
+Now let $\alpha=n/m$, $e=k\alpha b$, $\beta=1/(k\alpha)$ and use
+\[
+           X=\sum_i K_i\otimes G_i,\qquad A_0=X^*X .
+\]
+Write $\cE_b$ for expectation including the normalized bath partial trace, leaving the system operator. The identities
+$\sum K_i^*K_i=I_A$, $\sum K_iK_i^*=\alpha I_B$
+give scalar weights $1$ and $\alpha\beta=h$ on adjacent erasure in $\cE_b(A_0^p)$. All limiting moments are scalar multiples of $I_A$.
+
+Let $M(z)$ be their scalar generating series and $N(z)$ the series for a word starting on the opposite side. Pairing the first factor and splitting the inside and outside of that pair gives
+\[
+               M=(1-zN)^{-1},\qquad N=(1-hzM)^{-1}.
+\]
+Consequently $hzM^2-(1+(h-1)z)M+1=0$. The branch $M(0)=1$ gives
+\[
+       u^{-1} M(1/u)
+           =\frac{u+h-1-\sqrt{(u-x_-)(u-x_+)}}{2hu}
+\]
+with the square root asymptotic to $u$ at infinity. Its jump across the cut gives~\eqref{eq:mp}. Equivalently integrate around the cut to recover the moments. There is no pole of positive mass at zero for $h\le1$. The number of pairings is at most $4^p$ and all scalar weights here are at most one.
+
+Thus $\cE_b f(A_0)\to I_A\int f\,d\mu_h$ for continuous $f$ of at most polynomial growth. Test on finitely many pure states spanning the Hermitian matrices. For each, the scalar spectral probability measures are tight by the first moment. Higher moments bound the tails of each fixed moment, and the compactly supported limiting measure is moment determinate. This proves convergence and allows the stated continuous functions.
+
+\subsection{Strict upper bound for every individual finite target}
+Take a polar isometry $U$ of $X$, extended on the kernel. The leading overlap $\cE_b U^*X$ tends to $m_k I_A$. We improve this strictly while preserving the dimensions of the physical realization through direct sums. Define
+\[
+ Y_i=G_iG_i^*G_i-(1+\beta)G_i,\qquad
+ \Delta=\sum_i K_i\otimes Y_i,\qquad H_0=\sum_i(K_i^*K_i)^2 .
+\]
+In the limiting inner product $\E\Tr(B^*C)/b$ the $G_i$ are orthonormal, the $Y_i$ are orthogonal of squared norm $\beta$, and the two lists are mutually orthogonal. Distinct labels are orthogonal by independent phases. The same-label calculation uses the first three moments $1,1+\beta,1+3\beta+\beta^2$ of $G_i^*G_i$, directly from the pairing rule even when $\beta>1$. Also $H_0\succeq I_A/r$, by summing $(K_i^*K_i-I_A/r)^2$.
+
+We need the mixed moments
+\begin{equation}
+ \lim_b\cE_b(A_0^p X^*\Delta)
+   =\frac{H_0}{\alpha}\int x^{p+1}(x-1-h)\,d\mu_h(x),\qquad p\ge0. \label{eq:cubic}
+\end{equation}
+To verify this, compare the last triple of $X X^*X$ with $G_iG_i^*G_i$ multiplied by $K_i$. In the first case the two possibilities for a pair internal to this triple contribute $(1+h)X$ in the pairing formula. For the second they contribute $(1+\beta)G_i$ times $K_i$. No pairing can contain both internal pairs. Subtracting these terms leaves exactly the pairings connecting all three positions to earlier factors. Noncrossing forces reverse order on these connections. Each remaining earlier interval pairs internally and collapses to the same scalar in the two formulas. For the connections themselves, the unrestricted system factor is
+\[
+        \sum_{i,j,l} K_l^* K_j K_i^* K_i K_j^* K_l=\alpha I_A .
+\]
+With the same label on all positions it is $\sum_i K_i^*K_i K_i^*K_i=H_0$. Bath weights depend only on the pairing. Comparing with $A_0^pX^*(XX^*X-(1+h)X)$ proves~\eqref{eq:cubic}.
+
+In particular
+\begin{equation}
+ \lim_b\cE_b(U^*\Delta)=-\frac{a_k}{\alpha}H_0,\qquad
+           a_k=(1+h)m_k-\int x^{3/2}d\mu_h(x)>0 .                  \label{eq:polar-limit}
+\end{equation}
+Indeed approximate $x^{-1/2}$ by polynomials $p_0$ in $L^2(x\,d\mu_h)$. The limiting squared error of $U-Xp_0(A_0)$ on any pure system input with normalized bath is
+$\int (1-\sqrt x\,p_0(x))^2 d\mu_h(x)$
+by $U^*X=\sqrt{A_0}$ and $U^*U=I$. There is no atom at zero. Cauchy--Schwarz bounds its overlap with $\Delta$, whose second moments remain bounded. Apply~\eqref{eq:cubic} and take the approximation limit. This covers $k=1$ and any kernel extension. Finally the mean of $x$ under weighting by $\sqrt x$ is strictly smaller than under weighting by $x$, since the covariance of $x$ and $\sqrt x$ under the former weighting is positive. The latter mean is $1+h$. This proves the strict sign.
+
+For fixed $t>0$ set $B_i=(G_i-tY_i)/\sqrt{1+\beta t^2}$. Take finite uniform lists and direct sums, including the original polar isometries. The normalized Gram of the resulting $B_i$ tends to identity. Multiply the label map by the inverse square root of that Gram to make it exactly isometric. For the fixed finite set of labels this changes each matrix by a vanishing normalized Hilbert--Schmidt norm. Thus every input overlap changes by a quantity tending uniformly to zero by Cauchy--Schwarz. With list length $N$ the bath and discarded dimensions are exactly $bN,eN$.
+
+The limiting Hermitian overlap matrix of the physical polar isometries with these embedded target columns, by~\eqref{eq:polar-limit}, is
+\[
+                    \frac{m_k I_A+t a_k H_0/\alpha}
+                              {\sqrt{1+\beta t^2}} .
+\]
+For sufficiently small fixed positive $t$ it is strictly above $m_k I_A$, and the same holds at some finite sizes. Equation~\eqref{eq:overlap} then guarantees a finite physical simulator with the claimed strict improvement for every input including its reference.
+
+\section{A uniform inequality for arbitrary bath coefficients}\label{sec:resolvent}
+Here we prepare the converse of Theorem~\ref{th:curve}. Let $\ell_i,\ell_i'$ be the left creation isometries for two copies of each label on the Hilbert space with orthonormal basis all finite words in these $2r$ letters, including the empty word. They have mutually orthogonal ranges. Write
+\[
+                    c_i=\ell_i+(\ell_i')^* .
+\]
+Expectation in the empty word counts exactly the noncrossing pairings respecting labels and matching adjoint with ordinary factors. In every surviving term a pushed letter must be removed in reverse order. This rule is cyclically invariant and defines a trace on the generated algebra. We write $\cE$ for this expectation leaving any other matrix factor intact. Each $\|c_i\|\le2$.
+
+\begin{lem}\label{lem:free}
+Let $B_i$ be arbitrary matrices of size $kb$ by $b$ satisfying $\tau\sum_i B_i^*B_i\le1$, with $\tau=\Tr/b$ on both spaces, so $\tau I_{kb}=k$. Then
+\[
+                    \tau\cE|X|\le m_k,\qquad X=\sum_i c_i\otimes B_i .
+\]
+\end{lem}
+\begin{proof}
+Set $\cL(F)=\sum_i B_i F B_i^*$ and $\cL^*(G)=\sum_i B_i^*G B_i$. For $t>0$ take positive definite matrices
+\[
+             F=\cE\frac{t}{t^2+X^*X},\qquad
+             G=\cE\frac{t}{t^2+XX^*}.
+\]
+Pairing the first factor in the resolvent power series gives
+\begin{equation}
+      F=(tI+\cL^*(G))^{-1},\qquad G=(tI+\cL(F))^{-1}.               \label{eq:dyson}
+\end{equation}
+Explicitly the moment series of $X^*X$ satisfies $M=I+z\cL^*(N)M$ with $N$ the series for $XX^*$. The analogous equation holds on reversing the two sides. Substitute $z=-1/t^2$ for large $t$. After multiplying out the inverses, real analyticity extends the identities to all $t>0$.
+
+Let $f_i,g_j$ denote the eigenvalues of $F,G$ and $P_i,Q_j$ their spectral projections. Form the nonnegative array $w_{ij}=f_i g_j\tau(Q_j\cL(P_i))$. The row and column sums from~\eqref{eq:dyson} are $(1-t f_i)\tau P_i$ and $(1-tg_j)\tau Q_j$. Its total mass is
+\[
+                a=1-t\tau F=k-t\tau G
+                      =\tau\cE\frac{X^*X}{t^2+X^*X}.
+\]
+For $a>0$ the means under $w/a$ satisfy
+\[
+    \bar f=\frac{\tau F-t\tau F^2}{a}\le\tau F,\qquad
+    \bar g=\frac{\tau G-t\tau G^2}{a}\le\tau G/k
+\]
+by Cauchy--Schwarz. The function $1/(fg)$ has positive definite Hessian on the positive quadrant. Jensen yields
+\begin{equation}
+        1\ge\sum_{ij}\frac{w_{ij}}{f_i g_j}
+          \ge\frac{a}{\bar f\bar g}
+          \ge \frac{a t^2}{(1-a)(1-a/k)} .                          \label{eq:jensen}
+\end{equation}
+For the measure in~\eqref{eq:mp}, $a_0(t)=\int x/(t^2+x)\,d\mu_h(x)$ satisfies $a_0 t^2=(1-a_0)(1-a_0/k)$ by its generating series. Since $a\in[0,1)$,~\eqref{eq:jensen} gives $a\le a_0(t)$, also true if $a=0$. Integration using
+$\sqrt x=(2/\pi)\int_0^\infty x/(t^2+x)\,dt$
+proves the lemma by positivity.
+\end{proof}
+
+\section{Finite channels approaching the universal threshold}\label{sec:hard}
+Fix $r\ge4$. Take square matrices $Z_i$ of a common dimension $d$ whose normalized traces of all words in them and their adjoints converge to those of $c_i$ along a sequence of dimensions. They exist by the square Gaussian pairing rule. At stage $j$ choose a base dimension making the expectations of every word of degree at most $j$ accurate within $1/j$. Use one direct sum over a common finite uniform list approximating these finitely many expectations to within $1/j$. Let $j\to\infty$.
+
+Put $M_i=Z_i/\sqrt r$, $P=\sum_iM_i^*M_i$, $Q=\sum_iM_i M_i^*$ and $\tr_d=\Tr/d$. By the fourth-order pairings,
+\begin{equation}
+   \tr_d P,\tr_d Q\longrightarrow1,\qquad
+   \tr_d(P-I)^2,\tr_d(Q-I)^2\longrightarrow1/r.                     \label{eq:second}
+\end{equation}
+These matrices need not yet define channels. Correct both sums using
+\[
+       T=\max(I,P)^{-1/2},\quad L=\max(I,Q)^{-1/2},\qquad
+                       K_i=L M_i T ,
+\]
+where the maxima use spectral calculus. Both Kraus sums of the $K_i$ are at most identity. Moreover
+\begin{equation}
+       \limsup_d\left(\sum_i\|M_i-K_i\|_{2,d}^2\right)^{1/2}
+                         \le 2/\sqrt r.                              \label{eq:clip}
+\end{equation}
+Split $M_i-K_i=M_i(I-T)+(I-L)M_i T$ and use $(\sqrt x-1)_+^2\le(x-1)^2$ in~\eqref{eq:second} for the two squared list norms.
+
+The positive deficits $D_R=I-\sum_i K_i^*K_i$ and $D_L=I-\sum_i K_iK_i^*$ have equal ordinary trace $u$. If $u>0$, add the operators $K'_{ac}=D_L^{1/2}|a\rangle\langle c|D_R^{1/2}/\sqrt u$ for all basis pairs. Their two sums fill the deficits exactly. If $u=0$, add none. The resulting square channel $\Phi_{r,d}$ is unital and trace preserving. By the reverse triangle inequality on the normalized lists in~\eqref{eq:second}--\eqref{eq:clip},
+\begin{equation}
+       \limsup_d\sum_{ac}\|K'_{ac}\|_{2,d}^2
+                      =\limsup_d\tr_d D_R\le4/\sqrt r.              \label{eq:fill}
+\end{equation}
+
+\subsection{Uniformity in an arbitrary bath dimension}
+Take any physical simulator and probe with a maximally entangled input. The overlap formula~\eqref{eq:uhl} and a sufficiently large free spectator give an isometric embedding of the ideal environment. This also works for the nonminimal Kraus list just constructed, either directly in~\eqref{eq:uhl} or by isometric extension from the minimal support. The coefficient matrices $A_i,A'_{ac}$ of size $kb$ by $b$ therefore form a normalized Hilbert--Schmidt orthonormal list. The probe root fidelity is at most
+\begin{equation}
+       \frac1{db}\left\|\sum_i K_i\otimes A_i+
+                         \sum_{ac}K'_{ac}\otimes A'_{ac}\right\|_1.  \label{eq:probe}
+\end{equation}
+The trace norm divided by $db$ is at most the Hilbert--Schmidt norm divided by $\sqrt{db}$ since the domain dimension is $db$. By orthonormality,~\eqref{eq:clip}--\eqref{eq:fill} allow replacing this operator by $\sum_i M_i\otimes A_i$ at a cost in the limsup of at most $2/\sqrt r+2/r^{1/4}$, independent of the bath.
+
+We claim
+\begin{equation}
+          \limsup_d\sup_{b,A_i}
+           \frac1{db}\left\|\sum_i M_i\otimes A_i\right\|_1\le m_k, \label{eq:uniform}
+\end{equation}
+where only $\tau A_i^*A_i=1$ is needed for each $i$. Truncate each $A_i$ by removing singular values greater than $L_0$, obtaining $A_i^{(L_0)}$. Its discarded normalized trace norm is at most $1/L_0$. By multiplicativity on tensor products, Cauchy--Schwarz over $i$ and~\eqref{eq:second}, the limsup of this cost is at most $\sqrt r/L_0$. Hold $r,L_0$ fixed.
+
+Compare $X_d=\sum_i Z_i\otimes A_i^{(L_0)}/\sqrt r$ to $X=\sum_i c_i\otimes A_i^{(L_0)}/\sqrt r$ in Lemma~\ref{lem:free}. For every fixed polynomial $p$,
+\[
+          (db)^{-1}\Tr p(X_d^*X_d)-\tau\cE p(X^*X)\longrightarrow0
+\]
+uniformly in $b$ and the clipped matrices. Expand in words. There are only finitely many scalar words at fixed $r,p$. The corresponding coefficient traces are bounded by products of operator norms on the clipped side, since they are normalized on the input. No operator-norm bound on the finite $Z_i$ is needed.
+
+Now $\|X\|\le2\sqrt r L_0$. For $R>4r L_0^2$ every odd-order Taylor polynomial of $\sqrt x$ about $R$ majorizes it on the entire nonnegative half-line. This follows from its negative even derivatives and continuity at zero. These polynomials converge uniformly on $[0,R]$ by the absolutely summable binomial series for $\sqrt{1-y}$ on $[0,1]$. Apply a majorant to $X_d^*X_d$, use uniform moment comparison and approximate on the bounded spectrum of $X^*X$. The lemma applies since $\tau\sum_i(A_i^{(L_0)})^*A_i^{(L_0)}/r\le1$. This proves the bound $m_k$ for the clipped expression. Finally let $L_0\to\infty$ to get~\eqref{eq:uniform}.
+
+\subsection{Conclusion}
+For each fixed $r$ the limsup over $d$ of the best worst-case root fidelity on these finite channels is at most $m_k+2/\sqrt r+2/r^{1/4}$. Let $r$ tend to infinity. This proves the lower bound of~\eqref{eq:curve}. It allows the bath size to vary arbitrarily with the target. The strict finite construction in Section~\ref{sec:curve} proves the reverse inequality even at the threshold. Every smaller integer budget than the one stated in Theorem~\ref{th:curve} is ruled out on some finite channel by the supremum just established. Finally $m_k<1$ by strict concavity at every finite $k$, so at zero error no uniform finite budget exists. This proves Theorem~\ref{th:curve}.
+
+\section{Scope of the results and earlier work}
+The resource is an initially pure register of an integer number of qubits. All free registers are finite and maximally mixed. General logical work costs~\cite{faist} and coherence costs with energy gaps~\cite{tajima} involve other resource conventions. The zero-Hamiltonian question of Tajima and Takagi is the one treated here. The qubit case has finite mixed implementations~\cite{bala}. For extreme channels Alexander~\cite{alex} gives exact and robust lower bounds in a thermal model.
+
+Three earlier contributions are especially relevant. Han~\cite{han} obtained the exact squared one-bit error $(3-2\sqrt2)/6$ for the antisymmetric qutrit Werner--Holevo target. Titov~\cite{titov} determined the error throughout a qutrit Werner--Holevo segment. Damb\"ock~\cite{dambock} established the exact graph representation behind Section~\ref{sec:gap} and quantitative odd-cycle bounds. We use his representation and the established mathematical inputs identified above. The individual-channel theorem, the transfer of a fixed loss gap, and the dimension-free curve have different roles. In particular the sharp uniform curve by itself does not identify the cost of a specified channel.
+
+The proof is mathematical. The figure illustrates the one-dimensional integral in~\eqref{eq:mp}. No numerical assertion, external checker run, finite-rank refinement or extension to infinite baths is needed for any theorem in this paper.
+
+\begingroup
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{bo} C. B\'eny and O. Oreshkov, \emph{Approximate simulation of quantum channels}, \arxiv{1103.0649}, especially Theorem 3.
+\bibitem{cm} E. Culf and K. Mastel, \emph{RE-completeness of entangled constraint satisfaction problems}, \arxiv{2410.21223v2}, Definition 4.11, Corollary 4.18, Lemma 8.2 and Theorem 8.7.
+\bibitem{harris} S. J. Harris, \emph{Universality of graph homomorphism games and the quantum coloring problem}, \arxiv{2305.18116v2}, especially Example 4.11 and Corollary 4.13.
+\bibitem{kn} C. B. Kidmose-Frederiksen and A. L. Nielsen, \emph{Quantum $n$-coloring is undecidable for every $n\ge3$}, \arxiv{2610.05280}, Lemma 3.1.
+\bibitem{faist} P. Faist, F. Dupuis, J. Oppenheim and R. Renner, \emph{The minimal work cost of information processing}, \arxiv{1211.1037}.
+\bibitem{tajima} H. Tajima and R. Takagi, \emph{Gibbs-preserving operations requiring infinite amount of quantum coherence}, \arxiv{2404.03479v3}, section on upper bounds.
+\bibitem{bala} I. Bala, P. Parashar and S. Rana, \emph{Unital qubit channels are $3$-noisy}, \arxiv{2611.03894}.
+\bibitem{alex} R. Alexander, \emph{Gibbs-preserving covariant maps requiring large amounts of free energy}, \arxiv{2612.02405}, Lemma 7 and Theorem 1.
+\bibitem{han} J.-H. Han, \emph{Exact one-work-qubit error threshold for the qutrit Werner--Holevo channel}, \pcissue{408}.
+\bibitem{titov} D. Titov, \emph{The exact purified-distance work cost throughout the qutrit Werner--Holevo family}, \pcissue{608}.
+\bibitem{dambock} J. Damb\"ock, \emph{A graph family of unital channels with exact work costs and robust odd-cycle obstructions}, \pcissue{442}.
+\end{thebibliography}
+\endgroup
+\end{document}
