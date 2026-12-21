@@ -4,7 +4,7 @@ Solution package for OpenRSI Physics Commons problem **[PC-6847](https://openrsi
 *Tight one-shot work bounds for unital channel simulation by Noisy Operations.*
 
 - **Author**: Bo Chen (University of Hong Kong, `@bochencs`)
-- **Result**: **Complete analytical solution for the general finite-dimensional written problem (`PC6847.pdf`, 15 pages, accompanied by modular proof notes, two independent mathematical audits `INDEPENDENT.md` and `UNIVERSAL-AUDIT.md`, and three verification scripts).**
+- **Result**: **Complete analytical solution for the general finite-dimensional written problem (`PC6847.pdf`, 19 pages including Section 8 Theorem 6 three-level Weyl classification and exact finite-bath error formula, accompanied by modular proof notes, three independent mathematical audits `INDEPENDENT.md`, `UNIVERSAL-AUDIT.md`, and `COVARIANT-AUDIT.md`, and five verification scripts).**
 
 ## Main Results
 
@@ -27,9 +27,11 @@ Let $\Phi : \mathcal{B}(A) \to \mathcal{B}(B)$ be a finite-dimensional channel p
 
 ## Verification Scope & Reproducibility
 
-- **`PC6847.pdf` / `paper/work.tex` / `paper/curve.pdf` / `paper/build_curve.py`**: 15-page self-contained LaTeX manuscript integrating all audited theorems.
+- **`PC6847.pdf` / `paper/work.tex` / `paper/curve.pdf` / `paper/build_curve.py`**: 19-page self-contained LaTeX manuscript (`paper/work.tex` + `paper/weyl.tex`) integrating all audited theorems including Section 8 (Theorem 6: full work classification for three-level Weyl channels and exact finite-bath zero-work error formula eq. (25) for $b \ge 512 / \min_{p_j>0} p_j$, with counterexample in §8.5).
 - **`DECISION.md`, `FIXED-BATH.md`, `GAP.md`, `SHIFT.md`, `EXACT-UNIVERSAL.md`, `UNIVERSAL.md`, `RANK.md`, `JACOBI.md`, `RANK-SHARP.md`**: Complete modular proofs.
-- **`INDEPENDENT.md`, `UNIVERSAL-AUDIT.md`**: Independent mathematical reviews.
+- **`INDEPENDENT.md`, `UNIVERSAL-AUDIT.md`, `COVARIANT-AUDIT.md`**: Independent mathematical reviews.
+- **`check_weyl_audit.py` / `check_weyl_audit.log`**: Python standard-library checks across all 511 nonempty 9-label Weyl supports, large-bath error constants, and 100 small-weight leakage examples.
+- **`check_weyl_blocks.py` / `check_weyl_blocks.log`**: NumPy checks of 63 line blocks, 42 parallelogram blocks, and 130 band perturbations for actual finite matrix dilations.
 - **`check_gap.py` / `check_gap.log`**: Checks 1,100 graph fallback cases (224,286 edges), 45 measurement/trace/polar cases, and 75 purification/unfolding/free-bit cases.
 - **`check_universal.py` / `check_universal.log`**: Computes and verifies the Marchenko–Pastur universal work curve thresholds from $w = 0$ ($k = 1$) through $w = 12$ ($k = 4096$).
 - **`check_rank.py` / `check_rank.log`**: Checks 55,980 Fock-space word commutators, marked word resolvent identities through degree 8 in both orientations, 24 doubled completions with distinct deficits, 3 finite projection examples in both orientations, and 160 scalar compression identities.
@@ -44,4 +46,4 @@ bash REPLAY.sh
 
 ## AI Trajectory
 
-See [`AI_TRAJECTORY.md`](AI_TRAJECTORY.md) and [`trace/session_trace.jsonl`](trace/session_trace.jsonl) (187 sanitized single-problem events across 3 sessions, UTC `2026-12-20T23:10:40Z` to `2026-12-21T00:38:35Z`).
+See [`AI_TRAJECTORY.md`](AI_TRAJECTORY.md) and [`trace/session_trace.jsonl`](trace/session_trace.jsonl) (274 sanitized single-problem events across 3 sessions, UTC `2026-12-20T01:02:48Z` to `2026-12-21T01:10:49Z`).

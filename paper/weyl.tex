@@ -1,0 +1,165 @@
+\section{A complete example in dimension three}\label{sec:weyl}
+
+We apply the finite-bath viewpoint to all qutrit Weyl-covariant channels. Write
+$\omega=\exp(2\pi\mathrm i/3)$, $X|j\rangle=|j+1\rangle$ and $Z|j\rangle=\omega^j|j\rangle$, with indices modulo three. Use $W_s=X^{s_1}Z^{s_2}$ for $s$ in the affine plane $\mathbb F_3^2$. These channels are exactly
+\[
+                 \Phi_p(\rho)=\sum_s p_s W_s\rho W_s^*
+\]
+for probability vectors $p$. Indeed the nine normalized vectors obtained by applying $W_s$ on half of a maximally entangled state are an orthonormal Bell basis. They have distinct characters for the commuting operators $W_a\otimes\overline{W_a}$. Covariance makes the normalized Choi state diagonal in this basis, and every such probability law gives a covariant channel.
+
+A direction in this plane has three parallel lines. Mark the direction if at least one line misses $S=\{s:p_s>0\}$. For a probability vector $q$ write $q(L)=\sum_{s\in L}q_s$. Define
+\begin{equation}
+ \mathcal Q_b(S)=
+ \{q:\ \operatorname{supp}q\subseteq S,\quad bq(L)\in\mathbb Z
+                           \text{ for every line in every marked direction}\}.
+ \label{eq:weyl-grid}
+\end{equation}
+The marking is always determined by $p$. A condition on a line missing $S$ is automatic.
+
+\begin{thm}[Qutrit Weyl channels]\label{th:weyl}
+For every $\epsilon>0$ the work cost is zero. At $\epsilon=0$ it is zero precisely when all line masses $p(L)$ in marked directions are rational. Otherwise the exact cost is one pure bit.
+
+More precisely, at zero work and prescribed mixed bath dimension $b$, exact realization requires $p\in\mathcal Q_b(S)$, and this condition suffices when $b\min_{s\in S}p_s\ge12$. Put $a=\min_{s\in S}p_s$. For every $b\ge 512/a$, the optimal worst-case purified error at zero work is exactly
+\begin{equation}
+       \boxed{\displaystyle
+       \min_{q\in\mathcal Q_b(S)}
+                      \sqrt{1-\left(\sum_{s\in S}\sqrt{p_s q_s}\right)^2}.}
+       \label{eq:weyl-fixed}
+\end{equation}
+The sufficient size constants are conservative.
+\end{thm}
+
+For two labels of positive weight $t,1-t$, the zero-error criterion recovers the rationality obstruction of Musat~\cite[Proposition 3.6]{musat}. Formula~\eqref{eq:weyl-fixed} minimizes over the $b+1$ weights $j/b$. In contrast, if $S$ contains all nine labels there are no line constraints, and every sufficiently large bath works exactly for arbitrary real weights. A four-point rectangle with two rows and two columns requires rational row and column sums and permits irrational individual entries.
+
+\subsection{Band mass and an integer constraint}
+At zero work the joint unitary on the system and bath can be expanded as
+$U=\sum_s W_s\otimes C_s$.
+Measuring the reference-assisted output on the maximally entangled input in the Bell basis gives the probabilities
+\[
+                         q_s=b^{-1}\Tr C_s^*C_s .
+\]
+Root fidelity of this measurement is an upper bound on worst-case root fidelity. For an actual Weyl channel $\Phi_q$ equality holds. The Bell states give the upper bound and the two Kraus dilations with the same label give overlap $\sum_s\sqrt{p_s q_s}$ on every input.
+
+Any three parallel lines can be viewed as three cyclic shift bands. To see this, translate labels by left multiplication by a Weyl operator. Choose a nonzero direction vector $u$ and a transverse vector $v$. In an eigenbasis of $W_u$, the operator $W_v$ permutes the three eigenspaces cyclically, since $W_uW_v=\zeta W_v W_u$ with $\zeta$ a primitive cube root. Ordering and rephasing the eigenvectors gives $W_u$ diagonal with entries $\zeta^j$ and $W_v$ the forward shift, up to phases. Products represent $W_{iv+ju}$ up to scalar phases. Relabel the bands so one missing line is the last band.
+
+Write $U=A+B+C$ with shifts $0,1,2$ and with $b$ by $b$ blocks $A_j,B_j,C_j$ on input label $j$. The normalized squared Hilbert--Schmidt norms on the full $3b$-dimensional space are the respective line masses by orthogonality of the Weyl operators. Write $x$ for the first and $z$ for the last. We claim
+\begin{equation}
+                   \operatorname{dist}(x,b^{-1}\mathbb Z)\le13z .
+                   \label{eq:weyl-round}
+\end{equation}
+By taking separate shift bands in $U^*U$ and $UU^*$ we obtain
+\[
+ A^*A+B^*B+C^*C=I,\qquad AB^*+BC^*+CA^*=0.
+\]
+All three summands of $U$ are contractions. For $R=A^*A$,
+\[
+      \Tr(R-R^2)=\|AB^*\|_2^2+\|AC^*\|_2^2
+                          \le5\|C\|_2^2 .
+\]
+Thus in at least one input block $R_j=A_j^*A_j$ the trace of $R_j-R_j^2$ divided by $b$ is at most $5z$. Rounding its eigenvalues to $0,1$ changes their normalized sum by at most $10z$, since $\min(t,1-t)\le2t(1-t)$ on $[0,1]$. Let $x_j,y_j,z_j$ be the squared norms of the three input blocks divided by $b$. Column and row normalization give
+\[
+ x_j+y_j+z_j=1,\qquad x_{j+1}+y_j+z_{j-1}=1 .
+\]
+Hence any two $x_j$ differ by at most $\sum_j z_j=3z$. Their mean is $x$, proving~\eqref{eq:weyl-round}. In particular an exact simulation has $q=p$, and taking $z=0$ in each marked direction proves the required integer condition.
+
+\subsection{Finite implementations that adjust real weights}
+We use two families of finite unitaries. A block of bath dimension $d$ implementing distribution $r$ contributes the vector of counts $dr$ when used in a bath direct sum. Counts add under direct sums. Each family below has a center with integral counts at most one per label, and can change its counts by $t v$ for every $|t|\le1/2$ along the indicated vector $v$. Write $e_i$ for a coordinate vector of a label.
+
+\textbf{Three collinear labels.}
+For any pair $i,j$ on a full line take $v=e_i-e_j$. Dimension three suffices with center counts $(1,1,1)$. In the coordinates above it is enough to realize a law $r$ on $I,Z,Z^2$ with $z=\sum_l r_l\omega^l$ satisfying $|z|<1/3$. The required counts give $|z|\le\sqrt3/6$. The polynomial
+\[
+                    T^3-3zT^2+3\bar zT-1
+\]
+has three unit-circle roots. At $T=\exp(\mathrm i\theta)$ divide by $2\mathrm i\exp(3\mathrm i\theta/2)$ to obtain
+$\sin(3\theta/2)-3\operatorname{Im}(z\exp(\mathrm i\theta/2))$.
+Its signs alternate at $\pi/3,\pi,5\pi/3,7\pi/3$. The roots have product one and sum $3z$, so they are the three cyclic ratios $u_{j+1}\bar u_j$ of unit phases. Expand $\operatorname{diag}(u_j)=\sum_l c_l Z^l$. Then $\sum_l|c_l|^2\omega^l=z$ by averaging the ratios, so $|c_l|^2=r_l$ by Fourier inversion. Averaging conjugations of this diagonal unitary by $I,X,X^2$ removes the cross terms exactly and uses a three-dimensional mixed bath.
+
+\textbf{A parallelogram.}
+Take labels $0,u,v,u+v$ after translation, with $u,v$ independent. In this order use the direction $(1,-1,-1,1)$. With the same coordinate convention as above, define a joint unitary with the two shift bands $0,1$ by
+\[
+ A_j=\begin{pmatrix}\sqrt s\\ \zeta^j\sqrt{1-s}\end{pmatrix}
+                 \langle0|,\qquad
+ B_j=\begin{pmatrix}\sqrt{1-s}\\-\zeta^{j+1}\sqrt s\end{pmatrix}
+                 \langle1|,\qquad 0\le s\le1.
+\]
+In each output label $j$ the two columns from $A_j,B_{j-1}$ form an orthonormal basis. The four coefficient matrices of the Weyl expansion are multiples of four distinct matrix units. Tracing out the two-dimensional mixed bath therefore gives probabilities $(s,1-s,1-s,s)/2$. Use two copies by direct sum and take $s=1/2+t/2$ to obtain the stated variation about the four counts $(1,1,1,1)$.
+
+\subsection{Spanning the permitted variations}
+Fix $q\in\mathcal Q_b(S)$. Consider real counts on $S$ with total $b$ and the same marked line sums as $bq$. This affine space contains an integer vector, possibly signed. Its translation space is spanned by the preceding directions with support in $S$. Here are all cases.
+
+\begin{itemize}
+ \item If no line is missing there is a full line. Otherwise, writing $n=|S|$, each direction has exactly $n-3$ lines with two points. Counting pairs gives $\binom n2=4(n-3)$, impossible. Fix a full line. Each point outside it can be joined to a point on the other outside parallel line, which is nonempty. Their joining line meets the full line and is also full. Thus full-line pairs form a connected graph, so their differences span the sum-zero space. Any integer vector of total $b$ works.
+ \item If a line is missing, write $S$ in at most two rows parallel to it. If one row is full, all other directions meet $S$ on every line. Only row totals matter. Place the integral totals on one point per row. Differences within a full row are available directly. A second row with two points can be adjusted by a parallelogram including two points of the full row. The induced change on the full row can be canceled there.
+ \item Otherwise each row has at most two points. Choose transverse columns so the shorter row aligns with a subset of the longer one. For two pairs translate one pair along the row to align the missing positions, which amounts to choosing the column direction. With one point align that point. Thus $S$ fits in a two-by-two rectangle, possibly with missing entries. Row and column sums are integral. If any corner is missing these sums force all entries to be integers. For the full rectangle the other directions have no missing line. An integer choice of the first entry gives an integer solution by subtraction, and the sole variation is the parallelogram direction.
+\end{itemize}
+
+Choose a basis of at most eight of the indicated vectors $v_i$. From an integer vector $m$ in the affine space, expand $bq-m$ in this basis and round the real coefficients to nearest integers. This gives
+\[
+                bq=m'+\sum_i t_i v_i,\qquad
+                m'\in\mathbb Z^S,\quad |t_i|\le1/2 .
+\]
+When $bq_s\ge12$ for every $s\in S$, each entry of $m'$ is at least eight. Reserve the integral center counts of one block per basis vector, at most eight per label. Realize the remaining nonnegative integer counts by the individual Weyl unitaries. Insert the variations $t_i$ in the reserved blocks. The direct sum implements $q$ at exactly bath size $b$.
+
+Rational marked line masses allow a sufficiently large multiple of their denominators. With one pure qubit, any two-label distribution is feasible by a two-Kraus dilation at bath size one. Its direct double has center counts $(1,1)$ and permits any required variation along that pair. The same basis rounding with all pair directions therefore implements every $p$ with one bit. Finally rational probability vectors approximate $p$ arbitrarily well and need zero work, proving the unrestricted work statement.
+
+\subsection{Why support leakage never improves the large-bath optimum}
+Rounding $bp$ by floors and distributing the deficit among distinct labels of $S$ gives a rational law of denominator $b$ with each entry within $1/b$ of $p$. Controlled Weyl unitaries realize this at bath size $b$. Its purified error is bounded by the Euclidean distance of square-root probability vectors, at most
+\[
+                   \delta=3/(b\sqrt a)\le3\sqrt a/512
+\]
+under the size assumption in~\eqref{eq:weyl-fixed}. For any law $q$ with classical purified distance at most $\delta$ to $p$, the Euclidean distance of the square-root vectors is at most $\sqrt2\delta$. Thus for every $s\in S$,
+\[
+ \left|\sqrt{q_s/p_s}-1\right|\le L:=3\sqrt2/(ba),\qquad
+                 |q_s/p_s-1|\le2L+L^2.
+\]
+In particular the maximizing law for the classical affinity on the compact set $\mathcal Q_b(S)$ has all counts on $S$ above $12$, so the preceding direct sum achieves the proposed optimum.
+
+For the converse take an optimal unitary and its Bell probabilities $q$. Their classical purified distance to $p$ is at most $\delta$. By Cauchy--Schwarz on $S$ their leakage satisfies $h=\sum_{s\notin S}q_s\le\delta^2$. We will adjust $q|_S$ to a law $\tilde q\in\mathcal Q_b(S)$ at a cost
+\begin{equation}
+                   \sum_{s\in S}|\tilde q_s-q_s|\le84h .          \label{eq:weyl-repair}
+\end{equation}
+If no direction is marked, restore $h$ on one label. Otherwise use the same rows as above. Prescribe their masses to be multiples of $1/b$ summing to one. For two occupied rows round the first actual line mass to nearest using~\eqref{eq:weyl-round} with $z\le h$ and prescribe the complementary mass on the other. Each change from the restricted row totals is at most $14h$, since the original two restricted masses sum to $1-h$ and the first actual line has at most $h$ outside $S$. With one occupied row prescribe one. In the full-row case make each change on one point of its row.
+
+In the remaining rectangle case prescribe the occupied column masses in the same way. The bipartite graph on occupied rows and columns with an edge at each point of $S$ is connected by the alignment used above. On a spanning tree solve for the changes with prescribed row and column sums by successively removing leaves. The totals agree. Each change is the signed imbalance of either component cut off by its edge. Taking the smaller component gives at most $2\cdot14h$ since there are at most four vertices. There are at most three edges. This proves~\eqref{eq:weyl-repair}. As before the marked line conditions all follow, including for partially filled rectangles.
+
+Throughout the line segment joining the restricted and corrected vectors each coordinate differs from $p_s$ by a relative error at most
+\[
+           2L+L^2+84\delta^2/a\le
+            6\sqrt2/512+(18+756)/512^2 <1/50 .
+\]
+This verifies positivity. The coordinate derivatives of $\sum_{s\in S}\sqrt{p_s q_s}$ are within $1/192$ of $1/2$. Since the total correction is $h$, the affinity increases by at least $h/2-84h/192=h/16$.
+
+The Bell probe upper bound for the optimal unitary is thus no larger than the attainable classical maximum. This proves~\eqref{eq:weyl-fixed} and completes Theorem~\ref{th:weyl}.
+
+\subsection{The size dependence is necessary}
+The order $1/a$ of the sufficient threshold cannot be reduced uniformly. Let $b$ be a multiple of three and take a law $(1-t,t,0)$ on the three diagonal Weyl labels with $t=1/(8b)$. The best law in~\eqref{eq:weyl-grid} is $(1,0,0)$, of squared error $t$. Indeed for any other allowed second weight $y\ge 8t$,
+\[
+        t/(1-t)< y/4 \le y/(1+\sqrt{1-y})^2 ,
+\]
+so $\sqrt{(1-t)(1-y)}+\sqrt{ty}<\sqrt{1-t}$. In contrast, averaging conjugations of $\operatorname{diag}(e^{\mathrm i\theta},1,1)$ by the three cyclic shifts realizes $(1-2x,x,x)$ for $x=|e^{\mathrm i\theta}-1|^2/9$. Repeat bath blocks of size three. Taking $x=t/(4-2t)$ gives squared error $t/2$. Thus leakage can help at smaller bath sizes even though the eventual optimum uses none.
+
+\subsection{Using the criterion}
+The following cases give the decision at zero tolerance. A row means a parallel line after choosing coordinates as in Section~\ref{sec:weyl}. Empty positions have zero probability and do not count toward the support.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.48\linewidth}p{.45\linewidth}@{}}
+\toprule
+Support & Probabilities required to be rational\\
+\midrule
+Every line meets the support & None\\
+A full row and at most one other occupied row & Occupied row totals\\
+Four corners of a two-by-two rectangle & Both row totals and both column totals\\
+Any remaining support & Every occupied entry\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, the rectangle
+\[
+      \begin{pmatrix} t&1/2-t&0\\ 1/2-t&t&0\\0&0&0\end{pmatrix},
+                         \qquad 0<t<1/2,
+\]
+has an exact zero-work simulation with the two-dimensional bath of Section~8.2 at $s=2t$, even for irrational $t$. Transferring an irrational amount of mass strictly between rows while fixing support makes the new row totals irrational. The cost then jumps to one pure bit at zero tolerance and remains zero at every positive tolerance.
+
+For a given sufficiently large $b$ the same table applies with \emph{rational} replaced by \emph{a multiple of $1/b$} to describe the constraints on $q$ in~\eqref{eq:weyl-fixed}, using the original support of $p$. Only finitely many line totals need be checked. On each resulting slice the maximum of the classical affinity is a concave maximization with linear constraints. For smaller $b$ the general fixed-size test in Theorem~\ref{th:main} remains exact.

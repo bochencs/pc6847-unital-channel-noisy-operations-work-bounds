@@ -55,7 +55,7 @@
 \hrule
 \vspace{8pt}
 \textbf{Abstract.}
-A finite channel preserves normalized identities. How many pure qubits are needed to implement it with a maximally mixed bath and a joint unitary, uniformly over inputs with a reference? We give a tight lower bound at every bath size and a matching physical construction. The bound tests linear combinations of the target Kraus operators against a single input density matrix. It accounts for equality at the requested error even when the infimum over bath sizes is unattained. For varying dimensions no algorithm decides every instance, even between zero and one pure bit at a fixed sufficiently small positive tolerance. Nevertheless the supremum of the best error over all targets at each fixed budget has a simple exact value, given by a mean singular value of the Marchenko--Pastur law. Every finite target does strictly better than this worst-case threshold.
+Suppose a finite-dimensional channel preserves normalized identities. How many pure qubits are needed to implement it with a maximally mixed bath and a joint unitary, uniformly over inputs with a reference? We give a tight lower bound at every bath size and a matching physical construction. The bound tests linear combinations of the target Kraus operators against a single input density matrix. It accounts for equality at the requested error even when the infimum over bath sizes is unattained. For varying dimensions no algorithm decides every instance, even between zero and one pure bit at a fixed sufficiently small positive tolerance. Nevertheless the supremum of the best error over all targets at each fixed budget has a simple exact value, given by a mean singular value of the Marchenko--Pastur law. Every finite target does strictly better than this threshold. For all qutrit Weyl-covariant channels we give a simple arithmetic criterion for zero work and the exact optimal error at every sufficiently large bath size.
 
 \section{Question and scope}
 Let $\Phi:\mathcal B(A)\to\mathcal B(B)$ be a channel with $n=\dim A$, $m=\dim B$, and $\Phi(I_A/n)=I_B/m$. All Hamiltonians vanish. A simulator may append finite maximally mixed registers and $w\in\NN_0$ pure qubits, perform one joint unitary, and discard any unused output. Write $k=2^w$. For a competing channel $\Psi$ define
@@ -67,7 +67,7 @@ Let $\Phi:\mathcal B(A)\to\mathcal B(B)$ be a channel with $n=\dim A$, $m=\dim B
 \end{align*}
 The question is to determine the smallest $w=w_\epsilon(\Phi)$ allowing $P_{\rm worst}\le\epsilon$. For $\epsilon\ge1$ it is zero. We address all $0\le\epsilon<1$, including the case of unequal dimensions.
 
-\textbf{Main result.} Sections~\ref{sec:test}--\ref{sec:lower} determine the individual-channel cost, including finite equality. Section~\ref{sec:gap} explains why an unbounded family of tests is needed in general. Sections~\ref{sec:curve}--\ref{sec:hard} derive a second result, the exact dimension-free curve. Its proof is independent of the coloring theorems used for undecidability.
+\textbf{Main result.} Sections~\ref{sec:test}--\ref{sec:lower} determine the individual-channel cost, including finite equality. Section~\ref{sec:gap} explains why an unbounded family of tests is needed in general. Sections~\ref{sec:curve}--\ref{sec:hard} derive a second result, the exact dimension-free curve. Its proof is independent of the coloring theorems used for undecidability. Section~\ref{sec:weyl} treats the suggested qutrit Weyl family directly.
 
 \textbf{Verification scope.} This paper addresses the general mathematical question. The registered Lean milestone concerns a particular antisymmetric qutrit Werner--Holevo channel with one pure qubit. Han~\cite{han} already proved that milestone. No formal verification or new solution of that narrower task is claimed here.
 \newpage
@@ -142,7 +142,7 @@ Extend this polar partial isometry to a full isometry $U_t$, possible because $m
 \]
 The bound by one follows from~\eqref{eq:uhl} and contraction of $W$. Take a convergent subsequence of the finite-dimensional isometries as $t\downarrow0$. The limit guarantees $d_b(B)$ on every input. The Gram ball is compact and $d_b$ is continuous, so its maximum is attained. Discarding extra supplied pure bits makes the feasibility condition monotone in the budget. Finally a finite exact upper bound always exists. Choose $k$ with $nk/m\ge r$ and an allowed $b$. Take $B_i$ to be isometries with mutually orthogonal ranges in $\CC^e$. Then $X$ itself is a physical isometry implementing $\Phi$. This completes the proof of Theorem~\ref{th:main}.
 
-\textbf{Relation to earlier duality.} B\'eny and Oreshkov~\cite[Theorem 3]{bo} established a complementary-channel minimax formula for trace-nonincreasing postprocessings with bounded Kraus count. Taking their initial channel to append $\pi_b$ gives the contractive relaxation above, with common Kraus bound $e$. The supported isometry step uses the particular range identity for this bath. Completing a trace-nonincreasing map with extra Kraus operators could exceed the available dimension. The regularization also avoids presuming a full-rank minimizing input.
+\textbf{Relation to earlier duality.} B\'eny and Oreshkov~\cite[Theorem 3]{bo} established a complementary-channel minimax formula for trace-nonincreasing postprocessings with bounded Kraus count. Taking their initial channel to append $\pi_b$ gives the contractive relaxation above, with common Kraus bound $e$. The supported isometry step uses the particular range identity for this bath. Completing a trace-nonincreasing map with extra Kraus operators could exceed the available dimension.
 
 \section{Lower bounds, equality and attainment}\label{sec:lower}
 \subsection{Exact finite algebra}
@@ -186,7 +186,7 @@ If budget $k$ is feasible at tolerance $\epsilon$ then
 \end{prop}
 \begin{proof}
 Use the enlarged Gram equality and the maximally entangled input. Then
-$\|X-S\|_2\le\sqrt{nb}\,\eta(\epsilon)$ in ordinary Hilbert--Schmidt norm and $\|X\|_2=\|S\|_2=\sqrt{nb}$. Thus $\|X^*X-I\|_1\le2nb\,\eta(\epsilon)$. Applying $\mathcal D\otimes\id_b$ gives the difference of $Z^*Z$ and $H\otimes I_b$ for $Z=\sum_i C_i\otimes B_i$. These positive matrices have equal trace by the Gram equality. The first has rank at most $se$. Compress the difference to its kernel, where the lost trace of the second is at least $b\,T_{se/b}(H)$. The trace norm is at least twice this much, since the difference is traceless. The amplification bound proves~\eqref{eq:witness}.
+$\|X-S\|_2\le\sqrt{nb}\,\eta(\epsilon)$ in ordinary Hilbert--Schmidt norm and $\|X\|_2=\|S\|_2=\sqrt{nb}$. Thus $\|X^*X-I\|_1\le2nb\,\eta(\epsilon)$. Applying $\mathcal D\otimes\id_b$ gives the difference of $Z^*Z$ and $H\otimes I_b$ for $Z=\sum_i C_i\otimes B_i$. These positive matrices have equal trace by the Gram equality. The first has rank at most $se$. Compress to the kernel of $Z^*Z$, where the lost trace of the second is at least $b\,T_{se/b}(H)$. The trace norm is at least twice this much, since the difference is traceless. The amplification bound proves~\eqref{eq:witness}.
 \end{proof}
 For example if the $K_i^*K_j$ are linearly independent, take $\mathcal D(K_i^*K_j)=E_{ij}$, $s=1$, $t=r$. At zero error this gives $nk/m\ge r$, matching the exact construction. This special exact rank obstruction was previously obtained for extreme channels, including the zero-Hamiltonian case, in the thermal setting of Alexander~\cite{alex}. The witness allows operators $C_i$ of arbitrary common row size and applies also when there are linear dependencies.
 
@@ -495,17 +495,22 @@ Now $\|X\|\le2\sqrt r L_0$. For $R>4r L_0^2$ every odd-order Taylor polynomial o
 \subsection{Conclusion}
 For each fixed $r$ the limsup over $d$ of the best worst-case root fidelity on these finite channels is at most $m_k+2/\sqrt r+2/r^{1/4}$. Let $r$ tend to infinity. This proves the lower bound of~\eqref{eq:curve}. It allows the bath size to vary arbitrarily with the target. The strict finite construction in Section~\ref{sec:curve} proves the reverse inequality even at the threshold. Every smaller integer budget than the one stated in Theorem~\ref{th:curve} is ruled out on some finite channel by the supremum just established. Finally $m_k<1$ by strict concavity at every finite $k$, so at zero error no uniform finite budget exists. This proves Theorem~\ref{th:curve}.
 
+\input{weyl.tex}
+
+\newpage
 \section{Scope of the results and earlier work}
-The resource is an initially pure register of an integer number of qubits. All free registers are finite and maximally mixed. General logical work costs~\cite{faist} and coherence costs with energy gaps~\cite{tajima} involve other resource conventions. The zero-Hamiltonian question of Tajima and Takagi is the one treated here. The qubit case has finite mixed implementations~\cite{bala}. For extreme channels Alexander~\cite{alex} gives exact and robust lower bounds in a thermal model.
+The earlier 15-page manuscript for PC-6847~\cite{pc,version} covers Sections~1--7. Section~\ref{sec:weyl} resolves the suggested qutrit Weyl case. Its additional prescribed-size formula requires a sufficiently large bath, as Section~8.5 illustrates.
 
-Three earlier contributions are especially relevant. Han~\cite{han} obtained the exact squared one-bit error $(3-2\sqrt2)/6$ for the antisymmetric qutrit Werner--Holevo target. Titov~\cite{titov} determined the error throughout a qutrit Werner--Holevo segment. Damb\"ock~\cite{dambock} established the exact graph representation behind Section~\ref{sec:gap} and quantitative odd-cycle bounds. We use his representation and the established mathematical inputs identified above. The individual-channel theorem, the transfer of a fixed loss gap, and the dimension-free curve have different roles. In particular the sharp uniform curve by itself does not identify the cost of a specified channel.
+Logical work~\cite{faist} and coherence with energy gaps~\cite{tajima} use other resource conventions. We treat the zero-Hamiltonian question of Tajima and Takagi. The qubit case has finite mixed implementations~\cite{bala}. Alexander~\cite{alex} gives exact and robust extreme-channel bounds in a thermal model.
 
-The proof is mathematical. The figure illustrates the one-dimensional integral in~\eqref{eq:mp}. No numerical assertion, external checker run, finite-rank refinement or extension to infinite baths is needed for any theorem in this paper.
+Han~\cite{han} obtained the squared one-bit error $(3-2\sqrt2)/6$ for the antisymmetric qutrit Werner--Holevo target. Titov~\cite{titov} determined the error throughout its Werner--Holevo segment. Damb\"ock~\cite{dambock} established the graph representation used in Section~\ref{sec:gap} and quantitative odd-cycle bounds. Our individual-channel test, transfer of a fixed loss gap and dimension-free law address distinct questions. The sharp uniform curve alone does not identify the cost of a specified channel. No theorem relies on the plotted values, any external checker run or a finite-rank refinement.
 
 \begingroup
-\small
+\raggedright
 \begin{thebibliography}{99}
-\setlength{\itemsep}{2pt}
+\fontsize{9.4pt}{10.8pt}\selectfont\setlength{\itemsep}{0pt}\setlength{\parsep}{1pt}
+\bibitem{pc} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors, \emph{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25305117}{doi:10.5281/zenodo.25305117}. \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-006847/}{Problem PC-6847}.
+\bibitem{version} Earlier 15-page version of this manuscript, \pcissue{4431}, source commit \href{https://github.com/bochencs/pc6847-unital-channel-noisy-operations-work-bounds/tree/e55a7ad10f439589546a061b017903adfe2f6a42}{e55a7ad}.
 \bibitem{bo} C. B\'eny and O. Oreshkov, \emph{Approximate simulation of quantum channels}, \arxiv{1103.0649}, especially Theorem 3.
 \bibitem{cm} E. Culf and K. Mastel, \emph{RE-completeness of entangled constraint satisfaction problems}, \arxiv{2410.21223v2}, Definition 4.11, Corollary 4.18, Lemma 8.2 and Theorem 8.7.
 \bibitem{harris} S. J. Harris, \emph{Universality of graph homomorphism games and the quantum coloring problem}, \arxiv{2305.18116v2}, especially Example 4.11 and Corollary 4.13.
@@ -513,6 +518,7 @@ The proof is mathematical. The figure illustrates the one-dimensional integral i
 \bibitem{faist} P. Faist, F. Dupuis, J. Oppenheim and R. Renner, \emph{The minimal work cost of information processing}, \arxiv{1211.1037}.
 \bibitem{tajima} H. Tajima and R. Takagi, \emph{Gibbs-preserving operations requiring infinite amount of quantum coherence}, \arxiv{2404.03479v3}, section on upper bounds.
 \bibitem{bala} I. Bala, P. Parashar and S. Rana, \emph{Unital qubit channels are $3$-noisy}, \arxiv{2611.03894}.
+\bibitem{musat} M. Musat, \emph{The Connes--Kirchberg problem and infinite-dimensional phenomena in quantum information theory}, \arxiv{2512.00432}, Proposition 3.6.
 \bibitem{alex} R. Alexander, \emph{Gibbs-preserving covariant maps requiring large amounts of free energy}, \arxiv{2612.02405}, Lemma 7 and Theorem 1.
 \bibitem{han} J.-H. Han, \emph{Exact one-work-qubit error threshold for the qutrit Werner--Holevo channel}, \pcissue{408}.
 \bibitem{titov} D. Titov, \emph{The exact purified-distance work cost throughout the qutrit Werner--Holevo family}, \pcissue{608}.
