@@ -1,0 +1,78 @@
+\clearpage
+\section{The universal bound and covariant channels approaching it}\label{app:universal}
+This appendix gives the analytic inputs to Sections~\ref{sec:model} and~\ref{sec:separation}. The strict upper construction and the comparison with free circular operators are recalled from~\cite[Sections 5--6]{previous}. We give a covariant family approaching the same threshold. Its extra property is the sharpness of a Bell input for the optimization over all baths.
+
+\subsection{Pairings and the scalar measure}\label{app:moments}
+Let $G_i$ be independent $e$ by $b$ matrices with centered independent circular complex Gaussian entries of variance $1/e$. Let $b,e$ grow at fixed rational ratio $\beta=b/e>0$. In an alternating trace beginning with an adjoint, normalize by $b$. Each Wick pairing of $p$ ordinary and $p$ adjoint positions identifies equal labels and their row and column indices. The cyclic trace walk becomes a connected graph with $p$ edges. Each free row or column contributes $e$ or $b$, with normalization $1/(be^p)$. Only trees with $p+1$ vertices survive in the limit. Erasing leaves corresponds precisely to erasing adjacent pairs of a noncrossing matching. Conversely erasing an adjacent pair leaves a free summation and reduces to a shorter matching. The weights of $G_i^*G_i$ and $G_iG_i^*$ on erasure are $1$ and $\beta$. Matrix coefficients on another space remain in their product order.
+
+Put $\alpha=n/m$, $e=k\alpha b$, $h=1/k$ and $X=\sum_i K_i\otimes G_i$ for a target with $r$ Kraus operators. Let $\cE_b$ be expectation with normalized partial trace on the mixed bath. The equalities $\sum K_i^*K_i=I_n$, $\sum K_iK_i^*=\alpha I_m$ change the two scalar weights to $1,\alpha\beta=h$. Thus each limiting moment of $T=X^*X$ is scalar on the system. Splitting at the partner of the first position gives series $M,N$ on the two sides satisfying
+\[
+                  M=1+zMN,\qquad N=1+hzMN .
+\]
+Equivalently $hzM^2-(1+(h-1)z)M+1=0$ with $M(0)=1$. Its Cauchy transform is
+\[
+      u^{-1}M(1/u)=\frac{u+h-1-\sqrt{(u-x_-)(u-x_+)}}{2hu}.
+\]
+The square root is asymptotic to $u$ at infinity. Integrating around the cut gives~\eqref{eq:mp}, with no atom at zero even when $h=1$. The moments determine the measure by compact support. Testing on a finite set of pure states spanning the Hermitian matrices proves $\cE_b g(T)\to I_n\int g\,d\mu_h$ for continuous functions of polynomial growth. Indeed each scalar family is tight by its first moment, and higher moments control the required tails. This also gives continuity of $m(h)$ because the scalar moments vary continuously on the common compact support.
+
+\subsection{A strict bound for every finite target}
+Take a polar isometry $U$ of $X$ completed on any kernel. Then $\cE_b U^*X\to m(h)I_n$. Define
+\[
+     Y_i=G_iG_i^*G_i-(1+\beta)G_i,\quad
+     \Delta=\sum_i K_i\otimes Y_i,\qquad H_0=\sum_i(K_i^*K_i)^2\succeq I_n/r.
+\]
+The last inequality follows by summing the squares of $K_i^*K_i-I_n/r$. Under $\E\tr_b B^*C$ the limiting Gram matrices of the two lists $G_i,Y_i$ are $I_r,\beta I_r$, with zero cross terms. Independent phases handle different labels. For one label use the first three limiting moments $1,1+\beta,1+3\beta+\beta^2$ by the same pairing rule.
+
+For every integer $p\ge0$,
+\begin{equation}\label{eq:cubic}
+       \lim_b\cE_b(T^p X^*\Delta)
+            =\frac{H_0}{\alpha}\int x^{p+1}(x-1-h)\,d\mu_h(x).
+\end{equation}
+Compare the last three positions in $XX^*X$ with $G_iG_i^*G_i$ multiplied by $K_i$. Pairings internal to this triple contribute $(1+h)X$ and $(1+\beta)G_i$ times $K_i$ respectively. There are two mutually exclusive internal choices. After subtraction all three positions must pair to earlier positions, in reverse order. Each intervening interval is paired internally and reduces to the same scalar for both expressions. The remaining system sum in the unrestricted case is
+$\sum_{i,j,\ell}K_\ell^*K_jK_i^*K_iK_j^*K_\ell=\alpha I_n$.
+With all three labels coincident and the single coefficient $K_i$ for the triple, it is $H_0$. The bath weights are unchanged. Comparison with $T^pX^*(XX^*X-(1+h)X)$ proves~\eqref{eq:cubic}.
+
+Approximate $x^{-1/2}$ by polynomials $q$ in $L^2(x\,d\mu_h)$. The limiting mean squared error of approximating $U$ by $Xq(T)$ on a pure system input with normalized bath is $\int(1-\sqrt x\,q(x))^2d\mu_h(x)$, using $U^*X=\sqrt T$ and $U^*U=I$. There is no atom at zero. The bounded second moments of $\Delta$ permit passage to this limit in~\eqref{eq:cubic} by Cauchy--Schwarz. Thus
+\[
+           \lim_b\cE_b(U^*\Delta)=-a H_0/\alpha,\qquad
+                 a=(1+h)m(h)-\int x^{3/2}\,d\mu_h(x)>0.
+\]
+Indeed weighting the measure by $x$ gives strictly larger mean $x$ than weighting by $\sqrt x$, by positive covariance with $\sqrt x$ under the latter probability. The former mean equals $1+h$.
+
+For small fixed $t>0$ take $B_i=(G_i-tY_i)/\sqrt{1+\beta t^2}$. At each size approximate the finitely many relevant expectations by a finite uniform list of samples and use direct sums of the matrices and the original polar isometries. This requires only existence of a good finite list by the law of large numbers. The enlarged normalized Gram matrix tends to $I_r$. Multiplying the label map by its inverse square root makes that Gram exactly $I_r$, changing each normalized Hilbert--Schmidt norm of the difference by $o(1)$. The finite list has fixed Kraus count $r$, so all input overlaps change by $o(1)$ uniformly by Cauchy--Schwarz. The two physical bath dimensions are multiplied by the same list length. The limiting Hermitian overlap is
+\[
+                  \frac{m(h)I_n+t a H_0/\alpha}{\sqrt{1+\beta t^2}}
+                                      \succ m(h)I_n .
+\]
+This strict inequality persists at finite size. The purification guarantee of Section~\ref{sec:model} proves the desired strict upper bound for every finite target, including unequal dimensions.
+
+\subsection{A free comparison for a rectangular matrix list}\label{app:free}
+Use two left creation isometries $\ell_i,\ell'_i$ per label on the Hilbert space of finite words in these letters. Their ranges are mutually orthogonal. For $c_i=\ell_i+(\ell'_i)^*$ the empty-word expectation $\varphi$ counts the noncrossing pairings matching equal labels with adjoint and ordinary positions. This follows by successively removing the most recently added letter. Cyclic invariance of the rule gives a tracial state.
+
+Let $0<h\le1$, let $B_i$ have size $b/h$ by $b$ with $b/h$ integral, and put $\tau=\Tr/b$ on both sides. If $\tau\sum B_i^*B_i\le1$, then
+\begin{equation}\label{eq:free}
+              (\varphi\otimes\tau)|X|\le m(h),\qquad X=\sum_i c_i\otimes B_i .
+\end{equation}
+Write $L(C)=\sum B_i C B_i^*$ and $L^*(C)=\sum B_i^* C B_i$. Use $\cE$ for empty-word expectation on the first factor. Set
+\[
+         F=t\cE(t^2+X^*X)^{-1},\qquad G=t\cE(t^2+XX^*)^{-1},
+                          \qquad t>0 .
+\]
+Splitting pairings at the first partner gives $M=I+zL^*(N)M$ and $N=I+zL(M)N$ for the moment series of $X^*X,XX^*$. Substitute $z=-1/t^2$ for large $t$. Real analyticity after multiplication extends the equations to every $t>0$, giving
+\begin{equation}\label{eq:dyson}
+                         F=(tI+L^*G)^{-1},\qquad G=(tI+LF)^{-1}.
+\end{equation}
+Use eigenvalues $f_i,g_j$ of $F,G$ with spectral projections $P_i,Q_j$. The nonnegative weights $w_{ij}=f_i g_j\tau(Q_jL(P_i))$ have row and column sums $(1-t f_i)\tau P_i$, $(1-t g_j)\tau Q_j$. Their total mass is
+\[
+                 a=1-t\tau F=h^{-1}-t\tau G
+                           =\tau\cE\frac{X^*X}{t^2+X^*X}.
+\]
+If $a>0$, the means under $w/a$ obey $\bar f\le\tau F$ and $\bar g\le h\tau G$ by Cauchy--Schwarz. Convexity of $1/(fg)$ on the positive quadrant gives
+\begin{equation}\label{eq:jensen}
+          1\ge\sum_{ij}\frac{w_{ij}}{f_i g_j}
+               \ge\frac{a}{\bar f\bar g}
+               \ge \frac{at^2}{(1-a)(1-ha)}.
+\end{equation}
+The series for $\mu_h$ yields $a_0 t^2=(1-a_0)(1-ha_0)$ for $a_0=\int x/(t^2+x)\,d\mu_h(x)$. Hence $a\le a_0$, also for $a=0$. Integrating with $\sqrt x=(2/\pi)\int_0^\infty x/(t^2+x)\,dt$ proves~\eqref{eq:free}. This scalar equation also shows $m(h)\ge m(1)=8/(3\pi)$.
+
+\input{covariant}

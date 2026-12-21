@@ -1,0 +1,109 @@
+\section{A finite optimizer at a prescribed squared tolerance}\label{sec:finite}
+We turn to Theorem~\ref{th:rat} at positive error. Rational approximation of a near-optimal channel would destroy equality at the prescribed infimum. Instead we first construct an exact supporting projection with a finite optimizing bath. We then change only the target along a one-parameter family while keeping the optimizer and the tested input fixed.
+
+\subsection{The finite projection bound}\label{sec:calibration}
+Fix $0<\epsilon_*<D_k$ with $\epsilon_*^2$ rational and put $F_t=\sqrt{1-t^2}$. Choose a rational $r_0=P_0/Q_0>k$ in lowest terms with $m(1/r_0)<F_{\epsilon_*}$. This is possible by continuity in~\eqref{eq:mp}. We first work with square systems and discarded-to-mixed ratio $r_0$, converting to $w$ pure qubits below.
+
+\begin{prop}\label{prop:finite}
+There are finite dimensions $n,b,e=r_0 b$, positive label probabilities $p_x$ and matrices $Y_x$ of size $ne$ by $nb$ with polar isometries $U_x$ having the following properties. Write $\mathcal E=\E_x\tr_n$ for the average of normalized partial traces on the system of dimension $n$.
+\begin{enumerate}
+\item The common mean singular value $f$ of $Y_x$ satisfies $1/\sqrt2<f<F_{\epsilon_*}$. Put $s_0=\sqrt{1-f^2}$. The partial traces over the baths satisfy
+\[
+   \begin{gathered}\Tr_b C_x^*D_x=\Tr_e D_x C_x^*=b\,g(C,D)I_n,
+    \quad C,D\in\{U,Y\},\\
+    g(U,U)=g(Y,Y)=1,\quad g(U,Y)=g(Y,U)=f .\end{gathered}
+\]
+All $U_x$ and all $\epsilon_*(Y_x-fU_x)/(s_0 F_{\epsilon_*})$ have rational complex entries.
+\item Set $K_{ai}(x)=\sqrt e\,(Y_x)_{ai}$ for the $n$ by $n$ bath blocks. Then
+\[
+    \mathcal E K_{ai}^*K_{cj}=\delta_{ac}\delta_{ij},\qquad
+    \mathcal E K_{ai}^*\sqrt e\,(U_x)_{cj}= f\,\delta_{ac}\delta_{ij}.
+\]
+The list can include the finitely many specified scalar bath controls $U_x=I_n\otimes T$ below.
+\item For $Z_{ai}$ of size $r_0 b'$ by $b'$ at any admissible mixed size $b'$, let $\tau=\Tr/b'$ on both spaces. If $P=\sum Z_{ai}^*Z_{ai}$, $Q=\sum Z_{ai}Z_{ai}^*$ satisfy $\tau P=1$ and $P,Q\preceq 2I$, then
+\[
+                        \tau\mathcal E\left|\sum_{ai} K_{ai}\otimes Z_{ai}\right|\le f.
+\]
+There is equality at $Z_{ai}=E_{ai}/\sqrt e$ with $b'=b$.
+\end{enumerate}
+\end{prop}
+
+Appendix~\ref{app:projection} proves the proposition. The difficulty is the exact bound uniform in $b'$, even when it greatly exceeds the chosen $b$. The construction uses a finite quadrature law, a small variation of its fourth moment and a polynomial lower estimate for a resolvent. The error estimate vanishes on the indicated optimizer.
+
+\subsection{The projection and its equality state}
+Keep the labels as a coherent part of the system. Use a common mixed bath $\pi_b$ and the two block diagonal operators with blocks
+\[
+              U_x,\qquad Z_x(t)=F_t U_x+t(Y_x-fU_x)/s_0,
+                      \qquad 0<t<s_0.
+\]
+Let their channels be $\Delta_0,\Gamma_t$. The partial trace identities give unital trace-preserving channels with cross product $F_t I$ of the purified dilations. Thus the physical $\Delta_0$ achieves error at most $t$. At $t=\epsilon_*$ the entries of $Z_x(t)$ are $F_t$ times rational complex numbers, so the channel has rational complex entries. When both $\epsilon_*,F_{\epsilon_*}$ are rational, the same holds whenever both $t,F_t$ are rational.
+
+Use the probe $\sum_x\sqrt{p_x}|x,x\rangle$ on the labels with a Bell probe on the $n$-dimensional system. Identify an array of system matrices $A_x$ with the vector
+\[
+                \sum_x\sqrt{p_x}|x,x\rangle\otimes
+                                  \operatorname{vec}(A_x)/\sqrt n.
+\]
+Let $\Pi$ be the projection onto the $eb$ orthonormal vectors associated with the $K_{ai}$, zero off the matching-label space. For the probe output $\sigma_1$ of any physical contraction at ratio $r_0$, including a successful block of trace at most one, we claim
+\begin{equation}\label{eq:projection}
+                              \Tr\Pi\sigma_1\le f^2 .
+\end{equation}
+Indeed write $V_x$ for its label-preserving blocks and project them entrywise in the bath indices onto this span, obtaining $X_0$. Purifying the mixed input gives
+\[
+         \alpha=\Tr\Pi\sigma_1=\tau\mathcal E X_0^*X_0
+                                     =\tau\mathcal E V_x^*X_0 .
+\]
+Only $\alpha\ge f^2$ needs consideration. Then $X=X_0/\sqrt\alpha=\sum K_{ai}\otimes Z_{ai}$ has $\tau P=1$. On any input bath vector the same orthogonal projection is contractive, giving $\alpha P\preceq\mathcal E V_x^*V_x\preceq I$. Applying the adjoint projection onto the $K_{ai}^*$ gives $\alpha Q\preceq I$. Thus $P,Q\preceq 2I$. Contractivity gives $\sqrt\alpha=\tau\mathcal E V_x^*X\le\tau\mathcal E|X|\le f$ by Proposition~\ref{prop:finite}. The cross Gram identity projects $U_x$ exactly to $fY_x$, giving equality.
+
+For the probe states $D_0,A_t$ of $\Delta_0,\Gamma_t$ the same projection identity yields
+\begin{equation}\label{eq:K}
+  A_t=K_t D_0 K_t,\qquad
+  K_t= a_t I+(F_t+t s_0/f-a_t)\Pi,\qquad a_t=F_t-tf/s_0>0.
+\end{equation}
+Indeed $K_t$ on each physical purification component replaces its block $U_x$ by $Z_x(t)$. By~\eqref{eq:projection},
+\begin{equation}\label{eq:support}
+         \Tr K_t\sigma_1\le F_t-a_t(1-\Tr\sigma_1),
+                      \qquad \Tr K_t D_0=F_t .
+\end{equation}
+
+\subsection{Converting the ratio to the specified work budget}
+Let $d_1$ include the system and label dimensions. Repeat labels $Q_0$ times and split their weights equally if needed so that $N_1=r_0d_1$ is integral. Use intermediate input dimension $N_1$ and output dimension $M_1=kd_1$. Pinch the input into a first subspace of dimension $d_1$ and its complement. The first subspace uses $\Gamma_t$ into output label zero. Replace the complementary input by $\pi_{d_1}$ with output label probabilities
+\[
+                  p_0'=\frac{r_0/k-1}{r_0-1},\qquad
+                  p_j'=\frac{r_0}{k(r_0-1)}\quad(1\le j<k).
+\]
+This channel $\Lambda'_t$ preserves normalized identities. Indeed the first branch has probability $1/r_0$ on mixed input and the resulting output label is uniform.
+
+Replacing $\Gamma_t$ by $\Delta_0$ gives a physical $w$-bit implementation. Its discarded size is $e=r_0 b$. Pinch the branches and depolarize the complementary input by finite unitary averages. On the first branch use the controlled physical isometry into label zero. For the filler choice zero map the complementary input with its bath unitarily onto the unused subspace in label zero. Both have dimension $(N_1-d_1)b$. The normalized identity on that subspace has system marginal $\pi_{d_1}$, by subtracting the image of the unital first branch from the full label space. For a different filler label, map the complementary input with its bath isometrically into that label and depolarize the system there. Each pair of branches has orthogonal ranges. A mixed register selects the rational probabilities above. The error is at most $t$ by retaining and then discarding a branch flag.
+
+Finally make the channel square on dimension $N_1M_1$ by setting
+\[
+             \Lambda_t(X)=\Lambda'_t(\Tr_{M_1}X)\otimes\pi_{N_1}.
+\]
+It is unital and preserves rationality. Simulations of the two channels pass in either direction at the same budget, also in products with a second channel. Discard the extra input and append the indicated mixed state, or feed a mixed extra input and discard the extra output. Thus these conversions do not increase the error.
+
+In a lower bound, probe only the first input branch of $\Lambda'_t$ and select the first output label. The resulting physical block is a contraction with discarded size $r_0b_0$ for mixed size $b_0$ at $w$ bits. At fewer bits pad the discarded space with zeros to that same size. All blocks then miss a common subspace of at least half the discarded dimension. Enlarge both baths by a mixed spectator when necessary for integrality.
+
+\subsection{Finite scalar controls and extraction}
+Take among the controls of Proposition~\ref{prop:finite} one label $x(T)$ with $U_x=I_n\otimes T$ for each of the following $e$ by $b$ isometries. For every injection $\pi:[b]\to[e]$ include
+\[
+                    T=\sum_i z_i E_{\pi(i),i},\qquad
+                       z_i\in\{1,-1,\mathrm i,-\mathrm i\}.
+\]
+Also include variants replacing column $i$ by $\tfrac35 e_{a'}+z\tfrac45 e_c$, where $a'\ne c$ avoid the other columns and $z$ ranges over the same four phases. These are the first $b$ columns of rational complex unitaries by permutations, phases and two-coordinate rotations. Set $m_*=\min_T p_{x(T)}/n>0$ after repetitions. Fix a compact interval $I\subset(0,s_0)$ and put $a_*=\min_{t\in I}a_t>0$.
+
+\input{extraction}
+\subsection{Proof for the promise of equality}
+Set $\epsilon_*=\epsilon>0$ for Theorem~\ref{th:rat} and choose $I$ containing that value. Put $t=\epsilon$ and use the second family of Proposition~\ref{prop:graphs}. The product channel $\Lambda_\epsilon\otimes\Psi_G$ is square unital with rational complex entries. Equation~\eqref{F:4} gives $e_w\ge\epsilon$. The canonical simulation with arbitrarily accurate zero-work approximations of $\Psi_G$ gives equality of the infimum, by the triangle inequality and reference-assisted guarantees. The exact one-bit implementation of $\Psi_G$ gives $w_\epsilon\le w+1$. A smaller budget than $w$ is excluded by~\eqref{F:4}. At budget $w$, Lemma~\ref{lem:finite} gives
+\[
+          w_\epsilon(\Lambda_\epsilon\otimes\Psi_G)=w
+                        \quad\Longleftrightarrow\quad w_0(\Psi_G)=0 .
+\]
+For necessity the recovered unitary is finite, even if the infimum for $\Psi_G$ admits only a sequence of approximations. Sufficiency uses the calibrated physical blocks. At a fixed squared tolerance the reduction can incorporate a single finite rational matrix of channel entries. The probe probabilities do not enter this map. This proves Theorem~\ref{th:rat}.
+
+\subsection{A second proof of the strict gap with a specified smaller infimum}
+Fix any real $0<\epsilon<D_k$. Choose $\epsilon<\epsilon_*<D_k$ with both $\epsilon_*,F_{\epsilon_*}$ rational. Such points are dense by the rational parametrization of the circle. Use this one fixed calibration, with $I$ a compact subinterval of $(0,s_0)$ containing $\epsilon$ in its interior. Take the first family in Proposition~\ref{prop:graphs}. Set
+\[
+     \lambda=\min\left\{\frac{a_*m_*\zeta}{4(R+b)^2},
+                               \frac{a_*m_*}{8R^2}\right\}>0 .
+\]
+Choose $t\in I$ below $\epsilon$ with $t,F_t$ rational and rationals $r,s$ in $I$ such that $t<r<\epsilon<s<D_k$ and $F_t-F_s<\lambda$. The product $\Lambda_t\otimes\Psi_G$ again has rational complex entries. Its canonical simulation with an exact one-bit realization of $\Psi_G$ achieves error at most $t$ at $w+1$ bits. In the first case $e_w=t$, by the approximations and~\eqref{F:4}. In the second case every worst-case root fidelity at budget $w$ is at most $F_t-\lambda<F_s$. The same strict bound applies at smaller budgets in both cases. It holds uniformly as the bath grows, so the corresponding infima exceed $s$. This gives Theorem~\ref{th:gap} with an additional rational promise on the smaller infimum.

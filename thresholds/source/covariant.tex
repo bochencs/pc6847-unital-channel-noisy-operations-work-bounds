@@ -1,0 +1,110 @@
+\subsection{Covariant examples with a sharp Bell input}\label{app:cov}
+We now show that the supremum $D_k$ is approached by finite square unital channels with irreducible finite covariance, even with strictly positive Choi states. In this subsection write $m_k=m(1/k)$.
+
+Take an odd prime $d$ and $V=\mathbb F_d^2$ with $r=d^2$. Fix Weyl unitaries $W_a$ on $\mathbb C^d$ indexed by $a\in V$, in the convention
+\[
+ W_a W_b =\zeta^{[a,b]/2} W_{a+b},\quad
+ W_a^*=W_{-a},\quad \operatorname{tr}_d W_a=\mathbf{1}_{a=0},\quad
+ W_x W_a W_x^*=\chi_x(a) W_a,
+\]
+where $[a,b]=a_2b_1-a_1b_2$, $\zeta=e^{2\pi\mathrm i/d}$, $\chi_x(a)=\zeta^{[x,a]}$, and $\operatorname{tr}_d=\operatorname{Tr}/d$. For example take $W_{(u,v)}|t\rangle=\zeta^{v(t+u/2)}|t+u\rangle$. Division by two is in the field. Choose phases $\omega_a$ of modulus one to be specified. Put
+\[
+                  S_x=\frac1{\sqrt r}\sum_{a\in V}
+                              \omega_a\chi_x(a)W_a .                 \tag{A1}\label{A:1}
+\]
+The $S_x$ form a normalized Hilbert--Schmidt orthonormal basis by the unitary Fourier change of basis. In particular
+\[
+       \sum_x S_x^*S_x=\sum_x S_x S_x^*=rI,\qquad
+                         W_g S_x W_g^*=S_{x+g}.
+\]
+
+Let $\mathcal H$ be the finite group of all $r$ by $r$ monomial unitaries with entries zero or $d$-th roots of unity. Use one copy of $\mathbb C^d$ for every $H\in\mathcal H$, and the row notation $S=(S_x)_{x\in V}$. Define $r$ block-diagonal Kraus matrices by
+\[
+                   K_i|_H=(S H)_i/\sqrt r .                          \tag{A2}\label{A:2}
+\]
+They give a unital trace-preserving channel $\Gamma_d$ on $n=d|\mathcal H|$ dimensions. The same Kraus index is used across blocks, so the map acts on off-diagonal input entries as well.
+
+There is a finite group of simultaneous input and output conjugations preserving $\Gamma_d$.
+
+\begin{itemize}
+\item Independent signs on the summands commute with every $K_i$.
+\item Right multiplication $H\mapsto H D$, $D\in\mathcal H$, implements the same unitary Kraus change on each block.
+\item Let $T_g$ be the permutation with $(S T_g)_x=S_{x+g}$. The map $H\mapsto T_g H$ together with $W_g$ on the fiber intertwines every $K_i$ by \eqref{A:1}.
+\end{itemize}
+
+These unitaries generate a finite group because all are monomial with entries in a fixed finite root group. The commutant of the signs is block diagonal. Commuting also with the right action makes all diagonal blocks identical. Commuting with the last maps then forces the common block to commute with every Weyl unitary, hence to be scalar. This proves irreducibility.
+
+For any target with this covariance, a finite simulator can be averaged over the same finite group by a free uniform mixed register. Conjugate the input and undo the conjugation at the output. The Bell fidelity of the average is at least that of the original simulator by unitary invariance and concavity of root fidelity. For the averaged simulator the fidelity on a purified marginal $\rho$ is a convex function of $\rho$ by the contraction formula of Section~\ref{sec:model}. It is invariant under the group. Averaging $\rho$ gives $I/n$, so this fidelity is minimized on the Bell test. This proves equality of the optimal values, and also equivalence of finite feasibility on this probe and on all probes. The same argument applies after mixing the target with the depolarizing channel.
+
+\subsection{Scalar word averages}
+
+For a fixed sequence of signs $\eta_1,\ldots,\eta_{2p}\in\{+,-\}$ use $S^+=S$, $S^-=S^*$. Fix a partition $\pi$ of the positions into label classes, and write $c(j)$ for the class of $j$. Average over uniformly assigned \emph{distinct} indices $x_c\in V$ for these classes,
+\[
+       T_{d,\pi}(\omega)=
+             \mathbb E_x\operatorname{tr}_d
+                       \prod_{j=1}^{2p}S_{x_{c(j)}}^{\eta_j}.        \tag{A3}\label{A:3}
+\]
+Let $t_\pi$ count the noncrossing pairings of the ordered positions that match opposite signs within each label class. There is a deterministic choice of phases, along an increasing sequence of primes, for which
+\[
+                         T_{d,\pi}\longrightarrow t_\pi              \tag{A4}\label{A:4}
+\]
+simultaneously for every fixed length, sign sequence and partition.
+
+To prove this choose independent uniform phases $\omega_a$ on the unit circle. In \eqref{A:3} expand \eqref{A:1}. Expectation in these phases forces equal positive and negative multiplicities at every Weyl index $a$. With $p$ possible paired indices and prefactor $r^{-p}$ the terms with fewer than $p$ distinct indices cost $O_p(1/r)$, since each trace and character has modulus at most one. For each pairing of opposite signs we may therefore take its $p$ indices independent uniform, losing $O_p(1/r)$ by allowing coincidences. Similarly we may now assign the $x_c$ independently with the same order of error.
+
+If some pair connects different label classes, averaging the characters over one incident class imposes the vanishing of a nontrivial signed sum of independent uniform indices in $V$. Its probability is $1/r$. Otherwise the characters cancel. A matched Weyl word then has trace a phase
+\[
+         \zeta^{\sum_{i<j}\lambda_{ij}[a_i,a_j]} ,
+\]
+where the variables now index pairs. Disjoint or nested pairs give coefficient zero by cancellation. Each crossing pair of chords contributes one bracket with coefficient $1$ or $-1$ by the Weyl commutation relation. In the presence of a crossing, averaging over its first variable forces a nontrivial linear combination of the others to vanish, again with probability $1/r$. The noncrossing terms are one. This proves convergence in expectation.
+
+For the second moment use two traces with independent assignments of their class indices, one trace conjugated, and the same phases. In the product expansion phase balance now gives at most $2p$ distinct Weyl indices. Fewer cost $O_p(1/r)$ as before. If any pairing crosses between traces, the first trace vanishes unless its signed sum of Weyl indices is zero. A crossing index occurs exactly once there, so this has probability $1/r$ after removing the distinctness restriction. When there is no such pairing the contributions factor up to $O_p(1/r)$. Thus $\mathbb E|T_{d,\pi}-t_\pi|^2=O_p(1/r)$. For each length cutoff there are finitely many tests. The union bound and a diagonal sequence give \eqref{A:4}. The argument also works with independent uniform $d$-th roots for $\omega_a$ whenever $d>4p$ for the tested lengths.
+
+
+\subsection{Comparison uniform over the physical bath}
+
+Set $\tau=\operatorname{Tr}/b$ on both the $b$-dimensional input bath and the $kb$-dimensional discarded bath. Thus $\tau I_{kb}=k$. All matrix trace norms in this section use the normalized trace of the domain. On the Bell probe, the dilation and Uhlmann argument of Section~\ref{sec:model} bounds the root fidelity of any simulator above by
+\[
+       \|X_d\|_1,\qquad
+       X_d|_H=\sum_i (S H)_i\otimes B_i,\qquad
+       \tau\sum_i B_i^*B_i=1 .                                     \tag{A5}\label{A:5}
+\]
+Here $B_i$ have size $kb$ by $b$ and may depend on $d$ and the simulator. Tensoring the bath with a free mixed spectator allows the ideal environment to embed isometrically in the actual purifying environment. Choose such an embedding attaining the Bell fidelity by Uhlmann's theorem. Write its columns as $\operatorname{vec}(A_i)/\sqrt b$, so $\tau A_i^*A_j=\delta_{ij}$. The realization in~\eqref{A:2} gives $B_i=A_i/\sqrt r$. Orthonormality of $(S H)_i$ gives $\|X_d\|_2=1$.
+
+\subsubsection{Cutting off two spectra}
+
+With $P=\sum_i B_i^*B_i$ and $Q=\sum_i B_iB_i^*$, let $E,F$ be their spectral projections on $[0,L]$ for $L\ge1$. Set $C_i=F B_i E$ and let $X_d^L$ denote the clipped expression. Then
+\[
+ \left\|\sum_i C_i^*C_i\right\|,\ 
+ \left\|\sum_i C_i C_i^*\right\|\le L,\qquad
+ \tau\sum_i C_i^*C_i\le1,\qquad
+ \|X_d-X_d^L\|_1\le 2/\sqrt L.                                      \tag{A6}\label{A:6}
+\]
+For the last inequality write the difference as $X_d(I-E)+(I-F)X_d E$ with system identities suppressed. Each term has Hilbert--Schmidt norm at most one and rank divided by $nb$ at most $1/L$ by the trace bounds on the complementary projections. This works uniformly even if $b$ grows arbitrarily rapidly with $d$.
+
+\subsubsection{A bound for equality patterns of bath indices}
+
+Consider an alternating word of length $2p$ in $C_i^*,C_i$, starting with an adjoint. For each partition $\pi$ with no singleton block, the sum of the normalized traces of these words over indices with \emph{exact} equality pattern $\pi$ has modulus at most $C_p L^p$.
+
+First sum over independent assignments to classes, permitting different classes to coincide. Evaluate the matrix sum from right to left. At the first use of a class, write its index into a fresh orthogonal register using the column of the indicated matrices. At the last use, erase that register by the row of the indicated matrices, summing the result. At intervening uses, apply the block diagonal matrix controlled by that register. Interchanging register positions costs norm one. Each of the $2p$ operations has operator norm at most $\sqrt L$ by the two bounds in \eqref{A:6}. Expansion of this product gives precisely the word sum, hence norm at most $L^p$. The normalized trace on the input obeys the same bound. Inclusion-exclusion on coincidences of different classes gives the exact pattern bound, since all resulting coarsenings still have no singleton. No bound depending on the number of labels or on the bath dimension enters.
+
+\subsubsection{The limiting comparison}
+
+Use the circular operators $c_i$ and their tracial empty-word state $\varphi$ of Section~\ref{app:free}. Put $X=\sum_i c_i\otimes C_i$. This comparison operator may change with $d$ and $b$. For each fixed positive integer $p$ and fixed $L$,
+\[
+       (\operatorname{tr}_n\otimes\tau)
+            \big[((X_d^L)^*X_d^L)^p\big]
+                 -(\varphi\otimes\tau)\big[(X^*X)^p\big]\to0         \tag{A7}\label{A:7}
+\]
+uniformly over all baths and coefficients in \eqref{A:5}.
+
+In the trace on the left, the uniform block average over $H$ first averages the independent column phases. For $d>2p$, only equality patterns having the same number of starred and unstarred occurrences in every class survive. These patterns have no singletons. The remaining permutation average gives \eqref{A:3} as the system factor of each such pattern. In the comparison term the same coefficient is $t_\pi$ by the circular moment rule, and every other pattern vanishes. The difference for each pattern is bounded by $|T_{d,\pi}-t_\pi|C_pL^p$ by the preceding estimate. There are finitely many for fixed $p$. This proves \eqref{A:7} even though $r=d^2$ grows.
+
+Writing $c_i=\ell_i+(\ell_i')^*$ in left creation operators on two disjoint alphabets gives $\|X\|\le2\sqrt L$ by \eqref{A:6}, since the creation maps have orthogonal ranges. The estimate~\eqref{eq:free} applies by \eqref{A:6} and gives $(\varphi\otimes\tau)|X|\le m_k$.
+
+For any $R>4L$, odd-order Taylor polynomials of $\sqrt x$ at $R$ dominate it on $[0,\infty)$ by the negative even derivatives. They converge uniformly to it on $[0,R]$ by absolute convergence of the binomial series, including at zero. Use one such majorant in the finite system, then \eqref{A:7}, then uniform approximation on the spectrum of $X^*X$. Letting the polynomial degree increase after the limsup over $d$ gives
+\[
+         \limsup_{d\to\infty}\sup_{b,(B_i)}\|X_d\|_1
+                          \le m_k+2/\sqrt L .
+\]
+Let $L\to\infty$. This is the required upper estimate on Bell fidelity uniformly over all finite baths. By \eqref{A:5} the channels \eqref{A:2} have $e_w(\Gamma_d)\to D_k$. Replacing these targets by a mixture with a positive vanishing fraction of the completely depolarizing channel gives positive definite Choi matrices and retains the limit. Indeed the worst-case purified distance to such a mixture is at most the square root of the added fraction by the fidelity formula, and distance to a fixed class is 1-Lipschitz. This proves the assertion about covariant examples.

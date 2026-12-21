@@ -1,0 +1,25 @@
+\section{Consequences for evaluating work costs}\label{sec:consequences}
+At each fixed $w$ the following description now covers the entire range of tolerances. The undecidability statements concern varying system dimension.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.25\linewidth}p{.69\linewidth}@{}}
+\toprule
+Tolerance & Decision whether $w$ bits suffice on rational channels\\
+\midrule
+$\epsilon=0$ & Undecidable even with $e_w=0$ guaranteed.\\
+$0<\epsilon<D_k$ & Undecidable with a strict gap around $\epsilon$. If $\epsilon^2$ is rational, also undecidable under the separate promise $e_w=\epsilon$.\\
+$\epsilon\ge D_k$ & Always affirmative, with strict error improvement below $D_k$ for each finite target.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a fixed noncomputable real $\epsilon$, the gap proof asserts existence of a finite rational reduction valid on a neighborhood. It does not require an algorithm to obtain numerical data from an unspecified real. No numerical value for the external coloring gap is assumed.
+
+\topic{A sharper computational distinction}
+The strict separation in Theorem~\ref{th:gap} is complete for recursively enumerable sets under computable many-one reductions, in the promise sense. This means that a procedure halts and accepts every first alternative and never accepts any second alternative. Conversely each recursively enumerable set reduces to the two alternatives with every image satisfying the promise. Indeed the source problem in~\cite[Corollary 4.18 and Theorem 8.7]{cm} has this completeness property. The construction maps its affirmative side to the smaller error. For the upper bound, enumerate mixed bath sizes and test strict error below the rational $r$ in Theorem~\ref{th:gap}. At each size, use quantifier elimination over the reals in~\eqref{eq:criterion}. Rational Choi matrices admit algebraic Kraus lists. Trace norms have semialgebraic descriptions using positive square roots.
+
+In particular, for every fixed positive algebraic $\epsilon<D_k$ the ordinary decision language $w_\epsilon\le w$ on rational square unital channels is complete for recursively enumerable sets. For membership enumerate finite implementations by size, now testing the non-strict algebraic threshold. For hardness use the strict promise. This statement does not need a completeness assertion for perfect finite-dimensional coloring.
+
+\topic{No computable bound on sufficient bath dimensions}
+For any fixed rational squared tolerance below $D_k$, no total computable bound on sufficient bath sizes can hold for the affirmative instances in Theorem~\ref{th:rat}. Otherwise one could enumerate finitely many sizes up to that bound, applying real closed field decision to the compact finite tests in~\eqref{eq:criterion}. The same obstruction holds for the promised gap at its rational lower tolerance $r$. An effective finite certificate system complete for the negative alternatives would also decide the corresponding promise, by running the positive finite-size enumeration in parallel.
+
+The distinction persists for arbitrarily accurate numerical estimates. Theorem~\ref{th:gap} excludes a single algorithm returning the infimal error at a specified budget to arbitrary requested precision. Theorem~\ref{th:rat} shows why simply supplying that infimum exactly would still leave an independent question. Each result preserves the one-bit upper promise. The system dimension varies throughout these reductions.

@@ -1,0 +1,102 @@
+\section{Two promises at zero work}\label{sec:graphs}
+Write $\omega_\Psi$ for a normalized Choi state and $d_B^2(\rho,\sigma)=2-2F(\rho,\sigma)$ for squared Bures distance. Define $c_0(\Psi)$ to be the infimal Bures distance from $\omega_\Psi$ to the Choi states of physical zero-work simulations. Unlike the worst-case criterion, it uses a single input.
+
+\begin{prop}\label{prop:graphs}
+There are two undecidable promise problems on rational complex square unital channels $\Psi$ that admit an exact one-bit implementation.
+\begin{enumerate}
+\item The first distinguishes $e_0(\Psi)=0$ from $c_0(\Psi)^2\ge\zeta$, for some absolute $\zeta>0$.
+\item In the second $e_0(\Psi)=0$ is guaranteed. One must decide whether $w_0(\Psi)=0$ or $w_0(\Psi)=1$.
+\end{enumerate}
+\end{prop}
+
+The graph comparison in~\cite[Section 4]{previous} used a maximum over input labels. Here we require a uniform bound on the Bell probe alone. Assigning repeated labels to local constraints implements the needed average. The second promise uses a separate reduction.
+
+\subsection{The two inputs from quantum coloring}\label{sec:color}
+For an instance $G$ of three-color inequalities, a finite assignment consists of three orthogonal projections $P_{v,c}$ summing to $I_D$ for each vertex $v$, with no commutation required across vertices. The loss on constraint $g=(u,v)$ is
+\[
+                 L_g=\sum_{c=0}^2\|P_{u,c}P_{v,c}\|_{2,D}^2
+                      =\sum_c\tr_D(P_{u,c}P_{v,c}).
+\]
+Sample constraints uniformly with multiplicities. Culf and Mastel~\cite[Definition 4.11, Corollary 4.18, Lemma 8.2 and Theorem 8.7]{cm} give undecidability of distinguishing infimal average loss zero from infimal average loss greater than an absolute $\gamma>0$. We use the assignment model $a$ on explicit finite systems. Each finite-dimensional tracial state decomposes as a convex combination of normalized matrix traces, so a single summand suffices for the scalar average. A fixed nonempty finite list has vanishing maximum loss along any sequence with vanishing average loss.
+
+For the second promise, use $q$ for perfect finite-dimensional quantum strategies and $qa$ for perfection in the closure. Harris~\cite[Corollaries 4.7 and 4.13, Example 4.11]{harris} gives undecidability of $\chi_q(G)\le3$, a fixed graph $H_*$ with $\chi_{qa}(H_*)=3<\chi_q(H_*)$, and an effective conversion of synchronous games with at least three answers to graphs preserving perfection in both models.
+
+Given $G$, add an isolated vertex if necessary to make it nonempty. Form a synchronous game with question set $V(G)\times V(H_*)$. Each answer has one tag in $\{0,1\}$ and one of three colors. The tags must agree on every pair of questions. For tag zero apply the three-coloring test to the first coordinates and for tag one to the second. Equal vertices require equal colors and edges require different colors. Choosing tag one always gives a perfect $qa$ strategy. Choosing tag zero gives a perfect $q$ strategy if $\chi_q(G)\le3$.
+
+Conversely, the tracial description of perfect synchronous strategies~\cite[pp.\ 2--3, 7]{harris} gives matrix projection measurements in the finite case. Write $P_z$ for the sum of the tag-zero projections at question $z$. Every cross-tag product vanishes, since the squared Hilbert--Schmidt norm of a losing product is its zero trace overlap. Thus $P_z(I-P_{z'})=(I-P_z)P_{z'}=0$ for all $z,z'$. All $P_z$ equal one projection $P$ reducing every answer. If $I-P\ne0$, restrict to its range and fix any first coordinate to obtain a perfect finite coloring of $H_*$. This is impossible. Thus $P=I$ and fixing the second coordinate yields $\chi_q(G)\le3$. The conversion of this six-answer game gives a graph guaranteed to admit perfect $qa$ coloring, with perfect $q$ coloring still undecidable. A single fixed finite $H_*$ can be built into this reduction.
+
+To see the approximation in the assignment model, use the perfect $qa$ projections in a tracial ultrapower of the hyperfinite factor~\cite[p.\ 7]{harris}. Encode each triple by a unitary with eigenvalues among the cube roots of unity. At a common index take bounded lifts with both unitarity defects, cube defects and the losing-product defects arbitrarily small in tracial $2$-norm. The projections are fixed quadratic polynomials in the lifted elements before rounding. Approximate all lifts in a common matrix algebra by trace-preserving conditional expectation, using hyperfiniteness. The uniform operator bounds preserve the small polynomial defects. Polar rounding changes the lifts by at most the norm of their isometry defects. Round the resulting unitary spectra to the nearest cube roots. This costs at most a constant times the cube defects by the scalar inequality on the circle. The spectral triples now give finite assignments of arbitrarily small maximum loss. Exact zero in finite dimension is precisely perfect $q$ coloring.
+
+\subsection{A fixed number of labels per constraint}
+Discard isolated vertices and assume a nonempty constraint list. For each $g=(u,v)$ replace it by the edge $(u,v')$ and triangles $(v,p,q),(v',p,q)$ with three private vertices $v',p,q$. The resulting simple graph $J$ has a four-coloring using zero on the original vertices and colors one, two and three on the three new ones. A measurement assignment extends by copying $v$ to $v'$ and cyclically shifting the colors at $p,q$. All triangle losses vanish. Conversely, if each of these six edges has loss at most $\lambda^2$, then
+\[
+       \sum_c\|P_{x,c}+P_{y,c}+P_{z,c}-I\|_{2,D}^2
+               =2(L_{xy}+L_{yz}+L_{zx})\le6\lambda^2
+\]
+on either triangle. Subtracting the two lists of residuals bounds the distance of the $v,v'$ lists by $2\sqrt6\,\lambda$. Left multiplication by each $P_{u,c}$ is contractive, giving $\sqrt{L_g}\le(1+2\sqrt6)\lambda\le6\lambda$.
+
+Put $H=(J\square K_3)\vee K_1$, using the graph operation of Kidmose-Frederiksen and Nielsen~\cite[Lemma 3.1]{kn}. Each vertex $x$ of $J$ gives a four-clique with the universal anchor and the three $(x,c)$. Each edge of $J$ lifts to the three edges at equal indices. A four-coloring $f$ of $J$ gives a five-coloring of $H$ via $f(x)+c\bmod4$ with a separate color for the anchor.
+
+The Schur channel $\Phi_G$ has dilation $|x\rangle\mapsto |x\rangle v_x$ with a distinct system label for each occurrence below. The common environment uses one basis vector $e_i$ per vertex of $H$.
+\begin{enumerate}
+\item Use the anchor and the triples for $u,v,v',p,q$. These are 16 labels with vectors $e_i$.
+\item Use all edges of those five four-cliques and the three lifts of the six edges in $J$. For each edge $ij$ use both labels
+\[
+               v_{z,ij}=\tfrac35 e_i+z\tfrac45 e_j,\qquad z=1,\mathrm i.
+\]
+Fix an orientation per edge across all occurrences.
+\end{enumerate}
+Thus there are $16+2(5\cdot6+3\cdot6)=112$ labels per constraint. Keep repetitions, including coincident endpoints of a loop, with identical environment vectors. The channel is rational complex and square unital.
+
+\subsection{From assignments to finite isometries}
+Given isometries $U_i$ from dimension $b$ to $kb$ for the vertices of $H$, put $\delta=\max_{ij\in E(H)}\|U_i^*U_j\|_{2,b}$. Following the Schur construction of Damb\"ock~\cite{dambock}, tensor $U_i$ with $Z^i$ for the diagonal unitary $Z$ listing all $|V(H)|$th roots of unity. This makes the enlarged list orthonormal in normalized Hilbert--Schmidt inner product without changing edge defects. Extend $e_i\mapsto B(e_i)$ from these matrices by linearity. Each combination label at the enlarged size $b'$ has $\|B(v_x)^*B(v_x)-I\|_{2,b'}\le(24/25)\delta$. Its distance from a nearest isometry is at most the same bound by $|s-1|\le |s^2-1|$ on singular values. Control these polar isometries on the labels. The corresponding physical and target purifications, embedding $v_x$ as $\operatorname{vec}B(v_x)/\sqrt{b'}$, have norm difference at most $(24/25)\delta$ on every input. The reference-assisted purified distance is at most this bound.
+
+The five-coloring gives exact three-bit simulation by orthogonal color subspaces. For a measurement assignment use $k=4$ and four copies of $\CC^D$. Reserve the first for the anchor. For $(x,c)$ take the projection $\bigoplus_{t=0}^2P_{x,c+t\bmod3}$ on the last three copies. Each has rank $D$, and the four-cliques are orthogonal. The squared overlap on an edge lifted from $(x,y)$ equals $L_{xy}$. This proves the required two-bit approximation and preserves finite exact witnesses.
+
+\subsection{From the Bell probe to a global assignment}
+Consider an arbitrary physical two-bit simulation $\mathcal V$ at mixed size $b'$ with discarded size $4b'$. Put $d=d_B(\omega_{\Phi_G},\omega_{\mathcal V})$. Its label-preserving blocks $S_{xx}$ are contractions. Enlarge both baths by a common mixed spectator if needed. Purifying the physical mixed register and applying Uhlmann's theorem gives a common linear map $v\mapsto B(v)$ isometric into $4b'$ by $b'$ matrices in $\|\cdot\|_{2,b'}$, with
+\[
+              d^2=\frac1{|\mathcal X|}\sum_{x\in\mathcal X}
+                  \left(2-2\Rea\tr_{b'} S_{xx}^*B(v_x)\right).
+\]
+Here $\mathcal X$ is the occurrence list. The physical matching amplitudes have bath matrix $S_{xx}/\sqrt{b'}$ before the common Bell factor. Embed the ideal environment in those same indices as $B(v_x)/\sqrt{b'}$. The ideal purification has only matching labels.
+
+For each distinct vector $v$ fix one polar isometry $U(v)$ of $B(v)$, extending on the kernel. This maximizes $\Rea\Tr S^*B(v)$ over contractions. Therefore
+\[
+         |\mathcal X|^{-1}\sum_x\|U(v_x)-B(v_x)\|_{2,b'}^2\le d^2 .
+\]
+Let $h_g$ be the largest such norm among the 112 labels of constraint $g$. Then $\E_g h_g^2\le112d^2$. Linearity shows that $A_z=(3U(e_i)+4zU(e_j))/5$ is within $(12/5)h_g$ of its corresponding isometry. Its operator norm is at most $7/5$, so $\|A_z^*A_z-I\|_{2,b'}\le(12/5)^2h_g$. The two defects are $24/25$ times the real and negative imaginary Hermitian parts of $U(e_i)^*U(e_j)$. Thus every edge of this local graph has overlap at most $\delta_g=6\sqrt2\,h_g$.
+
+At each vertex of $J$ concatenate its triple of isometries as $U$, with $Q$ the range projection of the common anchor. Put $Y=(I-Q)U$. With normalization by $b'$,
+\[
+   \|Y-U\|_{2,b'}\le\sqrt3\,\delta_g,\qquad
+   \|U^*U-I\|_{2,b'}\le\sqrt6\,\delta_g,\qquad
+   \|U^*QU\|_{2,b'}\le3\delta_g
+\]
+by summing block norms and using $\|U\|_{\rm op}\le\sqrt3$. The polar isometry of $Y$ extends to a unitary onto the anchor complement and differs from $Y$ by at most $\|Y^*Y-I\|_{2,b'}$. Each column block changes from the original by at most $8\delta_g$. Make this choice once per vertex. It obeys these bounds for every local graph containing that vertex. The corrected overlap on each lifted edge is at most $17\delta_g$. The three corrected ranges form a measurement on dimension $3b'$. Summing squared overlaps and changing the normalization to $3b'$ gives $\sqrt{L_{xy}}\le17\delta_g$ on the six edges of $J$ associated to $g$. The two triangle estimates now give a single global assignment satisfying
+\begin{equation}\label{eq:average}
+                 \E_g L_g\le C_*d^2,\qquad
+                 C_*=112(6\cdot17\cdot6\sqrt2)^2.
+\end{equation}
+In particular exact finite simulation gives a finite perfect assignment.
+
+\subsection{Removing two work bits}
+For a square Schur channel $\Phi$ use a four-dimensional input label and an independent four-dimensional mixed output label. Set
+\[
+          \mathcal P(\Phi)(X)=
+          \left[\Phi(X_{00})+
+            \Tr((I\otimes(I-|0\rangle\langle0|))X)\pi_{\rm out}\right]
+                    \otimes \pi_4 .
+\]
+This is square unital and preserves rational complex entries. The upper simulations above are Schur and unital. To implement their labelled version, supply the original $K=4$ or $8$ work dimensions by the input label and zero or one new pure qubits. Dephase the zero and nonzero sectors. Completely depolarize the system and the entire $K-1$ dimensional nonzero sector there, using a finite average of shifts and phases. On the zero sector do nothing. Run the original physical implementation and append $\pi_4$. On the nonzero sector the output is maximally mixed since a fully mixed system and work input has that output and its zero-work-column contribution is also unital. Sector flags and fidelity monotonicity preserve the error bound.
+
+Conversely supply the zero input label with two pure bits and discard the extra output label. This gives the original channel from an exact simulation. For the Choi test of any zero-work approximation, measure the four-valued input label on the reference. The zero outcome has probability $1/4$ for both states. Its conditional output after discarding the extra output label is precisely the two-bit Choi test just described. The weighted fidelity formula for flags gives a squared Bures distance at least one quarter of that in the conditional test. Thus~\eqref{eq:average} gives $\zeta=\gamma/(4C_*)$ for the first promise. The second follows from the guaranteed $qa$ instances in Section~\ref{sec:color}. This proves Proposition~\ref{prop:graphs}.
+
+\subsection{Exact work additivity at zero error}\label{sec:zero}
+For $k=2^w$ use the $k^2$ Schur labels $e_i$ and $(3e_i+4ze_j)/5$ for $i<j$ and $z=1,\mathrm i$. Let their channel be $\mathcal S_k$. For every finite channel $\Psi$,
+\begin{equation}\label{eq:addition}
+                     w_0(\mathcal S_k\otimes\Psi)=w+w_0(\Psi).
+\end{equation}
+The upper bound uses the ideal dilation of $\mathcal S_k$. For the converse suppose an exact simulation uses $s$ bits and mixed size $b_0$. Label mismatches have zero probability and all corresponding blocks vanish. The matching isometries $U_x$ map dimension $db_0$ to $d'b_1$ where $d,d'$ are the second input and output dimensions and $b_1=2^sdb_0/d'$. Testing each label coherence with mixed second input gives $\tr_{db_0} U_y^*U_x=\langle v_y,v_x\rangle$. Thus all complex linear relations hold for the blocks. Isometry of the two combination blocks forces $U_i^*U_j=0$ for distinct coordinate blocks. The concatenation $[U_1\ \cdots\ U_k]$ is an isometry, implying $s\ge w$. With mixed bath size $kb_0$ it realizes $\Psi$ at $s-w$ bits because each coordinate block does so individually on its own label. This proves~\eqref{eq:addition}.
+
+Tensoring with the second family of Proposition~\ref{prop:graphs} proves Theorem~\ref{th:rat} at zero. Both outcomes have $e_w=0$ since $\Psi$ admits arbitrarily good zero-work approximations. In particular an unattained zero infimum occurs at each budget.

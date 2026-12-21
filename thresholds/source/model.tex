@@ -1,0 +1,55 @@
+\topic{What was known}
+The earlier manuscript linked from \pcissue{4431} gives an exact test for one channel and the dimension-free threshold $D_k$~\cite{previous}. It proves undecidability near zero at particular budgets. Its Section~8 also treats the qutrit Weyl family. Here the budget and tolerance can both be fixed in advance over the full interval. The two promises of Theorems~\ref{th:gap} and~\ref{th:rat} are distinct. One excludes any near tie. The other fixes a tie in every instance. At $\epsilon\ge D_k$ the decision whether $w$ suffices is always affirmative. Theorem~\ref{th:rat} covers zero.
+
+\topic{Proof guide}
+Section~\ref{sec:model} recalls the individual-channel lower bound and defines the physical model. Section~\ref{sec:graphs} gives the two reductions to zero work and proves exact work additivity for a rational family. Sections~\ref{sec:orbit}--\ref{sec:separation} prove Theorems~\ref{th:gap} and~\ref{th:real} using near-optimal baths of arbitrary size. A separate finite construction in Section~\ref{sec:finite} proves Theorem~\ref{th:rat} and strengthens the strict gap by prescribing the smaller infimum. Appendix~\ref{app:universal} supplies the universal estimates and the symmetry used by the first proof. Appendix~\ref{app:projection} proves the finite projection bound used by the second proof. In particular Theorem~\ref{th:gap} does not depend on that longer argument.
+
+\topic{Scope}
+We address the general written problem on one-shot cost for noisy operations~\cite{problem,faist,tajima}. Han~\cite{han} proved the registered Lean milestone on a particular antisymmetric qutrit channel. Titov~\cite{titov} treated the Werner--Holevo segment and Damb\"ock~\cite{dambock} gave the Schur graph construction. We use the latter construction with rational coefficients and a modified distribution of labels. The present paper gives analytic proofs. It makes no new formal verification claim.
+
+\section{The physical model and the lower bound for one channel}\label{sec:model}
+All Hamiltonians vanish. A target $\Phi$ maps operators on dimension $n$ to operators on dimension $m$, with $\Phi(I_n/n)=I_m/m$. A simulation uses a finite mixed bath of size $b$ in state $\pi_b=I_b/b$, $w$ pure qubits, one joint unitary and a partial trace. Restricting the unitary to the supplied pure column gives an isometry
+\[
+      S:\CC^n\otimes\CC^b\longrightarrow\CC^m\otimes\CC^e,
+                    \qquad e=nkb/m\in\NN .
+\]
+Conversely complete its columns to obtain the unitary. Thus the simulator maps $X$ to $\Tr_e S(X\otimes\pi_b)S^*$. Arbitrarily large finite $b$ are permitted. A maximally mixed spectator multiplies both $b,e$ by its size. A rational mixture of simulations at the same budget uses disjoint bath blocks of the corresponding sizes, repeated to obtain the prescribed rational weights.
+
+Use root fidelity $F(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$ and purified distance $\sqrt{1-F^2}$ on normalized states. Here $\|\cdot\|_1$ is the ordinary trace norm. The channel distance maximizes this distance over all inputs including a reference. It suffices to purify the system marginal, since discarding part of the reference only increases fidelity. This also proves that a reference of dimension $n$ suffices. The normalized Choi state uses a Bell input $n^{-1/2}\sum_i |i,i\rangle$. Matrix vectorization throughout is in output-input order. Unless indicated otherwise, $\Tr$ denotes an unnormalized trace, $\tr_b=\Tr/b$ and $\|X\|_{2,b}^2=\Tr(X^*X)/b$.
+
+\subsection{The exact criterion at an admissible size}
+For Kraus operators $K_i$ of $\Phi$ consider $e$ by $b$ matrices $B_i$ and set
+\[
+       G_{ij}=\tr_b B_i^*B_j,\qquad X=\sum_i K_i\otimes B_i,
+       \qquad q_b=\max_{G\preceq I}\ \min_{\rho\in\cS_n}
+                    \frac{\|X(\rho\otimes I_b)\|_1}{b},
+\]
+where $\cS_n$ denotes the density matrices. The fixed-bath criterion of~\cite[Theorem 1]{previous} gives
+\begin{equation}\label{eq:criterion}
+     \boxed{\quad w_\epsilon(\Phi)>w
+              \iff q_b<\sqrt{1-\epsilon^2}\text{ for every admissible finite }b.\quad}
+\end{equation}
+In particular the lower bound tests strict failure \emph{at each size}. Equality of the supremum of $q_b$ with the required fidelity leaves a genuine attainment question.
+
+Here is a proof. For a purification of $\rho$, the overlap of ideal and physical purifications after applying a contraction between ancillary spaces is
+\[
+        h(S,B,\rho)=b^{-1}\Rea\Tr S^*X(\rho\otimes I_b).
+\]
+Indeed send the $i$th ideal environment vector to $\operatorname{vec}(B_i)/\sqrt b$ in the discarded and purifying bath indices. The contraction condition is $G\preceq I$. The maximum is the fidelity by trace norm duality, equivalently Uhlmann's theorem for two purifications. This formula allows either ancillary space to be larger. For fixed $S$ the game in the contraction and $\rho$ is bilinear on compact convex sets. Minimax supplies a common contraction for all $\rho$. The trace norm bounds the overlap from above, giving the upper bound $q_b$ on achievable worst-case fidelity.
+
+For the converse, fix a list $B$. Allow $S$ to be a contraction temporarily and restrict the minimum to $\rho\succeq tI_n/n$, $0<t<1$. The compact bilinear game has a saddle point $(S_t,\rho_t)$ with value at least the original minimum for the list, denoted by $q(B)$. Every maximizing $S_t$ agrees with the polar isometry on each nonzero singular direction of $X(\rho_t\otimes I_b)$. Each such direction contributes its singular value times a real part at most one, with equality necessary in the sum. The adjoint therefore also agrees on the image, which equals $\operatorname{ran}X$ since $\rho_t$ is invertible. Extending the polar isometry to a full isometry $U_t$ preserves $U_t^* X=S_t^*X$. Testing $(1-t)\rho+tI_n/n$ gives $h(U_t,B,\rho)\ge(q(B)-t)/(1-t)$ on every state. Compactness and $t\downarrow0$ give an isometry at the same dimensions attaining at least $q(B)$. The list maximum is attained by compactness. This proves~\eqref{eq:criterion}. The two minimax arguments use different pairs of variables. The range argument preserves the available dimension in passing from the contractive relaxation, related to the duality of B\'eny and Oreshkov~\cite{bo}, to a physical isometry.
+
+\subsection{Strict improvement and the universal threshold}\label{sec:strict}
+An exact simulation is always possible at some finite work dimension $K$. It suffices to make $nK/m$ at least the number of Kraus operators and choose an admissible bath. Assign the environment labels to bath isometries with mutually orthogonal ranges. If $e_w(\Phi)>0$, then
+\begin{equation}\label{eq:improve}
+                            e_{w+1}(\Phi)< e_w(\Phi).
+\end{equation}
+Indeed, if $K>2k$, choose a fixed rational $0<\lambda\le k/(K-k)$. Use a fraction $\lambda$ of a mixed bath for the exact simulation and the remaining fraction for any $w$-bit approximation. Orthogonal discarded spaces fit at $w+1$ since $(1-\lambda)k+\lambda K\le 2k$. Clear denominators by repetitions and extend the supported columns. The mixture has worst-case root fidelity at least $\lambda+(1-\lambda)f$ if the approximation has fidelity $f$. Take a sequence approaching the optimum. If $K\le2k$ the claim follows immediately.
+
+For $0<h\le1$ define $x_\pm=(1\pm\sqrt h)^2$ and
+\begin{equation}\label{eq:mp}
+     d\mu_h(x)=\frac{\sqrt{(x_+-x)(x-x_-)}}{2\pi h x}
+             \mathbf1_{[x_-,x_+]}(x)\,dx,\qquad
+     m(h)=\int\sqrt x\,d\mu_h(x),\qquad D_k^2=1-m(1/k)^2 .
+\end{equation}
+The previous universal theorem~\cite[Theorem 4]{previous} gives a finite simulation strictly below $D_k$ for each finite target. We recall the strict proof in Appendix~\ref{app:universal}. We further show there that finite square unital channels with positive definite Choi states approach $D_k$ even under a finite simultaneous symmetry acting irreducibly on the input. For these channels the optimum on the Bell input is sharp. This symmetry lets us use a supporting operator of fixed size when the physical bath dimensions diverge.

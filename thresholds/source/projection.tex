@@ -1,0 +1,517 @@
+\needspace{9\baselineskip}
+\section{A finite optimizer for the projection bound}\label{app:projection}
+\subsection{The optimization problem}\label{pr:1}
+For Proposition~\ref{prop:finite} write $\epsilon=\epsilon_*$, $f_0=F_{\epsilon_*}$ and $h=1/r_0$. Thus $0<h<1$ and $m(h)<f_0$. We use the probability law $\mu_h$ of~\eqref{eq:mp} and write $x_\pm=(1\pm\sqrt h)^2$ for the endpoints of its support.
+
+Let $e=r_0 b$ be integral. We will produce a finite list of matrices $Y_x$ of size $ne$ by $nb$, with positive probe probabilities, and their polar isometries $U_x$. The system dimension is $n$. The bath has $b$ input columns and $e$ output rows. Write $\mathcal E=\mathbb E_x\operatorname{tr}_n$ for the probe average and normalized system trace. Each $Y_x$ has the same squared singular value distribution with mean one and mean singular value $f<f_0$. We arrange identical-bath dilations with
+\[
+ \begin{aligned}
+ &\operatorname{Tr}_b Y_x^*Y_x=\operatorname{Tr}_e Y_xY_x^*=bI_n,
+ \qquad
+   \operatorname{Tr}_b U_x^*Y_x=\operatorname{Tr}_e Y_xU_x^*=bfI_n,\\
+ &\operatorname{Tr}_e U_xU_x^*=bI_n,\\
+ &K_{ai}(x)=\sqrt e\, (Y_x)_{ai},\qquad
+     \mathcal E K_{ai}^* K_{cj}=\delta_{ac}\delta_{ij},\qquad
+     \mathcal E K_{ai}^* \sqrt e\,(U_x)_{cj}=f\delta_{ac}\delta_{ij}.
+ \end{aligned}                                                       \tag{B1}\label{B:1}
+\]
+Here and below $\operatorname{Tr}_s$ is unnormalized partial trace over a factor of size $s$. The block indices are $a\in[e]$ and $i\in[b]$.
+
+Consider arbitrary $Z_{ai}$ of size $r_0 b'$ by $b'$, at any admissible $b'$. Write $\tau=\operatorname{Tr}/b'$ on both of these spaces, so $\tau I_{r_0b'}=1/h$. Define
+\[
+ \begin{gathered}
+  X=\sum_{ai}K_{ai}\otimes Z_{ai},\quad T=X^*X,\qquad
+  L(C)=\sum_{ai}Z_{ai} C Z_{ai}^*,\qquad L^*(C)=\sum_{ai}Z_{ai}^* C Z_{ai},\\
+  P=L^*(I),\quad Q=L(I),\quad
+             \tau P=\tau Q=1,\qquad P,Q\le U I,\qquad U=2.
+ \end{gathered}
+\]
+We may require $f^{-2}<2$, since $m(h)\ge m(1)=8/(3\pi)>1/\sqrt2$. For example monotonicity follows from the scalar resolvent equation $a t^2=(1-a)(1-ha)$ for $a=\int x/(t^2+x)\,d\mu_h$ and the integral formula for the square root. The estimate we need is
+\[
+                          \tau\mathcal E\sqrt T\le f.               \tag{B2}\label{B:2}
+\]
+For the canonical list $Z^0_{ai}=E_{ai}/\sqrt e$ of rectangular matrix units, $b'=b$ and $X=Y_x$, giving equality. The bound uniform in $b'$ is essential.
+
+We first prove estimates for contractions of arbitrary matrix lists. Next we construct the label family with the desired higher moments. Finally we construct a polynomial trial inverse using a free model, transfer its estimate to the finite list and arrange rational coefficients.
+
+\subsection{Contractions of two permutations}\label{pr:2}
+
+\subsubsection{Notation and defects}\label{pr:2.1}
+
+Let $G_{ij}=\sum_a Z_{ai}^*Z_{aj}$ and $H_{ac}=\sum_i Z_{ai}Z_{ci}^*$. Thus $G,H$ are the Gram matrices of the same rectangular block matrix $Z=[Z_{ai}]$. They have norm at most $bU$ by applying Cauchy--Schwarz in a block row. Write $\|A\|_2^2=\tau A^*A$, with a sum over any extra indices. Put
+\[
+\begin{aligned}
+ V&=\tau(P-I)^2+\tau(Q-hI)^2,\qquad B=V+D,\\
+ D&=\sum_{ai,cj}\|Z_{ai} Z_{cj}^*-\delta_{ij} H_{ac}/b\|_2^2
+                 =\tau P^2-\tau\operatorname{Tr}_b G^2/b,\\
+ D'&=\sum_{ai,cj}\|Z_{ai}^* Z_{cj}-\delta_{ac} G_{ij}/e\|_2^2
+                 =\tau Q^2-\tau\operatorname{Tr}_b G^2/e
+                 \ \le\ V+hD .
+\end{aligned}                                                       \tag{B3}\label{B:3}
+\]
+These identities follow by subtracting the average over the diagonal. Both $V$ and $D$ vanish on the canonical list. All constants in this section may depend on the fixed word length, $h$ and $U$. They are independent of $b,b'$ and of the matrices under the indicated bounds.
+
+For permutations $\pi,\sigma$ on $j$ indices let $|\rho|=j-\#\mathrm{cycles}(\rho)$ and $d=|\pi^{-1}\sigma|$. Define
+\[
+        S_{\pi\sigma}(Z)
+           =\sum_{\mathbf a,\mathbf i}
+              \tau\prod_{\ell=1}^j
+                   Z_{a_\ell i_\ell}^*
+                    Z_{a_{\pi(\ell)} i_{\sigma(\ell)}} .
+\]
+The row matching joins each ordinary position to its row-index partner at an adjoint position. The column matching does the same for the column indices. The superposition has $j-d$ connected components, each an alternating cycle, including a double edge for a common pair. No noncrossing condition is assumed in this section.
+
+\par\needspace{3\baselineskip}\textbf{Lemma B1.} Uniformly over the matrices,
+\[
+       |S_{\pi\sigma}|\le C b^d,\qquad
+       |S_{\pi\sigma}(Z)-S_{\pi\sigma}(Z^0)|\le C b^d B.           \tag{B4}\label{B:4}
+\]
+
+\subsubsection{Products with open indices}\label{pr:2.2}
+
+Read a cyclically cut word in multiplication order, from right to left. At a position, open an index if its partner has not yet been read and close it otherwise. One step either opens both indices, closes both, or opens one while closing the other. Divide the operator at each step of the third type by $\sqrt b$. The resulting steps have uniformly bounded operator norm. The first two are block columns or their adjoints, with norms bounded by $\sqrt U$. For the third type the unscaled norm is at most $\sqrt{\max(b,e)U}$ by the block row estimate, including a possible block transpose. At all steps a reordering of the open indices is unitary.
+
+In a component of length $2l$ its first position opens two and its last closes two. Thus at most $2(l-1)$ steps in it require division. In the full word at most $2d$ steps require division. This proves the first estimate of \eqref{B:4} by taking the final trace. Cutting to start at an adjoint or ordinary position makes no difference, since the trace normalization on the two sides is the same.
+
+We need the following refinement on any initial segment after a cut. The product maps the starting bath to the current bath and the open indices. For the canonical list its tensor is a scalar times copies of normalized equalities $\delta_{xy}/\sqrt N$ on paired open legs of the same type, and one of the following tensors on the two bath endpoints:
+\[
+         I,\qquad Z^0_{ai},\qquad (Z^0_{ai})^*,\qquad
+                        G^0_{ij}/\sqrt b,\qquad H^0_{ac}/\sqrt e.     \tag{B5}\label{B:5}
+\]
+In the identity case the endpoints are connected to each other. Otherwise each is connected to its own open leg. This follows by writing every matrix unit as two Kronecker deltas. Bath multiplication joins like indices, so all connected paths of identifications are either closed loops or pairs of endpoints. The coefficient is bounded independently of $b$. Indeed the product including the indicated divisions has bounded operator norm and hence bounded normalized Hilbert--Schmidt norm. The squared norms in \eqref{B:5} are positive constants depending only on $h$, since $G^0_{ij}=E_{ij}$ and $H^0_{ac}=hE_{ac}$.
+
+For any list $Z$ replace the displayed tensor in this canonical expression by the corresponding tensor of $Z$, keeping the coefficient and normalized equalities. The error of the product relative to that expression is $O(\sqrt B)$ in normalized Hilbert--Schmidt norm, including all open legs.
+
+To prove the assertion inductively, earlier errors propagate by bounded operators. For the next multiplication first leave its two indices free. On an identity endpoint the rule is exact. On $Z$ and $Z^*$ the local errors are those in \eqref{B:3}. For the last two tensors the required estimates are
+\[
+ \begin{aligned}
+  \sum_{a,i,j,l}\left\|\frac{Z_{ai}G_{jl}-\delta_{ij}Z_{al}}{\sqrt b}\right\|_2^2
+       &\le C B,\\
+  \sum_{a,i,c,d}\left\|\frac{Z_{ai}^*H_{cd}-h\delta_{ac}Z_{di}^*}{\sqrt e}\right\|_2^2
+       &\le C B .
+ \end{aligned}                                                       \tag{B6}\label{B:6}
+\]
+For the first, write $Z_{ai}G_{jl}=\sum_c Z_{ai}Z_{cj}^*Z_{cl}$. Using the first residual of \eqref{B:3} costs at most $\|Z\|^2D/b\le U D$ in the squared norm after division. The remaining term is $\delta_{ij}(HZ/b)_{al}$. The squared norm of the list $HZ/b-Z$ is $O(B)$ since
+\[
+          Z_{ai}P-(HZ/b)_{ai}
+                  =\sum_{cj}(Z_{ai}Z_{cj}^*-\delta_{ij}H_{ac}/b)Z_{cj}
+\]
+and $\sum_{ai}\|Z_{ai}(P-I)\|_2^2\le U V$. This proves the first estimate. Apply the same calculation to $[Z_{ai}^*]_{i,a}$, with $Q$ close to $hI$, to obtain the second.
+
+Now close the indices already present in the product. If an index of size $N$ closes against one of the normalized equalities, substituting the other leg costs $1/\sqrt N$. If it closes against a free endpoint leg, summing the diagonal costs at most $\sqrt N$ by Cauchy--Schwarz. With one closure the division by $\sqrt b$ covers this cost. With two closures the factors compensate if at most one is a free endpoint leg. If both are free endpoint legs, their types differ and the previous tensor must be $Z$ or $Z^*$. In this case do the double contraction directly. It gives $P$ or $Q$ instead of $I$ or $hI$, at cost at most $\sqrt V$. One more simplification can occur after substituting a local tensor from \eqref{B:5}--\eqref{B:6}. A closure may identify the two free indices in $G$ or $H$. Replace the resulting diagonal sum $P$ or $Q$ by $I$ or $hI$, respectively, with additional error $O(\sqrt V)$. The coefficients are bounded by the same division factors, or by the norm of the canonical expression after that closure. All other substitutions only join equalities or relabel free indices. These calculations prove the refinement. They also cover a segment ending with no open legs.
+
+\subsubsection{The scalar estimate}\label{pr:2.3}
+
+Suppose $\pi$ is not the identity. Choose consecutive positions $Z_{ai}^* Z_{cj}$ in one displayed factor pair whose rows are not matched to each other. Replace that product by $\delta_{ac}G_{ij}/e$. This changes $\pi$ to $\pi'$ by joining the two positions and their former partners, and multiplies the resulting contraction by $1/e$. The error in the trace is $O(b^d B)$.
+
+Indeed cut between this pair and the remaining positions. The pair by itself has residual norm $\sqrt{D'}$ with both column legs free. If the columns were paired, their diagonal sum has residual norm at most $\sqrt{bD'}$, and the pair has one step requiring division by $\sqrt b$. View the rest as a separate segment with its exposed indices open. In the canonical expression of Section~\ref{pr:2.2}, the two exposed row legs must be attached to one another since the remaining product has both bath endpoints of column type. Hence the expression, including its replacement by \eqref{B:5} for a general list, vanishes against the residual by $\sum_a(Z_{ai}^*Z_{aj}-G_{ij}/e)=0$. The remaining two errors give $O(B)$ by Cauchy--Schwarz. The divisions for the pair and for the rest together cost at most $b^d$. To see this, read the pair first and then the rest in reverse order for the purpose of counting. Reversing the entire open segment exchanges opening and closing, so it preserves which steps are mixed when outside partners are counted as lying across the cut. Equivalently, in a traversal with the pair first, the mixed count on the rest is the same as in a reversed traversal of that rest with the pair still unread. The norm estimate for the reversed product follows by taking the adjoint.
+
+After this replacement $|\pi'^{-1}\sigma|\le d+1$. Iterating at most $j$ times fixes $\pi$ to the identity, since each step gains a fixed point. In the opposite cyclic orientation apply the same argument to adjacent factors $Z_{ai} Z_{cj}^*$ whose columns are not matched. This fixes $\sigma$ to the cycle $c=(1\,2\,\ldots\,j)$ by multipliers $1/b$. The total error, including the preceding multipliers, remains $O(b^d B)$ since $e/b$ is fixed.
+
+At $\pi=1,\sigma=c$, the contraction is $\tau\operatorname{Tr}_b G^j$ with $d=j-1$. Let $\mathcal Z$ be the block column with blocks $Z_{ai}$ in order $(i,a)$, and write $\mathcal Z\mathcal Z^*=I_b\otimes H/b+\mathcal R$. Then $\|\mathcal R\|_2^2=D$, $\sum_i\mathcal R_{ia,ic}=0$ and the two summands have bounded operator norms. Expanding the trace of the $j$th power gives
+\[
+       b^{1-j}\tau\operatorname{Tr}_b G^j
+           =\tau P^j+O(D)=1+O(B).
+\]
+The linear term vanishes and all terms with at least two residuals are bounded by $O(D)$ by Cauchy--Schwarz. The second equality uses $\tau(P-I)=0$. The replacements above are exact for the canonical list. This proves Lemma B1.
+
+
+\subsubsection{Clipped lists and a single four-element block}\label{pr:2.4}
+
+Fix
+\[
+              1<c_*<h^{-1/2},\qquad q_*=c_*\sqrt h<1 .
+\]
+Clip the matrices on both sides by
+\[
+ Z'_{ai}=A Z_{ai} B_1,\qquad
+ B_1=\min(I,\sqrt{c_*/P}),\qquad
+ A=\min(I,\sqrt{hc_*/Q}),
+\]
+using value one at a zero eigenvalue. The two resulting sums $P',Q'$ are bounded by $c_*I,hc_*I$. The spectral supports of $I-B_1,I-A$ have $\tau$-trace $O(V)$, since the cutoffs are strictly above $1,h$. In particular
+\[
+ \sum_{ai}\|Z'_{ai}-Z_{ai}\|_2^2=O(V),\qquad
+             \|P'-P\|_1+\|Q'-Q\|_1=O(V) .                           \tag{B7}\label{B:7}
+\]
+Here $\|\cdot\|_1=\tau|\cdot|$. For example $P'=B_1 L^*(A^2)B_1$ and $L^*(I-A^2)$ is positive with trace at most $U\tau(I-A^2)$. The other estimate follows by interchanging the two sides.
+
+In a scalar contraction $S_{\pi\sigma}$ one may replace any subset of letters by the corresponding primed letters at cost $O(b^d V)$. To see this, insert or remove just one of the two clipping factors at a time. Cut the cyclic product at that factor. The entire remaining matrix on the cut bath has norm $O(b^d)$ by Section~\ref{pr:2.2}, with all other clipping factors contractive. The factor removed differs from the identity by normalized trace norm $O(V)$. This proves the claim, including words with extra prescribed adjacent pairings representing $P'$ or $Q'$.
+
+We will also need a more precise comparison when the row and column pairings together form a noncrossing partition of the cyclically ordered positions with one four-element block and all other blocks pairs. Suppose on the four-element block the row matching pairs each adjoint with the next ordinary position cyclically, and the column matching pairs each ordinary position with the next adjoint. Then $d=1$, and
+\[
+ \frac{S_{\pi\sigma}(Z)-S_{\pi\sigma}(Z^0)}b
+         =-D\,\frac{S_{\pi\sigma}(Z^0)}b
+              +O\big(V+\sqrt{VD}\big).                             \tag{B8}\label{B:8}
+\]
+This holds also with selected primed letters.
+
+To verify \eqref{B:8}, first remove clipping by \eqref{B:7}. Each gap between successive positions of the four-element block is filled by ordinary noncrossing pairs. By adjacent cancellation, a fully paired interval gives a matrix built from $I$ by products, $L,L^*$. Each such matrix has bounded operator norm and differs from its canonical scalar by $O(\sqrt V)$ in normalized Hilbert--Schmidt norm and by $O(V)$ in normalized trace. These facts follow by induction. Both $L,L^*$ have Hilbert--Schmidt operator norm at most $U$ by the block-column bound. On taking traces they insert $P,Q$, whose first-order deviations have zero trace. Products use Cauchy--Schwarz.
+
+With all gaps replaced by their scalar parts the remaining contraction divided by $b$ is a scalar times $\tau\operatorname{Tr}_b G^2/b=1-D+O(V)$. With a single gap deviation $M$ it suffices by cyclicity to bound
+\[
+  \tau M\,\operatorname{Tr}_b G^2/b
+              \quad\text{or}\quad \tau M\,\operatorname{Tr}_e H^2/b.
+\]
+In fact
+\[
+  \left\|\frac{\Tr_b G^2}{b}-P^2\right\|_2\le2\sqrt D,
+ \qquad
+  \left\|\frac{\Tr_e H^2}{e}-Q^2\right\|_2\le2\sqrt{D'}.
+\]
+To get the first bound, contract the first residual in \eqref{B:3} on the right with the block column of the $Z_{cj}$ and on the left with its adjoint. The result is $P^2-\Tr_b(G^2)/b$. The column has operator norm $\|P\|^{1/2}$. Apply the same argument to the adjoints for the second bound. Since $e/b$ is fixed, both displayed partial traces against $M$ use matrices within $O(\sqrt B)$ of scalars in normalized Hilbert--Schmidt norm. Thus these contributions are $O(V+\sqrt{VD})$. For two or more deviations the cost is $O(V)$. Indeed the central expression is the trace of
+\[
+ b^{-1} Z^*(I_e\otimes M_1) Z (I_b\otimes M_2)
+             Z^*(I_e\otimes M_3) Z (I_b\otimes M_4)
+\]
+summed over block indices, with $Z=[Z_{ai}]$. Assign a different neighboring $Z$ or $Z^*$ to each of two selected deviations in cyclic order. Each selected product has Hilbert--Schmidt norm $O(\sqrt V)$ because its squared norm is bounded by $U\|M_j\|_2^2$. The two remaining block matrices have norms $O(\sqrt b)$ each. This proves \eqref{B:8}.
+
+\subsection{Moments of a finite list of dilations}\label{pr:3}
+
+Fix a positive integer $J$. All errors in this section can be made arbitrarily small simultaneously through order $J$, with $h$ fixed. For $p\le J$ let $\pi,\sigma$ be permutations of $p$ indices, $c=(1\,2\,\ldots\,p)$ and $d=|\pi^{-1}\sigma|$. Write $\pi\preceq\sigma$ if
+\[
+                  |\pi|+d+|\sigma^{-1}c|=p-1 .
+\]
+We use the elementary characterization of cycles on a transposition geodesic. The permutations $\rho$ with $|\rho|+|\rho^{-1}c|=p-1$ have noncrossing cycles written in cyclic order. For completeness, multiplying a permutation by a transposition changes its length by one. Starting from the full cycle and moving toward the identity by such shortest steps splits a cycle into two cyclic intervals of that cycle. This produces ordered noncrossing cycles. Conversely an interval block of a noncrossing partition can be split off first, and the construction continues recursively on the complement. For a general destination permutation the same splitting description holds independently on its cycles.
+
+For numbers $r_j$ with $r_1=1$, put $r(\rho)=\prod_{C\text{ cycle of }\rho}r_{|C|}$ and
+\[
+                    m_p=\sum_{\pi\preceq\sigma} h^{|\pi|}
+                                     r(\pi^{-1}\sigma).             \tag{B9}\label{B:9}
+\]
+This sum is also over the noncrossing partitions of $2p$ cyclically ordered alternating positions into blocks of even size. Namely send odd position $2j-1$ to $2\pi^{-1}(j)$ and even position $2j$ to $2\sigma(j)-1$. The resulting permutation has length $p+d$ and distance $|\pi|+|\sigma^{-1}c|$ to the full cycle of length $2p$. Thus the displayed condition is exactly the geodesic criterion above. An ordered even noncrossing partition alternates parity within each block, since the intervals between successive block positions are tiled by even blocks. This gives the converse. A block of size $2l$ contributes $r_l$ and an additional $h$ if its first position is even. Indeed $|\pi|$ is the number of indices with $\pi(j)>j$ in its cyclically ordered cycles, and these are the row edges wrapping from the last odd to the first even vertex of a block.
+
+We choose
+\[
+                         r_2=-\delta,\qquad r_j=0\ (j\ge3)           \tag{B10}\label{B:10}
+\]
+for a small positive constant $\delta$. The moments $m_p$ are polynomials in $\delta$. At $\delta=0$ they are those of $\mu_h$ by the noncrossing calculation of Section~\ref{app:moments}. The canonical normalized contraction $b^{-d}S_{\pi\sigma}(Z^0)$ is $h^{|\pi|}$ when $\pi\preceq\sigma$. Directly, multiplication of the matrix units identifies the row variables along cycles of $\pi$ and the column variables along cycles of $\sigma^{-1}c$. The normalization is $1/(be^p)$.
+
+\par\needspace{9\baselineskip}\textbf{Lemma B2.} Suppose a probability law with finite support in $(0,\infty)$ with mean one has moments $m_p$ from \eqref{B:9} up to $J$. For any $\xi>0$ there exist finite lists as in \eqref{B:1} with squared singular value law arbitrarily close to that law, with the same mean, and
+\[
+ \begin{gathered}
+  \mathcal E\prod_{\ell=1}^p K_{a_\ell i_\ell}^*K_{c_\ell j_\ell}
+      =\sum_{\pi,\sigma\in S_p}d_{\pi\sigma}
+                 \prod_\ell \mathbf{1}_{c_\ell=a_{\pi(\ell)}}
+                            \mathbf{1}_{j_\ell=i_{\sigma(\ell)}},\\
+   \left| b^d d_{\pi\sigma}
+          -\mathbf{1}_{\pi\preceq\sigma}\,r(\pi^{-1}\sigma)\right|<\xi
+                                      \qquad (p\le J).              \tag{B11}\label{B:11}
+ \end{gathered}
+\]
+One may first fix any sufficiently close law of mean one with positive rational weights. The probe probabilities are chosen separately and need only be positive. Each $Y_x$ can be taken of the form $R_x(I_n\otimes y)S_x$ with rational complex unitaries $R_x,S_x$ and a common positive diagonal rectangular $y$. The list can contain any prescribed finite family of rational complex rotations acting on the bath alone.
+
+\subsubsection{An auxiliary calculation without partial trace restrictions}\label{pr:3.1}
+
+Begin with an $ne$ by $nb$ matrix having the indicated singular values and independent Haar rotations on the whole output and input. Write $G_N(\pi,\sigma)=N^{p-|\pi^{-1}\sigma|}$. The average moment tensor on all indices is the projection onto the two permutation spans by Schur--Weyl duality. Their Gram matrices are $G_{ne}$ and $G_{nb}$. With $M_{\alpha\beta}=\prod_{C\text{ cycle of }\alpha^{-1}\beta} nb\,m_{|C|}$, the coefficients for the moments after normalized system trace and rescaling by $\sqrt e$ are
+\[
+     d_{\pi\sigma}
+       =n^{p-|\pi|+p-|\sigma^{-1}c|-1}
+                           e^p (G_{ne}^{-1} M G_{nb}^{-1})_{\pi\sigma}.
+                                                                    \tag{B12}\label{B:12}
+\]
+Indeed row indices in each system product are identified within a consecutive adjoint-ordinary pair. Column indices are identified between successive pairs. Counting the free system indices gives the displayed power of $n$.
+
+Here is the asymptotic inversion in \eqref{B:12}. Put $x=1/(nb)$ and $W(t)_{\alpha\beta}=t^{|\alpha^{-1}\beta|}$. Then
+\[
+      W(hx)^{-1}\,[x^{|\alpha^{-1}\beta|}m(\alpha^{-1}\beta)]_{\alpha\beta}
+                         W(x)^{-1}
+          =[x^{d}r(\pi^{-1}\sigma)+O(x^{d+1})]_{\pi\sigma},         \tag{B13}\label{B:13}
+\]
+where $m(\rho)$ is the product of the $m_j$ over its cycles. To verify this, multiply the claimed leading matrix on the left by $W(hx)$ and on the right by $W(x)$. Terms of lowest degree connecting two permutations follow transposition geodesics. On each cycle of their relative permutation the sum of these terms is precisely \eqref{B:9} by the independent splitting description. Higher degrees have at least one extra power of $x$. Both inverses have entries $O(x^{|\alpha^{-1}\beta|})$ by the Neumann series and the triangle inequality, so they preserve this error bound.
+
+Combining \eqref{B:12}--\eqref{B:13} gives
+\[
+         b^d d_{\pi\sigma}
+                = n^{p-1-|\pi|-d-|\sigma^{-1}c|}
+                         \big[r(\pi^{-1}\sigma)+O((nb)^{-1})\big].
+\]
+The exponent is nonpositive, and zero exactly in the ordered case. All calculations are continuous in the finite moment list. Thus one first fixes a sufficiently large system dimension $n$ and can then take $b$ arbitrarily large. One can also approximate the specified law by any sufficiently close law of the same mean with rational weights, taking $b$ through multiples of their denominators.
+
+\subsubsection{Exact partial traces with rational unitaries}\label{pr:3.2}
+
+To ensure \eqref{B:1}, it suffices that the left and right singular projections of each singular value have scalar partial traces over their respective baths. On the output include also the zero singular value class. For a class with $m$ bath coordinates the requisite partial trace is $m I_n$.
+
+Take a main mixed bath of size $b_1$ with weight denominators cleared, and discarded bath $e_1=r_0 b_1$. Use the full rotations of Section~\ref{pr:3.1} on this block. For fixed $n$ the trace deviations of all these projections are $o(b_1)$ in probability. Indeed a Haar projection $P$ of rank $t$ in dimension $N=ns$ has mean $(t/N)I$ and the mean of $P\otimes P$ is a linear combination of the identity and the flip. Taking its two traces gives flip coefficient $t(N-t)/(N(N^2-1))$. Thus the variance of $\operatorname{Tr}(AP)$ is at most $C\operatorname{Tr}(AA^*)/N$ for fixed $A$, using the centered version of $A$. Take $A=E_{ij}\otimes I_s$. Each entry of the partial trace has bounded variance. There are finitely many for fixed $n$.
+
+Condition on deviations less than $b_1^{2/3}$ in norm. Replace the rotations by a finite distribution on rational complex unitaries approximating the required averages while keeping deviations below $2b_1^{2/3}$. This is possible by finite-dimensional integration, continuity and the density of rational complex unitaries via the Cayley transform. The entries of all trace deviations are now rational complex, and each is traceless as a matrix on the system. Their sum over the classes is zero on each side.
+
+Use a supplementary block of bath size $b_2$ of order $b_1^{3/4}$ with the same proportions, with all denominators cleared. The size on the other side is $e_2=r_0 b_2$. Its initial class projections are the coordinate projections tensored with $I_n$. On each side separately we can rotate them by a rational complex unitary to correct the main deviations exactly. Here are details.
+
+Fix a reference class of positive proportion. Each other class needs a traceless Hermitian correction with rational complex entries. Write it as a real rational linear combination of
+\[
+                            |u\rangle\langle u|-|v\rangle\langle v|
+\]
+with $u,v$ orthonormal rational complex vectors. A fixed finite spanning list uses basis differences and the real and imaginary two-coordinate rotations with coefficients $3/5,4/5$. The sum of absolute coefficients is $O_n(b_1^{2/3})$. Interchange $u,v$ for a negative coefficient. Each whole unit of a positive coefficient swaps $v$ on a fresh bath coordinate of the class with $u$ on a fresh reference coordinate. Its partial trace correction is the displayed difference, with the opposite correction on the reference class.
+
+For a rational remainder $0\le z<1$ take four fresh coordinates on each side of this swap. On the corresponding two four-dimensional spans use the real rational orthogonal matrix
+\[
+                   \begin{pmatrix} A&-B^*\\ B&A^*\end{pmatrix},
+ \qquad A^*A=(1-z/4)I,\quad B^*B=(z/4)I .
+\]
+Take $A$ and $B$ as left and right quaternion multiplication by rational quaternions of the prescribed squared norms. They commute including adjoints. Such quaternions exist by the four-square theorem, applied to the product of numerator and denominator. The two sets of coordinates are disjoint, so off-diagonal blocks vanish on taking the bath trace. The transferred probability is $\operatorname{Tr} B^* B=z$. All operations use disjoint coordinates, of which each class has enough since its proportion is fixed and positive. The reference correction is automatic. The case of a single class requires no change. Applying these rotations on the two sides preserves every singular value. Apply them also to the original polar isometry, obtaining the polar isometry of the rotated matrix. This gives the first two lines of \eqref{B:1}.
+
+\subsubsection{The error after final bath rotations}\label{pr:3.3}
+
+Take $b=b_1+b_2$, $e=e_1+e_2$. Apply two independent scalar bath rotations, one on each side, matching Haar moments through order $J$. They preserve the scalar partial trace conditions. They can be taken from finite lists of rational complex unitaries containing any prescribed finite set of such unitaries. To see this, collect real and imaginary coordinate moments of degree at most $J$ in entries and $J$ in conjugates. Their Haar mean lies in the relative interior of the compact convex hull of the image. A supporting affine functional at the mean would have to be constant by full support. Unitaries with rational complex entries are dense by the Cayley transform on skew-Hermitian matrices. Approximate the vertices of a small simplex around the mean by finite convex combinations of their moment vectors. The resulting finite polytope contains a relative neighborhood of the mean. Give the prescribed list sufficiently small positive weights and realize the residual mean in this polytope.
+
+Orthogonality and the cross Gram identity in \eqref{B:1} follow from the Haar covariance of entries on each side. We may add the unrotated coordinate example before these last rotations at arbitrarily small positive probability, to ensure the desired scalar labels are included.
+
+For precision, here is why the conditioning and supplementary block do not spoil \eqref{B:11}. For a fixed seed $Y$ before the last two rotations, let $M'_{\alpha\beta}$ be the contraction of its unscaled moment tensor $\operatorname{tr}_n\prod Y_{ai}^*Y_{cj}$ against the two indicator tensors in \eqref{B:11}. Then
+\[
+                      |M'_{\alpha\beta}|
+                           \le C_{n,J}\, b^{p-|\alpha^{-1}\beta|}.
+\]
+Indeed expand the system trace over its $2p$ indices. For each choice there is one ordinary trace of a product of bath matrices per cycle of $\alpha^{-1}\beta$, with each matrix a system block of bounded operator norm. For the direct sum of main and supplementary baths, a term using the supplementary block in any cycle has an extra relative bound $O_{n,J}(b_2/b)$. Conditioning the main block changes the normalized contractions by $o(1)$ by the same bound and the probability estimate. Finite approximation can make its effect arbitrarily small at fixed sizes. Denominators $b_1$ and $b$ have ratio tending to one.
+
+After scalar bath rotations the coefficients are $e^p G_e^{-1}\mathbb E M' G_b^{-1}$. The inverse bounds of \eqref{B:13} show that errors $o(b^{p-|\alpha^{-1}\beta|})$ in the contracted tensors give errors $o(b^{-d})$ in these coefficients. Rotating the original unconditioned main block again leaves its law unchanged. In comparing sizes $b_1,b$ one uses the same scaled formula $W(h/b)^{-1}[M'/b^p]W(1/b)^{-1}$. The normalized coefficients change by $o(1)$ since $b_1/b\to1$ and each inverse entry divided by its leading power has a continuous limit. Thus \eqref{B:12} and the iterated choice of $n,b_1$ prove \eqref{B:11}, including exact normalization and the asserted finite rational rotations. This proves Lemma B2.
+
+
+\subsection{Gauss quadrature and its first variation}\label{pr:4}
+
+For a fixed integer $r\ge3$ take $J=2r-1$. At $\delta=0$, the monic orthogonal polynomials of $\mu_h$ satisfy
+\[
+ \mathcal P_0=1,\qquad \mathcal P_1=x-1,\qquad
+ \mathcal P_{j+1}=(x-1-h)\mathcal P_j-h\mathcal P_{j-1}.            \tag{B14}\label{B:14}
+\]
+For example the tridiagonal matrix with diagonal $1,1+h,1+h,\ldots$ and off-diagonal $\sqrt h$ has first-coordinate spectral law $\mu_h$ by expanding its first resolvent entry as a continued fraction. This gives the moment equation $hzM^2-(1+(h-1)z)M+1=0$ with $M(0)=1$, as in Section~\ref{app:moments}. Successive application of $\mathcal P_j$ to the first coordinate gives $h^{j/2}$ times coordinate $j+1$.
+
+The first $r$ rows and columns give an $r$-point law agreeing on moments through order $2r-1$, since a walk reaching coordinate $r+1$ and returning needs $2r$ steps. The eigenvalues are simple and positive in $[x_-,x_+]$, and the weights positive by the recurrence. For small $\delta$ there is a differentiable perturbation of these $r$ weights and nodes giving precisely the moments \eqref{B:9} through $2r-1$ and constant moment one. The derivative of the moment map is invertible, since a polynomial of degree at most $2r-1$ vanishing with its derivative at all $r$ nodes is zero. Write this perturbed law as $\nu_{r,\delta}$ and its mean singular value as $f_{r,\delta}=\int\sqrt x\,d\nu_{r,\delta}$.
+
+\par\needspace{3\baselineskip}\textbf{Lemma B3.} $f_{r,0}\to m(h)$ and $\lim_{r\to\infty}\partial_\delta f_{r,\delta}|_0>0$.
+
+The first claim follows by polynomial approximation on the common compact support at $\delta=0$. For the second, \eqref{B:9}--\eqref{B:10} give the formal generating function
+\[
+             M=1+zMN-\delta z^2 M^2N^2,\qquad N=1-h+hM .
+\]
+Indeed condition on the block of the first position. A pair leaves two intervals starting with opposite parities, and a four-element block leaves four such alternating intervals. For a word beginning on the other parity the first block receives an additional $h$, giving $N$. Thus at $u$ outside the support, for the Cauchy transform $C(u)=M(1/u)/u$ at $\delta=0$, differentiation of the formal series gives
+\[
+    \dot C(u)=-\frac{(u C(u)-1)^2}
+                  {\sqrt{(u-x_-)(u-x_+)}} .                         \tag{B15}\label{B:15}
+\]
+Here the square root is asymptotic to $u$ at infinity. This follows from $u C(u)=M(1/u)$ and $2huC(u)=u+h-1-\sqrt{(u-x_-)(u-x_+)}$. In particular $\dot C$ is analytic off the same cut, decays at least quadratically at infinity and has at worst inverse square root singularities at the endpoints. Integrating around the cut therefore represents it as the Cauchy transform of a real signed measure $\dot\mu$ of finite variation supported on $[x_-,x_+]$. Its moments are the derivatives of \eqref{B:9}, and its mass is zero by the expansion at infinity.
+
+For $s>0$ put $a(s)=\int x/(s+x)\,d\mu_h$. Substitution in the formal equation, or in \eqref{B:15}, shows
+\[
+             \int \frac{x}{s+x}\,d\dot\mu
+                      =\frac{a(s)^2}{1+(1+h-2ha(s))/s}>0 .
+\]
+Consequently $\int\sqrt x\,d\dot\mu>0$ by the integral formula for the square root. Interchanging integrals is justified by the compact positive support and finite total variation.
+
+To identify the limit of the finite derivatives, let $H_r$ be the polynomial of degree at most $2r-1$ matching $\sqrt{x}$ and its first derivative at the nodes of $\nu_{r,0}$. Then $\partial_\delta f_{r,\delta}|_0=\int H_r\,d\dot\mu$. Indeed the derivatives of the weights and nodes are tested only against values and first derivatives, and moments of the polynomial match by construction. These interpolants converge uniformly to $\sqrt{x}$ on $[x_-,x_+]$. For $s=t^2$ the error of Hermite interpolation of $1/(s+x)$ is exactly
+\[
+               \frac{\mathcal P_r(x)^2}{(s+x)\mathcal P_r(-s)^2}.
+\]
+The numerator vanishes doubly at the nodes and the difference from the inverse is a polynomial of degree at most $2r-1$. The recurrence gives $\mathcal P_r(0)=(-1)^r$, and hence $|\mathcal P_r(-s)|\ge 1+s/x_+$ by the positive roots. On the support the recurrence is the Chebyshev recurrence after division by $h^{r/2}$ and the change of variable $(x-1-h)/(2\sqrt h)$. Thus $|\mathcal P_r(x)|\le C_h(r+1)h^{r/2}$ by the sine formula for the second-kind Chebyshev polynomials. Integration of the error against $2t^2dt/\pi$ proves uniform convergence. This proves Lemma B3.
+
+\subsection{A polynomial inverse trial in the free model}\label{pr:5}
+
+In this section let $K_{ai}$ be free circular elements instead of the finite matrices of Section~\ref{pr:3}. We realize them on the Hilbert space of finite words with vacuum $\Omega$, as
+\[
+             K_{ai}=\ell_{ai}+(\ell'_{ai})^* ,
+\]
+where the two families of left creation isometries have mutually orthogonal ranges. The expectation $\mathcal E$ now takes the vacuum coefficient. Products are evaluated by noncrossing pairings, with equal labels at the partners, as in Section~\ref{app:free}. In particular $T=X^*X$ is positive with norm at most $4U$ since each of the two halves of $X$ has norm at most $\sqrt U$. We suppress the vacuum when writing the vector given by applying a polynomial to it. The scalar vector norm and inner product include the normalized trace $\tau$ on the starting bath.
+
+\subsubsection{A quantitative free inequality}\label{pr:5.1}
+
+For $s=t^2>0$ let $F=t\mathcal E(s+T)^{-1}$ and $G=t\mathcal E(s+XX^*)^{-1}$. Use the coupled equations
+\[
+             F=(tI+L^*G)^{-1},\qquad G=(tI+L F)^{-1}.
+\]
+They follow from the adjacent-pair recurrence and analytic continuation, exactly as in \eqref{eq:dyson}. Write $a_Z=1-t\tau F=h^{-1}-t\tau G$. Then
+\[
+       a_Z\le a(s)\quad(t>0),\qquad
+       a(s)-a_Z\ge c_h V\quad(1\le t\le2)                            \tag{B16}\label{B:16}
+\]
+for a constant $c_h>0$ independent of the bath matrices.
+
+Here are details on the second assertion. The positive array proof in \eqref{eq:jensen} gives
+\[
+  a_Z\le
+  \left(\tau F-\frac{t}{a_Z}\tau(F-\tau F I)^2\right)
+  \left(h\tau G-\frac{t}{a_Z}\tau(G-h\tau G I)^2\right)
+       \le (1-a_Z)(1-ha_Z)/s .
+\]
+Indeed use eigenprojections $P_i,Q_j$ with eigenvalues $f_i,g_j$ and the array $f_i g_j\tau(Q_jL(P_i))$. Its row and column sums are $(1-t f_i)\tau P_i$ and $(1-tg_j)\tau Q_j$, with mass $a_Z$. The expectation of $1/(f_i g_j)$ is $1/a_Z$ by $\tau P=1$. Convexity gives the first inequality. For $1\le t\le2$ all the eigenvalues are bounded above and away from zero, and $a_Z\ge1/(s+4U)$ by $\tau\mathcal E T=1$. The gap between the two products therefore controls the sum of the displayed variances from below. The coupled equations show these variances in turn control $V$. For instance $F^{-1}-(\tau F)^{-1}I$ has norm $\|\cdot\|_2$ bounded by a constant times $\|F-\tau F I\|_2$. Subtract $L^*(G-h\tau G I)$, whose norm is controlled by the other variance. This leaves $h\tau G$ times $P$ up to a scalar, so it controls $\|P-I\|_2$ since $I$ is its best scalar approximation. Apply the other equation for $Q$. Finally the decreasing function $(1-a)(1-ha)/s-a$ has bounded derivative on the indicated intervals and vanishes at $a(s)$. This proves \eqref{B:16}.
+
+\subsubsection{Bounded pure creation vectors}\label{pr:5.2}
+
+Use the clipped list from \eqref{B:7} and $X'=\sum K_{ai}\otimes Z'_{ai}$. Define polynomials
+\[
+\begin{aligned}
+ W_0&=I,\quad W_1=X',\\
+ W_{2j+2}&=(X')^*W_{2j+1}-P'W_{2j} \quad (j\ge0),\\
+ W_{2j+1}&=X'W_{2j}-Q'W_{2j-1}\quad (j\ge1).
+\end{aligned}
+\]
+The corresponding free vectors $v_j=W_{2j}\Omega$ and $w_j=W_{2j+1}\Omega$ are pure creation vectors of lengths $2j$ and $2j+1$. Each subtraction cancels the one possible annihilation at the next step. In particular $w_j=\sum\ell_{ai} Z'_{ai}v_j$ and $v_{j+1}=\sum\ell'_{ai} (Z'_{ai})^*w_j$. On the canonical list $P'=I$, $Q'=hI$, hence as polynomial identities
+\[
+                          W_{2j}=\mathcal P_j(T).                   \tag{B17}\label{B:17}
+\]
+This equality at the canonical list holds for any matrices $K_{ai}$.
+
+Put $L_1(C)=\sum Z'_{ai} C(Z'_{ai})^*$ and $D_j=(L_1^*L_1)^j(I)$. Tracing out the word indices gives the densities $D_j$ and $L_1(D_j)$ of the two vectors. They satisfy
+\[
+ \begin{aligned}
+  D_j&\le q_*^{2j}I,\qquad L_1(D_j)\le hc_* q_*^{2j}I,\\
+  \|D_j-h^j I\|_2&\le C(j+1)q_*^{2j}\sqrt V,\qquad
+  |\tau D_j-h^j|\le C(j+1)^2q_*^{2j} V .
+ \end{aligned}\tag{B18}\label{B:18}
+\]
+Indeed $L_1,L_1^*$ have Hilbert--Schmidt operator norm at most $\sqrt{\|P'\|\|Q'\|}\le q_*$, and the first line follows by positivity. The deviation of $L_1^*L_1(I)$ from $hI$ has norm $O(\sqrt V)$ by \eqref{B:7} and trace $O(V)$ since $\tau Q'^2=h+O(V)$. The norm bound follows by iteration. For the trace bound use
+\[
+ \tau D_{j+1}-h\tau D_j
+            =\tau (L_1^*L_1(I)-hI)D_j
+\]
+and insert $D_j=h^jI+(D_j-h^jI)$. These same bounds apply to $L_1(D_j)$ relative to $h^{j+1}I$ in norm and relative to $h^j$ in trace, with adjusted constants.
+
+Define the recurrence error
+\[
+ E_j=T v_j-v_{j+1}-(1+h\mathbf{1}_{j>0})v_j-h\mathbf{1}_{j>0}v_{j-1}.
+\]
+We use the bounds
+\[
+ \|E_j\|_2\le C q_*^j\sqrt V,\qquad
+ |\langle v_i,Tv_j\rangle-\langle v_i,Tv_j\rangle_0|
+               \le C(j+1)^2 q_*^{2j} V\quad(|i-j|\le1),            \tag{B19}\label{B:19}
+\]
+where a subscript zero means the canonical list. The inner products vanish for $|i-j|>1$ by word length.
+
+For the first bound, $Xv_j$ differs from $w_j+h\mathbf{1}_{j>0} w_{j-1}$ by $O(q_*^j\sqrt V)$ in norm. The creation error is bounded by the list difference in \eqref{B:7} against $D_j$. The annihilation has coefficient $C_1=\sum Z_{ai}(Z'_{ai})^*$ against $w_{j-1}$, with $\|C_1-hI\|_2=O(\sqrt V)$ by \eqref{B:7}. Similarly $X^*w_j$ differs from $v_{j+1}+v_j$ by $O(q_*^j\sqrt V)$ using the coefficient $\sum Z_{ai}^*Z'_{ai}$. This proves the recurrence estimate.
+
+For the second bound, the diagonal inner product equals
+\[
+    \tau P D_j+\mathbf{1}_{j>0}\tau C_1^* C_1 L_1(D_{j-1}),
+\]
+and the inner product $\langle v_j,T v_{j+1}\rangle$ equals
+$\tau D_j\sum Z_{ai}^* C_1 Z'_{ai}$. The coefficients $P$, $C_1^* C_1$ and $\sum Z_{ai}^* C_1 Z'_{ai}$ differ from $I$, $h^2 I$ and $hI$ by $O(\sqrt V)$ in normalized Hilbert--Schmidt norm and by $O(V)$ in normalized trace. In fact $C_1=L(B_1)A$ differs from $Q$ by $O(V)$ in trace norm using the same cutoffs as in \eqref{B:7}. The trace of the last coefficient is $\tau C_1 C_1^*$, and its norm estimate follows by the block-column bound after writing $C_1=hI+(C_1-hI)$. Substituting \eqref{B:18} proves \eqref{B:19}.
+
+\subsubsection{Trial polynomials of finite degree}\label{pr:5.3}
+
+For a polynomial $B_s$ acting on the vacuum write
+\[
+ \mathcal I_s(B_s)=
+         2\operatorname{Re}\langle\Omega,B_s\Omega\rangle
+                -\langle B_s\Omega,(s+T)B_s\Omega\rangle .
+\]
+This expression is the expected trace of $B_s+B_s^*-B_s^*(s+T)B_s$. We use the same expression for finite matrices with $\mathcal E$ from \eqref{B:1}. Positivity gives $\mathcal I_s(B_s)\le\tau\mathcal E(s+T)^{-1}$.
+
+Expand
+\[
+ b_{r,s}(x)=\frac{1-\mathcal P_r(x)/\mathcal P_r(-s)}{s+x}
+            =\sum_{j=0}^{r-1} c_{r,j}(s)\mathcal P_j(x),\qquad
+ B_{r,s}=\sum_{j=0}^{r-1} c_{r,j}(s)W_{2j}.
+\]
+The coefficients obey
+\[
+          |c_{r,j}(s)|\le\frac{1}{(1+s-h)(1+s)^j}.                  \tag{B20}\label{B:20}
+\]
+For verification set $D_0(s)=1$, $D_1(s)=1+h+s$ and $D_{j+1}(s)=(1+h+s)D_j(s)-hD_{j-1}(s)$. These scalar determinants are unrelated to the matrices in \eqref{B:18}. The recurrence for the polynomial expansion gives $c_{r,j}=(-1)^j D_{r-1-j}(s)/(D_r(s)-hD_{r-1}(s))$ and $|\mathcal P_r(-s)|=D_r(s)-hD_{r-1}(s)$. Since $D_{j+1}(s)\ge(1+s)D_j(s)$, \eqref{B:20} follows. For each fixed $j$ the coefficients tend uniformly on compact positive $s$-intervals to $c_{\infty,j}(s)$ by the two distinct characteristic roots.
+
+Let $\Delta$ denote the free value minus the canonical free value for the same trial. By \eqref{B:18}--\eqref{B:20}
+\[
+       |\Delta\mathcal I_s(B_{r,s})|
+                   \le C_h V/(1+s)^2\qquad(r\ge1,\ s\ge0).          \tag{B21}\label{B:21}
+\]
+Indeed the linear term is independent of the list by orthogonality to the vacuum at positive lengths. In the term with $s$, only $j\ge1$ matters for the difference, giving the extra decay in \eqref{B:20}. Only adjacent indices occur in the term with $T$. On compact positive intervals these differences converge to the corresponding infinite series with error $o_r(1)V$ by summability. The infinite vector $b_\infty=\sum_{j\ge0}c_{\infty,j} v_j$ is well-defined.
+
+The residual with its top degree removed is
+\[
+       R_{m,s}=I-(s+T)B_{m,s}-W_{2m}/\mathcal P_m(-s).
+\]
+At the canonical list it is zero as a polynomial by \eqref{B:17}. In the free model it is the vector $-\sum_{j<m}c_{m,j}E_j$ by the recurrence. By \eqref{B:19}--\eqref{B:20} on a fixed compact positive interval it tends to $\Omega-(s+T)b_\infty$ with error $o_m(1)\sqrt V$, and both have norm $O(\sqrt V)$. The top vector tends to zero by \eqref{B:18} and the denominator bound. In particular at the canonical list $b_\infty$ is the exact inverse applied to the vacuum.
+
+\par\needspace{3\baselineskip}\textbf{Lemma B4.} For every sufficiently large $r$ there exist polynomial trials
+\[
+       \widetilde B_{r,s}= B_{r,s}+C_s,\qquad
+       C_s=\mathbf{1}_{t\in[\eta,H]} q_M(s,T)R_{m,s},\qquad t=\sqrt s ,
+\]
+with $m,M,\eta,H$ fixed independently of $r$, $m+M<r$, such that in the free model
+\[
+         \frac2\pi\int_0^\infty t^2
+             \Delta\mathcal I_{t^2}(\widetilde B_{r,t^2})\,dt
+                      \ge c V                                             \tag{B22}\label{B:22}
+\]
+for some $c>0$ depending only on $h$ and the cutoff. The correction vanishes identically on every canonical list.
+
+To prove this, choose $0<\eta<1<2<H$ so the integral outside this interval in \eqref{B:21} costs less than a quarter of the positive lower bound from \eqref{B:16} integrated over $[1,2]$. On the compact interval choose a real polynomial $q_M(s,x)$ of degree $M$ in $x$ uniformly approximating $1/(s+x)$ for $0\le x\le4U$. For instance truncate the geometric series around a common larger denominator. By taking $m,M$ large, $b_\infty+C_s\Omega$ approximates $(s+T)^{-1}\Omega$ to any prescribed small constant times $\sqrt V$, uniformly in the interval and the matrices. The loss in $\mathcal I_s$ is the squared norm of this error against $s+T$, hence arbitrarily small times $V$. The canonical trial remains exact in this limit.
+
+Finally the change in the trial value from adding $C_s$ is
+\[
+  2\operatorname{Re}\langle C_s\Omega,\Omega-(s+T)B_{r,s}\Omega\rangle
+       -\langle C_s\Omega,(s+T)C_s\Omega\rangle .
+\]
+Here $C_s\Omega$ is supported at lengths at most $2(m+M)<2r$. It is orthogonal to $W_{2r}\Omega$, so the first term uses only $R_{r,s}$. Thus this change converges to the corresponding change for $b_\infty$ up to $o_r(1)V$. Together with \eqref{B:21} this proves uniform convergence of the differences at the required scale on the compact interval. Since $t^2$ times the exact inverse difference is $a(s)-a_Z$, \eqref{B:16} proves \eqref{B:22}.
+
+
+\subsection{Transfer to the finite list}\label{pr:6}
+
+Choose and fix $r$ sufficiently large for Lemmas B3 and B4, with $m(h)\le f_{r,0}<f_0$ and $\partial_\delta f_{r,\delta}|_0>0$. The lower bound $f_{r,0}\ge m(h)$ also follows directly from the Hermite error formula in Section~\ref{pr:4}. From now on the constants may depend on $r$. Choose a small fixed $\delta>0$, followed by a sufficiently small $\xi>0$. We will specify their order below.
+
+Take the nodes and weights of $\nu_{r,\delta}$ with arbitrarily small perturbations preserving mean one as in Section~\ref{pr:7}, with the perturbation size at most $\xi$. Denote the resulting nodes by $x_j$, weights by $\lambda_j$, and write $f=\sum_j\lambda_j\sqrt{x_j}$. Use Lemma B2 at $J=2r-1$ to obtain \eqref{B:11} at this accuracy, increasing its error bound by a fixed factor if necessary. Let
+\[
+  P_{\rm node}(x)=\prod_{j=1}^r(x-x_j),\qquad
+  \frac{1-P_{\rm node}(x)/P_{\rm node}(-s)}{s+x}
+                          =\sum_{j<r}\widetilde c_j(s)\mathcal P_j(x).
+\]
+Modify the trial of Lemma B4 only by replacing its base coefficients by $\widetilde c_j$, retaining the same correction $C_s$. Call the result $\mathcal B_s$. It has degree at most $2r-2$ in the alternating letters with every monomial starting with an adjoint if nonconstant, counting $P',Q'$ as pairs where needed. On the canonical finite list it satisfies
+\[
+                         \mathcal B_s=(s+T)^{-1},                    \tag{B23}\label{B:23}
+\]
+by \eqref{B:17}, the vanishing correction, and the prescribed spectrum. If $\Delta$ now denotes the difference between the given and canonical finite lists, it suffices to prove
+\[
+               \mathcal J=\frac2\pi\int_0^\infty t^2
+                     \Delta\mathcal I_{t^2}(\mathcal B_{t^2})\,dt\ge0 .
+                                                                    \tag{B24}\label{B:24}
+\]
+Indeed $\tau\mathcal E(s+T)^{-1}\ge\mathcal I_s(\mathcal B_s)$ with equality at the canonical list. Apply the square root integral formula and use $\tau I=1$ on each input bath.
+
+\subsubsection{Comparison term by term}\label{pr:6.1}
+
+The expansion of the trial contains finitely many words. Each $P'$ or $Q'$ in a word is a pair of adjacent letters of $Z'$ with a prescribed equal index, with no $K$ factors. The remaining letters of $Z,Z'$ have corresponding $K$ factors. In the scalar trace of each term of $\mathcal I_s$ these $K$ factors form an alternating word beginning with an adjoint whenever nonempty. This follows directly by induction in the recurrence for $W_j$, or by deleting the adjacent pairs corresponding to $P',Q'$. A term with at most $2p$ letters has $p\le2r-1$. After expansion by \eqref{B:11} each term is a scalar contraction of Section~\ref{pr:2} with some letters primed, including the prescribed adjacent pairs. Adding these pairs to the two matchings does not change $d$.
+
+All integrated coefficient estimates below are at fixed $r$. To check convergence at infinity, the inverse interpolant has coefficient of $\mathcal P_0$ equal to $1/s+O(s^{-2})$ and all other coefficients $O(s^{-2})$. These estimates hold uniformly on a small neighborhood of the nodes, and their derivatives in the nodes are $O(s^{-2})$. This follows by interpolation at the $r$ distinct nodes of $1/(s+x_j)=1/s+O(s^{-2})$ with a smooth inverse Vandermonde matrix. The correction is supported on a compact $s$-interval. In the trial difference the scalar identity terms cancel. Every other coefficient in $\mathcal I_s$ is $O((1+s)^{-2})$, with the same bound for one derivative with respect to the nodes. Thus multiplication by $t^2$ gives an integrable bound. We may estimate the integrated expression by finite sums using the same orders of error as for its contractions.
+
+Group the contributions using \eqref{B:10}--\eqref{B:11}.
+
+\begin{itemize}
+\item The coefficient errors of size $O(\xi)b^{-d}$ cost $O(\xi)B$ by Lemma B1 and \eqref{B:7}.
+\item The equal noncrossing pairings with weight one give exactly the free-model trial difference. At the unperturbed nodes it is at least $cV$ by Lemma B4. Perturbing the coefficients costs $O(\delta+\xi)V$. Indeed every such pairing, including dummy adjacent pairs for $P',Q'$, collapses by noncrossing contractions using $L,L^*$ after removing clips. The normalized trace differs from the canonical trace by $O(V)$ by the paired-interval estimate of Section~\ref{pr:2.4}. Removing clips also costs $O(V)$.
+\item Terms with at least two four-element blocks cost $O(\delta^2)B$ by Lemma B1 and \eqref{B:7}. Other higher blocks have zero leading weight.
+\item Each remaining term has a single four-element block with coefficient $-\delta/b$. By \eqref{B:8} its difference before that coefficient is applied and after division by $b$ is $-D$ times its normalized canonical contraction, up to $O(V+\sqrt{VD})$. All dummy adjacent pairs preserve the noncrossing order. Replacing the coefficients of the trial in these terms by those for $\delta=0$ and unperturbed nodes costs $O(\delta(\delta+\xi))B$.
+\end{itemize}
+
+Let $L_r$ be the derivative at zero of the integrated canonical trial value with respect to the moment parameter $\delta$, keeping the polynomial trial fixed at the unperturbed nodes. Only the integrable coefficient differences are differentiated. Equivalently $L_r$ is the integral of the signed single-four-block terms after removing their common factor $\delta$. This identification uses \eqref{B:9}, since the canonical matrix units give $b^{-d}S_{\pi\sigma}(Z^0)=h^{|\pi|}$. Prescribed adjacent dummy pairs have their deterministic canonical values and the trial reduces to the scalar polynomial by \eqref{B:17}. We obtain
+\[
+         \mathcal J\ge cV-\delta D L_r
+                  -C\delta(V+\sqrt{VD})-C(\delta^2+\xi)B .          \tag{B25}\label{B:25}
+\]
+
+\subsubsection{The sign of the first variation}\label{pr:6.2}
+
+At the canonical list, $C_s$ vanishes as a polynomial and the unperturbed trial is $b_{r,s}$. With the polynomial fixed, the trial against a scalar spectral value $x$ is
+\[
+    2b_{r,s}(x)-(s+x)b_{r,s}(x)^2
+         =\frac{1}{s+x}
+                -\frac{\mathcal P_r(x)^2}{(s+x)\mathcal P_r(-s)^2}.
+\]
+It agrees with the inverse and its first derivative at each unperturbed node. Therefore, varying only the weights and nodes in the moment law at zero, the integrated derivative is
+\[
+                          L_r=-\partial_\delta f_{r,\delta}|_0<0 .
+\]
+The sign comes from $\sqrt x=(2/\pi)\int_0^\infty (1-t^2/(t^2+x))\,dt$. The derivative may be taken inside the difference since the total mass is fixed, the nodes lie in a compact positive interval and the coefficient bounds of Section~\ref{pr:6.1} apply.
+
+In \eqref{B:25} absorb the mixed term using $C\delta\sqrt{VD}\le cV/4+C^2\delta^2D/c$. First choose $\delta>0$ small enough for $\delta |L_r|D$ and $cV$ to control the remaining errors independent of $\xi$. Then choose $\xi>0$ sufficiently small. This proves \eqref{B:24}, hence \eqref{B:2}. The same choices keep $f^{-2}<2$ and $f<f_0$ by the strict inequalities at the initial nodes.
+
+\subsection{Rational coefficients}\label{pr:7}
+
+It remains to arrange that the final target has rational complex entries. Fix the value before rounding $f=f_{r,\delta}$ and $s_0=\sqrt{1-f^2}$. For the weights and nodes of $\nu_{r,\delta}$ the real numbers
+\[
+                       u_j=\frac{\epsilon(\sqrt{x_j}-f)}{f_0s_0}
+\]
+have mean zero and second moment $\epsilon^2/f_0^2$, which is rational. Approximate the $u_j$ by distinct rationals and approximate all but three weights by positive rationals. Solve for the remaining three weights from total mass one, mean zero and this same second moment. The system is a nonsingular rational Vandermonde system. Its solution is rational and positive for close enough approximations. Defining the new nodes by
+\[
+                        \sqrt{x_j}=f+s_0 f_0 u_j/\epsilon
+\]
+gives positive values arbitrarily close to the original ones, with mean $f$ and second moment one for their square roots. This is exactly the perturbation allowed in Section~\ref{pr:6}. Take mixed bath dimensions through common multiples of the denominators, including the denominator of $r_0$.
+
+Between the two common rational unitary factors of each $Y_x$ and $U_x$, the matrix $\epsilon(Y_x-f U_x)/(s_0 f_0)$ has diagonal coefficients $u_j$. This matrix and $U_x$ therefore have rational complex entries. The strict bounds $1/\sqrt2<f<f_0$ hold by the choices in Section~\ref{pr:6}. This proves Proposition~\ref{prop:finite}.

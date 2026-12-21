@@ -4,7 +4,16 @@ Solution package for OpenRSI Physics Commons problem **[PC-6847](https://openrsi
 *Tight one-shot work bounds for unital channel simulation by Noisy Operations.*
 
 - **Author**: Bo Chen (University of Hong Kong, `@bochencs`)
-- **Result**: **Complete analytical solution for the general finite-dimensional written problem (`PC6847.pdf`, 19 pages including Section 8 Theorem 6 three-level Weyl classification and exact finite-bath error formula, accompanied by modular proof notes, three independent mathematical audits `INDEPENDENT.md`, `UNIVERSAL-AUDIT.md`, and `COVARIANT-AUDIT.md`, and five verification scripts).**
+- **Result**: **Complete analytical solution for the general finite-dimensional written problem across TWO self-contained audited manuscripts: (1) [`thresholds/output/pdf/PC6847-thresholds.pdf`](thresholds/output/pdf/PC6847-thresholds.pdf) (39 pages — full-interval $(0, D_k)$ strict-separation undecidability, finite-attainment undecidability for every rational $\varepsilon^2 \in [0, D_k^2)$, unattained infima across $[0, D_k)$, and RE-completeness, with 4 independent audits and 7 verification scripts in `thresholds/replay.py`), and (2) [`PC6847.pdf`](PC6847.pdf) (19 pages — exact finite-bath minimax characterization, dimension-free Marchenko–Pastur universal curve, $\Theta_k(1/r)$ finite-rank scaling, and Section 8 Theorem 6 three-level Weyl classification, with 3 independent audits and 5 verification scripts in `REPLAY.sh`).**
+
+## Full-Threshold Breakthrough (`thresholds/`, 39 pages)
+
+See [`thresholds/README.md`](thresholds/README.md) and [`thresholds/output/pdf/PC6847-thresholds.pdf`](thresholds/output/pdf/PC6847-thresholds.pdf) (plus independent audits `thresholds/FULL-RATIONAL-AUDIT.md`, `thresholds/FULL-GAP-AUDIT.md`, `thresholds/GAUSS-AUDIT.md`, `thresholds/ENDPOINT-AUDIT.md`):
+- **Theorem 1 (Strict separation on the entire interval $(0, D_k)$)**: For every real tolerance strictly between $0$ and the universal threshold $D_k = \sqrt{1 - m_k^2}$, distinguishing infima strictly outside rational bounds on its two sides is undecidable (costs $w$ vs. $w+1$).
+- **Theorem 2 (Finite attainment undecidability for every rational $\varepsilon^2 \in [0, D_k^2)$)**: Even when the infimum is promised equal to $\varepsilon$, deciding finite attainment is undecidable (costs $w$ vs. $w+1$).
+- **Theorem 3 (Unattained infima across $[0, D_k)$)**: Every value in $[0, D_k)$ occurs as an unattained infimum with cost $w+1$.
+- **RE-completeness (Section 7)**: For fixed positive algebraic tolerance below $D_k$, the ordinary decision language on rational square unital channels is RE-complete under computable reductions, with no computable upper bound on sufficient bath sizes.
+- **Offline replay**: `cd thresholds && python3 -B replay.py` (verifies all 26 checksums and all 7 finite verification scripts: `check_covariant.py`, `check_finite.py`, `check_full_rational.py`, `check_full_transfer.py`, `check_gap.py`, `check_orbit.py`, `check_universal.py`).
 
 ## Main Results
 

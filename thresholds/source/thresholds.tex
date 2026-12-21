@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,bm}
+\usepackage[a4paper,hmargin=24mm,top=24mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr,titlesec,needspace}
+\usepackage[bookmarksopen=true,bookmarksopenlevel=1,colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{142E47}
+\definecolor{accent}{HTML}{006D64}
+\definecolor{slate}{HTML}{425D78}
+\hypersetup{linkcolor=accent,citecolor=accent,urlcolor=accent,pdftitle={Finite attainment and undecidability for noisy channel simulation},pdfsubject={Physics Commons PC-6847. Mathematical research draft.}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{slate}Finite attainment and undecidability for noisy channel simulation}
+\fancyhead[R]{\small\sffamily\color{slate}PC-6847}
+\fancyfoot[L]{\small\sffamily\color{slate}Mathematical research draft}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{accent}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{slate}}{\thesubsubsection}{.7em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+\setlength{\parskip}{3.4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\pcissue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{Physics Commons \##1}}
+\newcommand{\topic}[1]{\par\needspace{4\baselineskip}\textbf{#1.}\enspace}
+\begin{document}
+\thispagestyle{empty}
+{\sffamily\small\bfseries\color{accent}PHYSICS COMMONS \quad PC-6847 \hfill RESEARCH DRAFT}\par
+\vspace{9pt}
+{\fontsize{23}{26}\selectfont\sffamily\bfseries\color{ink}
+Finite attainment and undecidability\\
+for noisy channel simulation\par}
+\vspace{4pt}
+{\large\sffamily\color{slate}The work cost at every tolerance below the universal bound\par}
+\vspace{8pt}\hrule\vspace{7pt}
+\textbf{Abstract.}
+For a channel preserving normalized identities, how many pure qubits suffice to simulate it with a finite maximally mixed bath? At a fixed integer budget the best achievable errors have a sharp universal upper threshold. We prove that below it, deciding whether the budget suffices is undecidable at every fixed tolerance. The alternatives differ by one pure bit, even on rational square unital channels. At positive tolerance a strict gap around the prescribed value can be imposed. For positive algebraic tolerances in this range the decision problem is complete for recursively enumerable sets. At every rational squared tolerance a different promise fixes the infimal error exactly. Deciding finite attainment then remains undecidable. With unrestricted channel entries every error below the universal threshold occurs as an unattained infimum. All statements allow arbitrary input references.
+
+\section{Two questions at a fixed budget}\label{sec:main}
+Let $e_w$ be the infimal worst-case purified distance with $w$ pure work qubits. Let $w_\epsilon$ be the least work budget admitting a finite realization of error at most $\epsilon$. They differ in the order of the infimum and the threshold test. This matters even if $e_w$ is supplied exactly.
+\begin{center}
+\includegraphics[width=\linewidth]{promises.pdf}
+\end{center}
+For $k=2^w$ define $D_k=\sqrt{1-m(1/k)^2}$, where $m(h)$ is the mean of $\sqrt x$ in the mean-one Marchenko--Pastur law of aspect $h$. For example $D_1\simeq0.528672$ and $D_2\simeq0.360396$. The formula and strict upper bound for every finite channel are recalled below.
+
+\begin{thm}[Strict separation]\label{th:gap}
+Fix $w\ge0$ and any real $0<\epsilon<D_k$. There are rational numbers $0<r<\epsilon<s<D_k$ such that distinguishing $e_w<r$ from $e_w>s$ is undecidable on square unital channels with rational complex entries and varying finite dimension. In both cases $e_{w+1}<r$ and, if $w>0$, $e_{w-1}>s$. Thus the alternatives have costs $w$ and $w+1$ throughout $[r,s]$.
+\end{thm}
+
+\begin{thm}[Prescribed infimum]\label{th:rat}
+Fix $w\ge0$ and $0\le\epsilon<D_k$ with $\epsilon^2$ rational. On the same class of rational channels it is undecidable which of $w,w+1$ equals $w_\epsilon$, even under the promise $e_w=\epsilon$ and $w_\epsilon\in\{w,w+1\}$.
+\end{thm}
+
+\begin{thm}[Range of nonattainment]\label{th:real}
+With unrestricted complex entries the possible unattained infima $e_w$ are exactly $[0,D_k)$. Each has an example with $w_{e_w}=w+1$ on a square unital channel.
+\end{thm}
+
+\clearpage
+\input{model}
+\input{graphs}
+\input{orbit}
+\input{finite}
+\input{consequences}
+\appendix
+\input{universal}
+\input{projection}
+\input{references}
+\end{document}

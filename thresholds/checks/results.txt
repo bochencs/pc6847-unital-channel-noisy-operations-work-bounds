@@ -1,0 +1,58 @@
+
+checks/check_covariant.py
+formal Weyl chord expansions 11464
+Weyl covariance and both spectral cuts, d = 3
+Weyl covariance and both spectral cuts, d = 5
+Weyl covariance and both spectral cuts, d = 7
+bath equality patterns 761
+root-fidelity equalities and strict losses 54
+
+checks/check_finite.py
+Exact rational filler and dimension identities 3980
+Polarized Gram, finite controls and extraction passed for 18 sizes and 90 bijections
+
+checks/check_full_rational.py
+Cyclic cuts and moment polynomials through order five 15017 344
+Rational quaternion corrections passed for 52 fractions
+Exact inverse recurrences passed for 285 parameter sets
+Free Wick vectors and Gram entries passed on 12 clipped lists
+
+checks/check_full_transfer.py
+{'dummy insertions': 163859, 'split reversals': 148842, 'open segments': 157036, 'exposed residual cancellations': 118808}
+
+checks/check_gap.py
+Exact graph fallback cases and checked edges 1100 224286
+Measurement, trace and polar checks 45
+Purification, unfolding and free-bit decomposition checks 75
+
+checks/check_orbit.py
+Orbit component and trace inequalities passed for 18 size triples
+Schur averages passed on 8 tests of 5,184 independent rotation pairs
+Choi extraction passed on 16 finite dilation sizes
+Ordinary and loop constraints both give 112 label occurrences
+
+checks/check_universal.py
+Exact discrete radial moments through order four
+Wick order 1 leading counts [1] other cycle sums {}
+Wick order 2 leading counts [1, 1] other cycle sums {}
+Wick order 3 leading counts [1, 3, 1] other cycle sums {2: 1}
+Wick order 4 leading counts [1, 6, 6, 1] other cycle sums {3: 10}
+Wick order 5 leading counts [1, 10, 20, 10, 1] other cycle sums {4: 70, 2: 8}
+Wick order 6 leading counts [1, 15, 50, 50, 15, 1] other cycle sums {5: 420, 3: 168}
+Wick order 7 leading counts [1, 21, 105, 175, 105, 21, 1] other cycle sums {6: 2310, 4: 2121, 2: 180}
+Linked cubic Wick identities through p=8 and five aspect ratios
+Free word checks 1728
+w       k          root fidelity       purified error      sqrt(k) times error
+ 0       1        0.8488263631568      0.5286717367233         0.5286717367233
+ 1       2        0.9327994675271      0.3603958287511         0.5096766688425
+ 2       4        0.9676875112603      0.2521524946356         0.5043049892711
+ 3       8        0.9841207641241      0.1775002017458         0.5020463852657
+ 4      16        0.9921252390440      0.1252497906264         0.5009991625056
+ 5      32        0.9960783401280      0.0884756482194         0.5004938466063
+ 6      64        0.9980430415479      0.0625306902074         0.5002455216595
+ 7     128        0.9990224814894      0.0442049938218         0.5001224142997
+ 8     256        0.9995114800399      0.0312538200622         0.5000611209952
+ 9     512        0.9997557997339      0.0220984365588         0.5000305390182
+10    1024        0.9998779147818      0.0156254770046         0.5000152641466
+11    2048        0.9999389611179      0.0110487120730         0.5000076307336
+12    4096        0.9999694814905      0.0078125596099         0.5000038150320

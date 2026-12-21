@@ -1,0 +1,104 @@
+\needspace{10\baselineskip}
+\begin{lemma}\label{lem:finite} For any square channel $\Psi$ of arbitrary dimension $d$, any $t\in I$, and any finite simulation of $\Lambda_t\otimes\Psi$ at budget at most $w$ with worst-case error $\eta$,
+\[
+ \begin{aligned}
+      F_t-\sqrt{1-\eta^2}
+           &\ge \frac{a_*m_*}{4(R+b)^2}\,c_0(\Psi)^2,\\
+      F_t-\sqrt{1-\eta^2}
+           &\ge \frac{a_*m_*}{8R^2} \qquad\text{if the budget is less than } w,\\
+     R&=6 b^2 \sqrt{P_0}\big((b+2)^2+1\big).
+ \end{aligned}                                                     \tag{F1}\label{F:4}
+\]
+At $\eta=t$ the finite simulation yields an exact finite zero-work implementation of $\Psi$.
+\end{lemma}
+
+\subsubsection{Product purifications}
+
+Use the selected first input branch of Section~\ref{sec:finite} and a normalized Bell probe for $\Psi$. Write $B=\omega_\Psi$ and let $\sigma$ be the subnormalized output of the selected physical contraction, including both references. Root fidelity with a normalized ideal state uses the usual trace norm of the product of square roots. By flagging the selected output label, whose ideal probability is one,
+\[
+     F_{\mathrm{obs}}=F(A_t\otimes B,\sigma)\ge\sqrt{1-\eta^2}.
+\]
+The first marginal of $\sigma$ satisfies~\eqref{eq:support}. Indeed the second input can be absorbed into the mixed bath and its output discarded without changing the ratio. Set $H=K_t\otimes I$. Purify $\sigma$ by the actual mixed and discarded bath indices, denoting the resulting vector by $Z$. Enlarge these baths by a common mixed spectator if needed. Choose a purification $X$ of $A_t\otimes B$ on the same indices with $\operatorname{Re}\langle X,Z\rangle=F_{\mathrm{obs}}$. Suppress identities on purifying indices. Put $\theta=F_t-F_{\mathrm{obs}}$. By~\eqref{eq:K} and~\eqref{eq:support},
+\[
+ \begin{aligned}
+       \|H^{-1/2}X-H^{1/2}Z\|^2
+          &= F_t+\operatorname{Tr}H\sigma-2F_{\mathrm{obs}}\\
+          &\le 2\theta-a_*(1-\operatorname{Tr}\sigma).
+ \end{aligned}                                                     \tag{F2}\label{F:5}
+\]
+In particular $\theta\ge0$. The vector $\widetilde Z=H^{-1}X$ purifies exactly $D_0\otimes B$. Equation \eqref{F:5} shows
+\[
+            \|Z-\widetilde Z\|^2\le 2\theta/a_*,\qquad
+                      1-\operatorname{Tr}\sigma\le 2\theta/a_* .      \tag{F3}\label{F:6}
+\]
+
+For each selected label $x(T)$ fix the first system coordinate in both input reference and output. Project onto these coordinates and matching label $x(T)$. Divide by the common probe amplitude $\sqrt{p_{x(T)}/n}$. The physical vector on this component is the vectorization of $S_T/\sqrt N$ for a contraction $S_T$ of size $r_0 N$ by $N$, with $N=d b_0$. Its rows combine the second output with the discarded bath, and its columns combine the second reference with the purifying bath. Denote the corresponding ideal matrix by $\widetilde S_T$. For matrices $S,S'$ of this size define
+\[
+      \mathcal C(S,S')=\operatorname{Tr}_{r_0 b_0,b_0}
+                      \big(|\operatorname{vec} S\rangle
+                           \langle\operatorname{vec} S'|/N\big).
+\]
+The trace removes both bath indices. Since the ideal purification gives the product state and the chosen labels act by $I_n\otimes T$,
+\[
+       \mathcal C(\widetilde S_T,\widetilde S_{T'})
+                     =\frac{\operatorname{Tr}T'^* T}{b}\,B.         \tag{F4}\label{F:7}
+\]
+Taking traces gives the full Gram identity. Thus $T\mapsto\widetilde S_T$ extends to a common linear map on their span, which is all of $M_{e,b}$ by changing one sign in an injection. The ideal matrices need no operator norm bound.
+
+Set $\rho=2\sqrt{\theta/(a_*m_*)}$. We have
+\[
+          \|S_T-\widetilde S_T\|_{2,N}\le\rho,\qquad
+          \|S_T^*S_T-I\|_{2,N}\le\rho.                             \tag{F5}\label{F:8}
+\]
+The first inequality follows by projecting \eqref{F:6}. For the second, the probability deficit for this input coordinate is the sum of failure of the selected branch and mismatch of the chosen label or system coordinate within success. The first contribution is bounded by $2\theta/a_*$ before dividing by the probe weight. The ideal vector has zero amplitude on all such mismatches at this reference coordinate. Thus the second contribution is at most $2\theta/a_*$ as well by \eqref{F:6}. This bounds $\operatorname{Tr}(I-S_T^*S_T)/N$ by $\rho^2$. Use $0\le I-S_T^*S_T\le I$ to get \eqref{F:8}.
+
+\subsubsection{Fixed linear combinations}
+
+For each $a',i$ choose an injection mapping $i$ to $a'$, and denote by $T^\pm$ its variants with sign $\pm1$ on column $i$ and all other signs positive. Define
+\[
+              L_{a'i}=(S_{T^+}-S_{T^-})/2,\qquad
+              \widetilde L_{a'i}=\widetilde S_{E_{a'i}} .
+\]
+Use $L(T)=\sum_{a',i}T_{a'i}L_{a'i}$. Each $L_{a'i}$ is contractive and differs in $\|\cdot\|_{2,N}$ from $\widetilde L_{a'i}$ by at most $\rho$. The coefficient sum in absolute value for each listed $T$ is at most $b+1$. Therefore $\|L(T)\|_{\mathrm{op}}\le b+1$ and $\|L(T)-S_T\|_{2,N}\le(b+2)\rho$. By \eqref{F:8},
+\[
+            \|L(T)^*L(T)-I\|_{2,N}\le C,\qquad
+                      C=\big((b+2)^2+1\big)\rho.                    \tag{F6}\label{F:9}
+\]
+
+Averaging the injection identities over the four phases in each column yields
+\[
+ \left\|\sum_i L_{\pi(i),i}^*L_{\pi(i),i}-I\right\|_{2,N}\le C,\qquad
+           \|L_{a'i}^*L_{cj}\|_{2,N}\le C\quad(a'\ne c,\ i\ne j).
+\]
+The second bound uses the Fourier coefficient of $\bar z_i z_j$. Changing just one row choice varies its diagonal product by at most $2C$. For the replaced column above, average over the phases on the other columns and extract the coefficient of $z$. This gives
+\[
+                   \|L_{a'i}^*L_{ci}\|_{2,N}\le(25/12)C
+                                      \quad(a'\ne c).
+\]
+In both steps the other $b-1$ columns can avoid the two prescribed rows because $e>b$.
+
+Choose a bijection $(\nu,i)\mapsto(t_{\nu i},a_{\nu i})$ from $[P_0]\times[b]$ to $[Q_0]\times[e]$, using $P_0 b=Q_0 e$. Define
+\[
+        J_\nu=\sum_i |t_{\nu i}\rangle\otimes L_{a_{\nu i},i},
+                \qquad J=[J_1\ \cdots\ J_{P_0}] .
+\]
+This is square of size $P_0 N$. In $J_\nu^*J_\mu$ only equal $t$ coordinates contribute. Apart from the common diagonal terms when $\nu=\mu$, the two row indices therefore differ. At most $b^2$ terms cost $3C$ each. The sum of the diagonal terms when present differs from $I$ by at most $(2b+1)C$, by comparing each row with one fixed injection. Each block defect is at most $6b^2 C$. Summing squared norms over the $P_0^2$ blocks and using the larger normalization gives
+\[
+                         \|J^*J-I\|_{2,P_0N}\le R\rho.              \tag{F7}\label{F:10}
+\]
+At a smaller budget all components miss the same discarded subspace of relative dimension at least one half. Thus $J$ has rank at most $P_0 N/2$, forcing $R\rho\ge 1/\sqrt2$. This proves the second bound of \eqref{F:4}.
+
+\subsubsection{A zero-work Choi witness}
+
+Build $\widetilde J$ by the same formula from $\widetilde L$ and use \eqref{F:8} to obtain
+\[
+                    \|J-\widetilde J\|_{2,P_0N}\le b\rho .
+\]
+The vectorization of $\widetilde J/\sqrt{P_0N}$ purifies $B$, taking the added $Q_0$ and $P_0$ coordinates as discarded and mixed bath indices respectively. Indeed \eqref{F:7} is sesquilinear and gives $\mathcal C(\widetilde L_{a'i},\widetilde L_{cj})=\delta_{a'c}\delta_{ij} B/b$. For each $\nu$ the $b$ equal terms survive and total $B$ after tracing out the $Q_0$ register. Tracing the $P_0$ register averages these copies.
+
+Take a unitary polar extension $J_0$ of $J$. By $|s-1|\le |s^2-1|$ for singular values $s\ge0$, its normalized distance from $J$ is at most $R\rho$. It acts on a system of dimension $d$ with a mixed bath of size $P_0 b_0$ and the same discarded size $Q_0r_0 b_0=P_0 b_0$, hence implements a zero-work channel. Its Choi purification by these indices differs from the displayed purification of $B$ by at most $(R+b)\rho$. Therefore
+\[
+                c_0(\Psi)^2\le(R+b)^2\rho^2
+                       =\frac{4(R+b)^2}{a_*m_*}\,\theta .
+\]
+If $\eta=t$ then $\theta=\rho=0$, and this particular $J_0$ realizes $\Psi$ exactly by the Choi identity. This proves \eqref{F:4} and the finite assertion.

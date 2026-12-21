@@ -1,0 +1,238 @@
+\section{Extracting a unitary with no bound on the bath}\label{sec:orbit}
+The main obstacle is that taking a channel marginal retains the entire original work budget. We recover a zero-work marginal by coherently controlling the two bath bases. The estimates below allow arbitrary growth of both the calibration bath and the competing bath.
+
+For a fixed system dimension $n$, let $U$ be any isometry from $nb$ to $ne$, where $e=kb$ and $k>1$. We may take $b\ge2n$ by a mixed spectator. Write $U_{\ell i}$ for its $e$ by $b$ system blocks. The controlled isometries are
+\[
+             U_x=(I_n\otimes V)U(I_n\otimes W),\qquad x=(V,W)
+                                    \in{\rm U}(e)\times{\rm U}(b).
+\]
+They implement the same channel individually. We use a finite list of pairs $x$ with two measures on its labels.
+
+\begin{itemize}
+\item The uniform measure $\nu$ is the physical Bell probe on the label.
+\item The analysis measure $\mu$ has $\mu(x)\le2\nu(x)$ and matches two independent Haar measures for polynomials of degrees at most three each in entries and conjugates of each group.
+\end{itemize}
+
+To obtain the list, take a finite convex combination realizing the Haar average of these finitely many real and imaginary monomials. This is possible by compactness and finite-dimensional convexity. For its strictly positive weights $p_j$, choose positive rational weights $q_j\ge p_j/2$ summing to one. Repeat pair $j$ with relative frequency $q_j$. Split its original weight $p_j$ equally over its occurrences to define $\mu$. All labels retain their distinct coherent system coordinates.
+
+The channel $\Delta_U$ of $\bigoplus_x U_x$ uses one common mixed bath of size $b$ for all labels. Its Choi state is denoted by $\widetilde D_U$.
+
+\begin{lemma}\label{lem:orbit} Fix $n$ and $k>1$. Consider a sequence of such isometries and controls, allowing $b$ to vary arbitrarily. Let $B$ denote the Choi state of a square channel $\Psi$, also allowed to vary in dimension. Suppose a sequence of finite $w$-bit physical channels on the controlled system and second input has Choi states $\sigma$ with
+\[
+                d_B(\sigma,\widetilde D_U\otimes B)\longrightarrow0.
+                                                                    \tag{O1}\label{O:1}
+\]
+Then $c_0(\Psi)\to0$. If the Choi state is exactly $\widetilde D_U\otimes B$ for a single finite implementation, a finite exact zero-work implementation of $\Psi$ is recovered.
+\end{lemma}
+
+\subsection{A common linear map}
+
+Take the second system of dimension $d$ and actual mixed bath of size $b_0$. Set $N=db_0$. Use the trace $\tau=\operatorname{Tr}/N$ on both $N$ and $kN$ dimensions. For matrices acting also on the first system divide the trace by the additional factor $n$. Vectorize matrices in output-input order.
+
+Purify $\sigma$ by its physical mixed and discarded bath indices. Enlarge both by a common mixed spectator if necessary. By \eqref{O:1}, choose a purification of the product state on the same indices at vector distance $o(1)$. Project both vectors onto matching labels in the output and reference. Remove the common uniform label amplitude. The physical blocks are the vectorizations of contractions $S_x$ from $nN$ to $nkN$, divided by $\sqrt{nN}$. Denote the ideal matrices in this convention by $Y_x$. Since the ideal purification has no mismatches, both
+\[
+      \mathbb E_\mu\|Y_x-S_x\|_2^2=o(1),\qquad
+      \mathbb E_\mu\operatorname{tr}_{nN}(I-S_x^*S_x)=o(1)            \tag{O2}\label{O:2}
+\]
+hold. Indeed they first hold for $\nu$, and the second quantity is the total physical mismatch probability for that measure. Each summand is nonnegative.
+
+For $kN$ by $N$ matrices define the sesquilinear map
+\[
+        \mathcal C(C,D)=\operatorname{Tr}_{k b_0,b_0}
+                    \left(|\operatorname{vec} C\rangle
+                           \langle\operatorname{vec} D|/N\right)
+\]
+by tracing both bath indices and retaining the second system and its reference. The product identity on each pair of labels and first-system blocks gives
+\[
+ \mathcal C((Y_x)_{\ell i},(Y_y)_{mj})
+          =\operatorname{tr}_b\big((U_y)_{mj}^*(U_x)_{\ell i}\big)\,B .
+\]
+Taking traces identifies the two Gram matrices. The family of $(U_x)_{\ell i}$ spans $M_{e,b}$. Indeed for any one nonzero block the second moment under $\mu$ is an isotropic covariance with positive scale, by the two Haar actions. Thus there exists a common complex linear map $L:M_{e,b}\to M_{kN,N}$ with
+\[
+      Y_x=(\mathrm{id}_n\otimes L)U_x,\qquad
+           \mathcal C(L(C),L(D))=\operatorname{tr}_b(D^*C)\,B .       \tag{O3}\label{O:3}
+\]
+At this stage $L$ has no operator norm bound.
+
+\subsection{Clipping the two marginal sums}
+
+Let $L_{ap}=L(E_{ap})$ and put
+\[
+          P=\frac1e\sum_{ap} L_{ap}^*L_{ap},\qquad
+          Q=\frac1e\sum_{ap} L_{ap}L_{ap}^*.
+\]
+These equal $\mathbb E_\mu\operatorname{tr}_n Y_x^*Y_x$ and $\mathbb E_\mu\operatorname{tr}_n Y_x Y_x^*$ respectively, with normalized partial trace on the first system. Indeed for each fixed $e$ by $b$ matrix $C$ the covariance of the entries of $VCW$ is $\operatorname{Tr}(C^*C)/(eb)$ times the identity. The sum of these squared Frobenius norms over all system blocks of $U$ is $nb$.
+
+By \eqref{O:2}, Cauchy--Schwarz and trace norm contraction of the normalized partial trace with the stipulated normalizations, $P$ and $Q$ have trace norm distance $o(1)$ from the same expressions with $S_x$ in place of $Y_x$. The latter are bounded by $I$. For $E=\mathbf{1}_{[0,2]}(P)$ and $F=\mathbf{1}_{[0,2]}(Q)$ this implies
+\[
+                       \tau P(I-E)+\tau Q(I-F)=o(1).
+\]
+For example, on the range of $I-E$ we have $P\le2(P-I)$. Define $L'(C)=F L(C) E$ and $Y'_x=(\mathrm{id}_n\otimes L')U_x$. The corresponding two marginal sums are bounded by $2I$. Orthogonal projection on both sides gives
+\[
+       \mathbb E_\mu\|Y'_x-Y_x\|_2^2
+          =\frac1e\sum_{ap}\|L'(E_{ap})-L_{ap}\|_2^2=o(1).           \tag{O4}\label{O:4}
+\]
+Indeed the sum is bounded by the two discarded traces. It follows from \eqref{O:2} that
+\[
+                      \mathbb E_\mu\|(Y'_x)^*Y'_x-I\|_1=o(1).         \tag{O5}\label{O:5}
+\]
+
+\subsection{A uniform sixth moment}
+
+We claim
+\[
+                       \mathbb E_\mu\|Y'_x\|_6^6=O_{n,k}(1).         \tag{O6}\label{O:6}
+\]
+The left side is exactly a Haar moment by construction. It suffices by the triangle inequality and fixed $n$ to bound each block $L'(VCW)$ with $C=U_{\ell i}$ a contraction. Fix $V$ and let $G$ be a $b$ by $b$ complex Gaussian matrix with independent circular entries of variance $1/b$. Its polar unitary is Haar and independent of $|G|$ by left invariance. Right invariance gives
+\[
+              \mathbb E[G\mid\operatorname{polar}G=W]=cW,\qquad
+              c=\mathbb E\operatorname{tr}_b|G|\ge1/\sqrt2.
+\]
+The lower bound follows by H\"older from $\mathbb E\operatorname{tr}_b |G|^2=1$ and $\mathbb E\operatorname{tr}_b |G|^4=2$, the latter by the two Gaussian pairings. By Jensen the desired sixth moment is bounded by eight times that for $L'(VCG)$.
+
+Write the latter matrix as $\sum_{ij}g_{ij}A_{ij}$ with standard circular entries and $A_{ij}=L'(VC E_{ij})/\sqrt b$. Then
+\[
+                     \sum A_{ij}^* A_{ij}\le2k I,\qquad
+                     \sum A_{ij} A_{ij}^*\le2k I.
+\]
+Indeed for fixed column $j$ this is a contractive linear recombination of the corresponding row-indexed coefficients, and $e/b=k$ converts the two clipped bounds. The Gaussian sixth moment is a sum over six pairings. For each pairing sum over the three free indices independently. Read the product from right to left. At the first occurrence of an index, adjoin its orthogonal register using the block column of the indicated matrices. At the second occurrence sum over it using the corresponding block row. Permuting index registers is unitary. Each step has norm at most $\sqrt{2k}$, so each paired sum has norm at most $(2k)^3$. Its normalized trace obeys the same bound. This proves \eqref{O:6}.
+
+For $D_x=(Y'_x)^*Y'_x-I$ equations \eqref{O:5} and \eqref{O:6} now give
+\[
+      \mathbb E_\mu\|D_x\|_2^2
+          \le \big(\mathbb E_\mu\|D_x\|_1\big)^{1/2}
+                \big(\mathbb E_\mu\|D_x\|_3^3\big)^{1/2}=o(1).       \tag{O7}\label{O:7}
+\]
+The left side is also exactly its Haar value.
+
+\subsection{Comparing two orbits}
+
+For the clipped coefficients let $\mathcal R$ map $M_e\otimes M_b$ linearly to $M_N$ by
+\[
+          \mathcal R(|C\rangle\langle D|)=L'(D)^*L'(C)
+\]
+where $|C\rangle$ denotes the unnormalized vectorization in row-column order. Define
+\[
+        \Theta_{ij}=\sum_\ell |U_{\ell j}\rangle\langle U_{\ell i}|,
+                 \qquad g=V\otimes W^{\mathsf T}.
+\]
+By \eqref{O:7} and fixed $n$,
+\[
+             \sum_{ij}\mathbb E_g
+                \|\mathcal R(g\Theta_{ij}g^*)-\delta_{ij}I\|_2^2=o(1).
+                                                                    \tag{O8}\label{O:8}
+\]
+All expectations in this subsection are Haar.
+
+Let $P_e,P_b$ be the projections to the scalar component in their respective matrix factors of $M_e\otimes M_b$, using the unnormalized Frobenius norm $\|\cdot\|_F$. For $X$ with $\operatorname{Tr}_e X=z I_b$ write
+\[
+        X_{10}=(I-P_e)P_b X,\qquad X_{11}=(I-P_e)(I-P_b)X .
+\]
+The remaining component is $z I_{eb}/e$. Schur orthogonality gives constants $u,v\ge0$, the same for all $X$, with
+\[
+ \mathbb E_g\|\mathcal R(g X g^*)-z I\|_2^2
+         = |z|^2\|\mathcal R(I_{eb}/e)-I\|_2^2
+                 +u\|X_{10}\|_F^2+v\|X_{11}\|_F^2.                 \tag{O9}\label{O:9}
+\]
+For completeness, the average quadratic form on the two traceless components is invariant under the two independent conjugations. On each individual factor the traceless space is irreducible. Conjugate any nonzero traceless matrix to have a nonzero off-diagonal entry. Isolate that entry by averaging diagonal phases with its character, move it by permutations and obtain diagonal differences by two-coordinate rotations. The spaces with a traceless first factor and either a scalar or a traceless second factor are inequivalent irreducible representations of the product group. This follows also by applying Schur's lemma successively in the two factors. Their averages vanish, which eliminates cross terms with the scalar part. This proves \eqref{O:9}.
+
+Since $U$ is an isometry, $\operatorname{Tr}_e\Theta_{ij}=\delta_{ij}I_b$. The following estimates keep the constants independent of $b$.
+\[
+   \sum_{ij}\|(\Theta_{ij})_{10}\|_F^2\ge n(1-1/k),\qquad
+        \|(\Theta_{ii})_{11}\|_F^2\ge b^2/n-b\ge b^2/(2n).           \tag{O10}\label{O:10}
+\]
+For the first, the positive block matrix $T$ with $(j,i)$ block $\sum_\ell U_{\ell j}U_{\ell i}^*$ is a sum of $n$ Gram products of matrices with $b$ columns. Thus $\operatorname{rank}T\le nb$ and $\operatorname{Tr}T=nb$. The left side is $\|T-I_{ne}/k\|_F^2/b$, giving the claim by Cauchy--Schwarz. For the second, $\Theta_{ii}$ is positive of trace $b$ and rank at most $n$. Its squared Frobenius norm is at least $b^2/n$, while $\|P_b\Theta_{ii}\|_F^2\le b^2/b$ by positivity of its partial trace. The residual is precisely the $11$ component.
+
+It follows from \eqref{O:8}--\eqref{O:10} that
+\[
+              \|\mathcal R(I_{eb}/e)-I\|_2^2=o(1),\qquad
+                          u=o(1),\qquad b^2v=o(1).                 \tag{O11}\label{O:11}
+\]
+Now split $I_e=[T_1\ \cdots\ T_k]$ into $e$ by $b$ column blocks. For $X=|T_\mu\rangle\langle T_\nu|$ we have $\operatorname{Tr}_e X=\delta_{\mu\nu} I_b$, $\|X_{10}\|_F^2\le1$ and $\|X_{11}\|_F^2\le b^2$. Indeed $\operatorname{Tr}_b X=T_\mu T_\nu^*$ has squared Frobenius norm $b$. Apply \eqref{O:9} and \eqref{O:11} to these $k^2$ tests. The square matrix
+\[
+                  J'=[L'(VT_1W)\ \cdots\ L'(VT_kW)]
+\]
+satisfies
+\[
+                     \mathbb E\|(J')^*J'-I\|_{2,kN}^2=o(1).            \tag{O12}\label{O:12}
+\]
+Here the normalization is by $kN$.
+
+\subsection{Recovering the second channel}
+
+Build $J$ by the same formula with $L$ in place of $L'$. The Haar covariance of $VT_\nu W$ is $I_{eb}/e$. By \eqref{O:4} we have $\mathbb E\|J-J'\|_{2,kN}^2=o(1)$. Choose a pair $V,W$ for which this squared distance and the squared defect in \eqref{O:12} have sum $o(1)$. For a unitary polar extension $J_0$ of $J'$, the inequality $|s-1|\le|s^2-1|$ on singular values gives
+\[
+                              \|J_0-J\|_{2,kN}=o(1).
+\]
+By \eqref{O:3} each column block of $J$ vectorized with the factor $1/\sqrt N$ purifies $B$. Vectorizing $J/\sqrt{kN}$ adds the column-block index to the mixed bath indices, so it too purifies $B$. The corresponding vector from $J_0$ purifies the Choi state of a physical zero-work simulation with mixed and discarded dimensions both $kb_0$. Thus $c_0(\Psi)=o(1)$, proving the approximation claim. For the exact claim, all nonnegative error terms in \eqref{O:2} vanish. Both marginal sums are bounded by $I$, so the clipping does nothing. The averaged isometry defect in \eqref{O:7} vanishes, and the scalar residual and both constants in \eqref{O:11} are zero. Thus one obtains $J=J_0$ directly in the given finite dimensions. This exact conclusion uses the vanishing identities, without passing from a closure to finite attainment.
+
+When $k=1$ one needs no controls. In \eqref{O:1} simply discard the entire first output and reference. On the second system this gives a zero-work Choi approximation, since the mixed first input and discarded first output have equal dimension.
+
+\section{Strict separation and nonattainment}\label{sec:separation}
+\subsection{A supporting operator from nearly optimal baths}
+
+Fix $0<\epsilon<D_k$. By Appendix~\ref{app:universal} choose a finite square unital channel with $e_w>\epsilon$, covariant under a finite group acting irreducibly on the input. Interpolate linearly from the completely depolarizing channel to this target. By continuity take the first point $\Gamma$ with $e_w(\Gamma)=\epsilon$, and a sequence $\Gamma_j\to\Gamma$ from below along the segment. Then $e_w(\Gamma_j)<\epsilon$. The system dimension $n$ is fixed and the Choi state $A$ of $\Gamma$ is positive definite since the crossing occurs in the interior. Write $A_j$ for the Choi states of $\Gamma_j$.
+
+For each $j$ choose a finite simulator of error strictly below $\epsilon$. Average over the same finite group with a mixed register. By covariance and fidelity concavity it still has error strictly below $\epsilon$. Write $D_j$ for its Choi state, and pass to a subsequence with $D_j\to D$. The optimum on the Bell test for $\Gamma$ is $f=\sqrt{1-\epsilon^2}$ by the symmetry argument in Appendix~\ref{app:universal}. Thus $F(A,D)=f$ and $D$ maximizes this fidelity on the closure of feasible Choi states.
+
+This closure is convex by rational direct sums of mixed baths. It contains the completely depolarizing channel. Consequently $D$ is positive definite. Otherwise, putting $a=\lambda_{\min}(A)>0$, a mixture of weight $t$ with $I/n^2$ raises the fidelity to at least $\sqrt{1-t}\,f+\sqrt{ta}/n$ by the zero eigenvalue of $A^{1/2}DA^{1/2}$. For large $j$ the positive solutions
+\[
+              K_jD_jK_j=A_j,\qquad KDK=A
+\]
+satisfy $K_j\to K>0$. Differentiating the fidelity with respect to its second argument at $D$ gives the supporting bound
+\[
+         \operatorname{Tr}K D'\le\operatorname{Tr}KD=f
+                    \quad\text{for every feasible }D' .            \tag{O13}\label{O:13}
+\]
+Indeed $K=A^{1/2}(A^{1/2}DA^{1/2})^{-1/2} A^{1/2}$ and the derivative in direction $D'-D$ is $\tfrac12\operatorname{Tr}K(D'-D)$. In particular $\operatorname{Tr}K_jD'\le f+o(1)$ uniformly over all feasible $D'$.
+
+For the finite isometry $U$ realizing $D_j$ take the controls of Section~\ref{sec:orbit}, or just one identity control if $k=1$. On each bath entry of $U_x$ apply $K_j$ to the vector of system matrix entries. The resulting matrix $Y_x^{\mathrm{tar}}$ gives a dilation with the same mixed bath and Choi state $K_jD_jK_j=A_j$. Keep the labels coherent with a common bath, obtaining a square unital channel $\widetilde\Gamma_j$ of Choi state $\widetilde A_j$. It is unital because each diagonal label channel is unital. Then
+\[
+      \widetilde A_j=(K_j\otimes I)\widetilde D_U(K_j\otimes I),
+              \qquad\operatorname{Tr}_{\rm labels}\widetilde D_U=D_j.
+                                                                    \tag{O14}\label{O:14}
+\]
+The two purified Stinespring isometries of $\Delta_U,\widetilde\Gamma_j$ have cross product $f_j I$ with $f_j=F(A_j,D_j)> f$. Indeed on each label the cross product is $n(\operatorname{Tr}_{\rm out} K_jD_j)^{\mathsf T}$. The two matrices $A_j,D_j$ are invariant under the simultaneous output and conjugate input action, hence so is $K_j$. Irreducibility makes the partial trace scalar with trace $\operatorname{Tr}K_jD_j=f_j$. Thus $\Delta_U$ achieves error strictly below $\epsilon$ on $\widetilde\Gamma_j$.
+
+\subsection{Uniform separation and rational approximation}
+
+We claim that for some $\delta>0$ and all sufficiently large $j$,
+\[
+     e_w(\widetilde\Gamma_j\otimes\Psi)\ge\epsilon+\delta
+           \quad\text{whenever}\quad c_0(\Psi)^2\ge\zeta .           \tag{O15}\label{O:15}
+\]
+Otherwise pass to a subsequence with such $\Psi$ and finite simulators of errors at most $\epsilon+o(1)$. Their Choi states $\sigma$ have $F(\widetilde A_j\otimes B,\sigma)\ge f-o(1)$. The first-system marginal $D'$ with labels and second systems removed is feasible at budget $w$, because both additional inputs are mixed and their outputs can be discarded. Here uniform label weights in the physical Bell probe are essential.
+
+Set $H=K_j\otimes I$ on the full Choi space. Choose purifications $X,Z$ of $\widetilde A_j\otimes B,\sigma$ with overlap equal to their fidelity. By \eqref{O:13} and \eqref{O:14},
+\[
+ \begin{aligned}
+      \|H^{-1/2}X-H^{1/2}Z\|^2
+          &=f_j+\operatorname{Tr}K_jD'-2F(\widetilde A_j\otimes B,\sigma)\\
+          &\le o(1).
+ \end{aligned}
+\]
+Since $K_j^{-1}$ is uniformly bounded, $\|H^{-1}X-Z\|=o(1)$. The first vector purifies $\widetilde D_U\otimes B$ by \eqref{O:14}. Now \eqref{O:1} applies even though bath sizes, the number of labels and the second dimension can all vary. It gives $c_0(\Psi)=o(1)$, a contradiction proving \eqref{O:15}.
+
+For $w\ge1$, strict improvement between budgets in \eqref{eq:improve} gives $e_{w-1}(\Gamma)>\epsilon$. Since feeding mixed labels and a mixed second input and discarding the corresponding outputs realizes the marginal channel,
+\[
+      e_{w-1}(\widetilde\Gamma_j\otimes\Psi)
+                   \ge e_{w-1}(\Gamma_j)>\epsilon+\delta
+\]
+for all sufficiently large $j$, decreasing $\delta$ if necessary. This bound applies to both alternatives.
+
+Fix one such large $j$. Its physical error bound $\sqrt{1-f_j^2}$ is strictly below $\epsilon$. In product with $\Psi_G$, this is an upper bound for $e_{w+1}$ in both alternatives and for $e_w$ in the first, by the two upper guarantees in Proposition~\ref{prop:graphs} for its first promise family. Replace $\widetilde\Gamma_j$ by a sufficiently close rational complex square unital channel. Such channels are dense. Mix in a small positive fraction of the completely depolarizing channel to make the Choi state positive definite. Approximate within the real affine space of the two prescribed partial traces by rational real and imaginary parts, using its rational linear equations. Positivity is retained by a sufficiently close approximation. In fixed dimension the reference-assisted channel distance tends to zero with these perturbations. It does not increase on tensoring with any channel $\Psi_G$ by treating the second input as a reference and using data processing. Each infimal error is 1-Lipschitz in this distance.
+
+Thus all strict inequalities persist uniformly in $G$. Choose rationals $r<\epsilon<s$ inside the remaining margins, with $0<r<s<D_k$. The reduction uses only this one fixed rational channel and the graph construction. The real tolerance itself need not have a computable description. This proves Theorem~\ref{th:gap}.
+
+\subsection{The full range of unattained infima}
+First choose a square unital channel $\Psi$ with $e_0(\Psi)=0$ and $w_0(\Psi)=1$. Such examples occur in Proposition~\ref{prop:graphs}. Here is an elementary alternative. Let $Z$ have the three cube roots of unity on its diagonal and mix conjugation by $Z$ with the identity using an irrational probability $0<p<1$. Rational approximations use only mixed registers. A single pure qubit realizes the exact weights by a coherent split followed by a controlled unitary and discarding the qubit.
+
+If there were a finite zero-work unitary, every bath block would lie in the Choi support span of $I,Z$. Thus it would have the form $I\otimes C+Z\otimes D$. Comparing the three phases in both unitary identities gives
+\[
+    C^*D=D^*C=CD^*=DC^*=0,\qquad C^*C+D^*D=I.
+\]
+Since $(C^*C)(D^*D)=0$, the two positive summands are projections. By orthogonality of $I,Z$ their normalized traces are the two mixture weights, a contradiction. The same channel with $\mathcal S_k$ proves nonattainment at zero without any coloring input.
+
+Now take the channel $\Gamma$ at the first crossing in Section~\ref{sec:separation}. If $e_w(\Gamma)=\epsilon$ is unattained, use $\Gamma$ itself. It has endpoint cost $w+1$ by~\eqref{eq:improve}. Otherwise average an attaining simulator over the symmetry group. Its positive definite Choi state $D$ and supporting operator $K$ have the properties of~\eqref{O:13}. Apply the finite controls to this exact optimizer to form $\widetilde\Gamma$ as in~\eqref{O:14}. The canonical simulator has worst-case error at most $\epsilon$. In product with $\Psi$ we obtain $e_w(\widetilde\Gamma\otimes\Psi)\le\epsilon$ by the zero-work approximations. The original system marginal gives the reverse inequality.
+
+An implementation attaining this error would give equality in the purification estimate just used for~\eqref{O:15}, now with the exact supporting operator and no limit. Its Choi state would be exactly $\widetilde D_U\otimes\omega_\Psi$. The finite conclusion of Lemma~\ref{lem:orbit}, or the zero-work marginal for $k=1$, would give $w_0(\Psi)=0$, a contradiction. One extra bit suffices. The strict upper bound of Appendix~\ref{app:universal} excludes all higher infima, proving Theorem~\ref{th:real}.
